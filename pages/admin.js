@@ -26,7 +26,7 @@ import {
   getRaffleGroupData,
   fetchRaffleEntries
 } from '../services/randombox.js';
-import { getMembers, grantUserBalanceServer } from '../services/firestore.js';
+import { getMembers, grantUserBalanceServer, grantWelcomeEventRetroactiveServer } from '../services/firestore.js';
 
 let activeAdminTab = 'boxes'; // 'boxes' | 'raffles' | 'shipping' | 'users' | 'analytics'
 let selectedBoxId = 'box_basic';
@@ -487,7 +487,11 @@ function renderUsersTab() {
           </div>
           <p class="text-xs text-gray-500 mt-0.5">전체 가입 회원 명부 실시간 조회 및 회원별 포인트/골든티켓 직접 지급·차감 관리</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="window.__grantWelcomeEventRetroactive()" class="px-3.5 py-2 bg-amber-400 hover:bg-amber-500 text-slate-950 font-black rounded-xl text-xs flex items-center gap-1 transition-colors shadow-xs cursor-pointer" title="테스트·관리자 계정을 제외한 기존 신규 가입자에게 선착순 200명 무료 골든티켓 1장 소급 지급">
+            <span class="material-symbols-outlined text-sm">redeem</span>
+            선착순 200명 소급 지급
+          </button>
           <button onclick="window.__switchAdminTab('users')" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs flex items-center gap-1 transition-colors cursor-pointer" title="회원 목록 새로고침">
             <span class="material-symbols-outlined text-sm">refresh</span>
             새로고침
@@ -571,9 +575,11 @@ function renderUsersTab() {
                         ${m.initials}
                       </div>
                       <div class="min-w-0">
-                        <div class="flex items-center gap-1.5">
+                        <div class="flex items-center gap-1.5 flex-wrap">
                           <span class="font-extrabold text-sm text-gray-900 truncate">${m.name}</span>
                           ${m.role === 'admin' ? '<span class="text-[9px] font-black bg-amber-400 text-slate-950 px-1.5 py-0.2 rounded font-mono">ADMIN</span>' : ''}
+                          ${m.pwaInstalled ? '<span class="text-[9px] font-black bg-emerald-100 text-emerald-800 border border-emerald-200 px-1.5 py-0.5 rounded-full">📱 앱 설치</span>' : ''}
+                          ${m.welcomeRank ? `<span class="text-[9px] font-black bg-amber-100 text-amber-800 border border-amber-200 px-1.5 py-0.5 rounded-full">🎁 #${m.welcomeRank}</span>` : ''}
                         </div>
                         <p class="text-xs text-gray-500 font-mono truncate">${m.email}</p>
                         <p class="text-[10px] text-gray-400 font-mono">UID: ${m.uid}</p>
@@ -2104,6 +2110,19 @@ export function render() {
 
     const container = document.getElementById('admin-modal-container');
     if (container) container.innerHTML = modalHtml;
+  };
+
+  window.__grantWelcomeEventRetroactive = async () => {
+    if (!confirm('🎁 [선착순 200명 가입 축하 이벤트 소급 지급]\n\n테스트·운영자 4개 계정을 제외한 기존 미지급 신규 회원에게\n무료 골든티켓 +1장과 가입 축하 팝업을 일괄 지급하시겠습니까?')) return;
+    try {
+      const res = await grantWelcomeEventRetroactiveServer();
+      const names = (res.grantedUsers || []).map((u) => `#${u.rank} ${u.name} (${u.email})`).join('\n');
+      alert(`🎉 소급 지급 완료!\n\n• 이번에 지급된 회원: ${res.grantedNow}명\n• 누적 이벤트 현황: ${res.totalGranted} / ${res.maxRecipients}명${names ? '\n\n' + names : ''}`);
+      window.__switchAdminTab('users');
+    } catch (err) {
+      console.error('[Admin] grantWelcomeEventRetroactive error:', err);
+      alert('❌ 소급 지급 실패: ' + (err.message || err));
+    }
   };
 
   window.__resetAllTestData = async () => {

@@ -493,49 +493,99 @@ exports.checkExpiredProducts = onSchedule(
 // ============================================
 // 6. createUserProfile (Callable) - Authenticated Users
 //    Ensures user document exists in Firestore on login/signup
+//    + Atomic First-200 Welcome Event (+1 Free Golden Ticket)
 // ============================================
+const WELCOME_EVENT_ID = "welcome_200";
+const WELCOME_EVENT_MAX = 200;
+const WELCOME_EVENT_TICKETS = 1;
+const WELCOME_EVENT_EXCLUDED_EMAILS = new Set([
+  "majicboy56575@gmail.com",
+  "majicboy@naver.com",
+  "test@luckypick.com",
+  "tester@luckypick.kr",
+]);
+
 exports.createUserProfile = onCall({ region: "asia-northeast3" }, async (request) => {
   if (!request.auth) {
     throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
   }
   const uid = request.auth.uid;
-  const email = request.auth.token.email || "";
+  const email = (request.auth.token.email || "").trim().toLowerCase();
   const displayName = request.auth.token.name || email.split("@")[0] || "사용자";
   const provider = request.auth.token.firebase?.sign_in_provider || "email";
 
   const userRef = db.collection("users").doc(uid);
-  const docSnap = await userRef.get();
+  const eventRef = db.collection("events").doc(WELCOME_EVENT_ID);
   const isAdmin = email === ADMIN_EMAIL;
 
-  if (!docSnap.exists) {
-    await userRef.set({
-      uid,
-      displayName,
-      email,
-      provider,
-      isAdmin,
-      points: 0,
-      goldenTickets: 0,
-      vault: [],
-      shippingRequests: [],
-      ticketRefundNotices: [],
-      createdAt: Date.now(),
-    });
-    console.log(`[Auth] Created user profile: ${displayName} (${email}) - Initialized with 0P / 0 Tickets`);
-  } else {
-    // Ensure all required fields exist for existing users
-    const data = docSnap.data();
-    const updates = {};
-    if (isAdmin) updates.isAdmin = true;
-    if (typeof data.points !== 'number') updates.points = 0;
-    if (typeof data.goldenTickets !== 'number') updates.goldenTickets = 0;
-    if (!Array.isArray(data.vault)) updates.vault = [];
-    if (!Array.isArray(data.shippingRequests)) updates.shippingRequests = [];
-    if (!Array.isArray(data.ticketRefundNotices)) updates.ticketRefundNotices = [];
-    if (Object.keys(updates).length > 0) {
-      await userRef.update(updates);
+  await db.runTransaction(async (tx) => {
+    const [docSnap, eventSnap] = await Promise.all([
+      tx.get(userRef),
+      tx.get(eventRef),
+    ]);
+
+    if (!docSnap.exists) {
+      let initialTickets = 0;
+      let welcomeEventNotice = null;
+      const now = Date.now();
+
+      const eventData = eventSnap.exists
+        ? eventSnap.data()
+        : { enabled: true, maxRecipients: WELCOME_EVENT_MAX, grantedCount: 0, ticketAmount: WELCOME_EVENT_TICKETS };
+
+      const maxCap = Number(eventData.maxRecipients) || WELCOME_EVENT_MAX;
+      const curCount = Number(eventData.grantedCount) || 0;
+      const ticketAmt = Number(eventData.ticketAmount) || WELCOME_EVENT_TICKETS;
+
+      if (eventData.enabled !== false && !WELCOME_EVENT_EXCLUDED_EMAILS.has(email) && curCount < maxCap) {
+        const nextRank = curCount + 1;
+        initialTickets = ticketAmt;
+        welcomeEventNotice = {
+          eventId: WELCOME_EVENT_ID,
+          tickets: ticketAmt,
+          rank: nextRank,
+          maxRecipients: maxCap,
+          grantedAt: now,
+          dismissed: false,
+        };
+        tx.set(eventRef, {
+          enabled: true,
+          maxRecipients: maxCap,
+          grantedCount: nextRank,
+          ticketAmount: ticketAmt,
+          updatedAt: now,
+        }, { merge: true });
+      }
+
+      tx.set(userRef, {
+        uid,
+        displayName,
+        email,
+        provider,
+        isAdmin,
+        points: 0,
+        goldenTickets: initialTickets,
+        vault: [],
+        shippingRequests: [],
+        ticketRefundNotices: [],
+        ...(welcomeEventNotice ? { welcomeEventNotice } : {}),
+        createdAt: now,
+      });
+      console.log(`[Auth] Created user profile: ${displayName} (${email}) - tickets=${initialTickets}${welcomeEventNotice ? `, welcomeRank=${welcomeEventNotice.rank}/${maxCap}` : ""}`);
+    } else {
+      const data = docSnap.data();
+      const updates = {};
+      if (isAdmin && !data.isAdmin) updates.isAdmin = true;
+      if (typeof data.points !== "number") updates.points = 0;
+      if (typeof data.goldenTickets !== "number") updates.goldenTickets = 0;
+      if (!Array.isArray(data.vault)) updates.vault = [];
+      if (!Array.isArray(data.shippingRequests)) updates.shippingRequests = [];
+      if (!Array.isArray(data.ticketRefundNotices)) updates.ticketRefundNotices = [];
+      if (Object.keys(updates).length > 0) {
+        tx.update(userRef, updates);
+      }
     }
-  }
+  });
   return { success: true };
 });
 
@@ -2633,6 +2683,105 @@ exports.getAdminMembers = onCall({ region: "asia-northeast3" }, async (request) 
 
   const lastId = members.length > 0 ? members[members.length - 1].id : null;
   return { success: true, members, nextCursor: members.length === pageSize ? lastId : null };
+});
+
+// ============================================
+// 30. dismissWelcomeEventNotice (Callable) - Mark Welcome 200 Notice Read
+// ============================================
+exports.dismissWelcomeEventNotice = onCall({ region: "asia-northeast3" }, async (request) => {
+  if (!request.auth) throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
+  const uid = request.auth.uid;
+  await db.collection("users").doc(uid).set({
+    welcomeEventNotice: { dismissed: true, dismissedAt: Date.now() },
+    updatedAt: Date.now()
+  }, { merge: true });
+  return { success: true };
+});
+
+// ============================================
+// 31. markPwaInstalled (Callable) - Record PWA Standalone Install Once Per User
+// ============================================
+exports.markPwaInstalled = onCall({ region: "asia-northeast3" }, async (request) => {
+  if (!request.auth) throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
+  const uid = request.auth.uid;
+  const userRef = db.collection("users").doc(uid);
+  const snap = await userRef.get();
+  if (snap.exists && snap.data()?.pwaInstalled === true) {
+    return { success: true, alreadyRecorded: true };
+  }
+  await userRef.set({
+    pwaInstalled: true,
+    pwaInstalledAt: Date.now(),
+    updatedAt: Date.now()
+  }, { merge: true });
+  return { success: true, alreadyRecorded: false };
+});
+
+// ============================================
+// 32. grantWelcomeEventRetroactive (Callable) - Admin 1-Click Retroactive Grant for Existing Real Signups
+// ============================================
+exports.grantWelcomeEventRetroactive = onCall({ region: "asia-northeast3", timeoutSeconds: 120 }, async (request) => {
+  assertAdmin(request, "관리자만 선착순 200명 이벤트 소급 지급을 실행할 수 있습니다.");
+  const eventRef = db.collection("events").doc(WELCOME_EVENT_ID);
+  const usersSnap = await db.collection("users").orderBy("createdAt", "asc").limit(250).get();
+
+  const eligibleDocs = [];
+  usersSnap.forEach((docSnap) => {
+    const u = docSnap.data() || {};
+    const email = String(u.email || "").trim().toLowerCase();
+    if (!email || WELCOME_EVENT_EXCLUDED_EMAILS.has(email)) return;
+    if (u.welcomeEventNotice && u.welcomeEventNotice.eventId === WELCOME_EVENT_ID) return;
+    eligibleDocs.push(docSnap);
+  });
+
+  const now = Date.now();
+  const result = await db.runTransaction(async (tx) => {
+    const eventSnap = await tx.get(eventRef);
+    const eventData = eventSnap.exists
+      ? eventSnap.data()
+      : { enabled: true, maxRecipients: WELCOME_EVENT_MAX, grantedCount: 0, ticketAmount: WELCOME_EVENT_TICKETS };
+
+    const maxCap = Number(eventData.maxRecipients) || WELCOME_EVENT_MAX;
+    let curCount = Number(eventData.grantedCount) || 0;
+    const ticketAmt = Number(eventData.ticketAmount) || WELCOME_EVENT_TICKETS;
+
+    const grantedUsers = [];
+    for (const uDoc of eligibleDocs) {
+      if (curCount >= maxCap) break;
+      curCount += 1;
+      const uData = uDoc.data() || {};
+      tx.update(uDoc.ref, {
+        goldenTickets: FieldValue.increment(ticketAmt),
+        welcomeEventNotice: {
+          eventId: WELCOME_EVENT_ID,
+          tickets: ticketAmt,
+          rank: curCount,
+          maxRecipients: maxCap,
+          grantedAt: now,
+          dismissed: false,
+        },
+        updatedAt: now,
+      });
+      grantedUsers.push({
+        uid: uDoc.id,
+        name: uData.displayName || uData.name || uData.email,
+        email: uData.email || "",
+        rank: curCount,
+      });
+    }
+
+    tx.set(eventRef, {
+      enabled: true,
+      maxRecipients: maxCap,
+      grantedCount: curCount,
+      ticketAmount: ticketAmt,
+      updatedAt: now,
+    }, { merge: true });
+
+    return { grantedNow: grantedUsers.length, totalGranted: curCount, maxRecipients: maxCap, grantedUsers };
+  });
+
+  return { success: true, ...result };
 });
 
 

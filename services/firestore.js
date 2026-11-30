@@ -174,6 +174,15 @@ if (isFirebaseConfigured()) {
             if (snap.exists()) {
               currentUserDocCache = { id: snap.id, ...snap.data() };
               console.log('[Firestore] User doc loaded successfully:', currentUserDocCache);
+              // Record PWA standalone install once per user (0 extra writes after first record)
+              const isStandaloneApp = Boolean(
+                (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+                window.navigator.standalone === true
+              );
+              if (isStandaloneApp && !currentUserDocCache.pwaInstalled && !window.__pwaInstallRecorded) {
+                window.__pwaInstallRecorded = true;
+                markPwaInstalledServer().catch(() => {});
+              }
               window.dispatchEvent(new CustomEvent('userDataChanged', { detail: currentUserDocCache }));
               window.dispatchEvent(new CustomEvent('firestoreDataChanged'));
             } else {
@@ -559,6 +568,8 @@ function getMembers() {
       tickets: goldenTickets,
       vault,
       vaultCount: vault.length,
+      pwaInstalled: Boolean(u.pwaInstalled),
+      welcomeRank: u.welcomeEventNotice?.rank || null,
       status: u.status || 'ACTIVE',
       role: isAdmin ? 'admin' : 'user',
       colors: isAdmin ? 'from-amber-500 to-amber-600' : 'from-primary to-primary-container',
@@ -946,6 +957,27 @@ async function getAdminMembersServer(params = {}) {
   return result.data;
 }
 
+async function dismissWelcomeEventNoticeServer() {
+  if (!functions) return { success: false };
+  const callable = httpsCallable(functions, 'dismissWelcomeEventNotice');
+  const result = await callable({});
+  return result.data;
+}
+
+async function markPwaInstalledServer() {
+  if (!functions) return { success: false };
+  const callable = httpsCallable(functions, 'markPwaInstalled');
+  const result = await callable({});
+  return result.data;
+}
+
+async function grantWelcomeEventRetroactiveServer() {
+  if (!functions) throw new Error('Firebase Functions not initialized');
+  const callable = httpsCallable(functions, 'grantWelcomeEventRetroactive');
+  const result = await callable({});
+  return result.data;
+}
+
 /**
  * Compute group/slot info for a product.
  * @param {object} product - The active product object.
@@ -1096,4 +1128,7 @@ export {
   clearTicketRefundNoticesServer,
   getAdminDashboardCountsServer,
   getAdminMembersServer,
+  dismissWelcomeEventNoticeServer,
+  markPwaInstalledServer,
+  grantWelcomeEventRetroactiveServer,
 };

@@ -4,16 +4,16 @@
 import { t, setLanguage, getCurrentLanguage, getAvailableLanguages, renderLanguageDropdown } from './i18n.js';
 // NOTE: auth.js must be imported WITHOUT a version query everywhere, so every file shares one module instance (one login state)
 import { getCurrentAuthUser, waitForAuth, isAdmin } from './services/auth.js';
-import { getClosedProducts, getCurrentUser, getCurrentUserDocCache, chargeUserPointsServer, requestVaultShippingServer } from './services/firestore.js';
+import { getClosedProducts, getCurrentUser, getCurrentUserDocCache, chargeUserPointsServer, requestVaultShippingServer, dismissWelcomeEventNoticeServer } from './services/firestore.js';
 import { handleDanalSuccess } from '/services/payment.js';
 import { getTicketRefundNotices, clearTicketRefundNotices, getSuperRaffles, getAppliedGoldenTickets, setUserPoints, setAvailableGoldenTicketsCount, getUserPoints, getAvailableGoldenTicketsCount } from './services/randombox.js';
 import { executeUnboxingAnimation } from '/services/unboxing-modal.js';
 import { isPwaStandalone } from '/services/pwa-install.js'; // PWA: app install prompt (Android one-tap / iPhone guide / in-app browser escape)
 
-import * as homePage from './pages/home.js?v=20261128_V69';
-import * as historyPage from './pages/history.js?v=20261128_V69';
-import * as profilePage from './pages/profile.js?v=20261128_V69';
-import * as adminPage from './pages/admin.js?v=20261128_V69';
+import * as homePage from './pages/home.js?v=20261130_V70';
+import * as historyPage from './pages/history.js?v=20261130_V70';
+import * as profilePage from './pages/profile.js?v=20261130_V70';
+import * as adminPage from './pages/admin.js?v=20261130_V70';
 
 // Expose dev helpers to window
 window.setUserPoints = setUserPoints;
@@ -167,6 +167,45 @@ function markNoticeDismissed(uid, keys) {
 }
 
 // Global Notification Handlers (Defined unconditionally at module top-level)
+window.__dismissWelcomeEventModal = (noticeKey = '') => {
+  const modal = document.getElementById('welcome-event-modal');
+  if (modal) modal.remove();
+  const authUser = getCurrentAuthUser();
+  if (authUser?.uid && noticeKey) {
+    markNoticeDismissed(authUser.uid, noticeKey);
+  }
+  const docCache = getCurrentUserDocCache();
+  if (docCache && docCache.welcomeEventNotice) {
+    docCache.welcomeEventNotice.dismissed = true;
+  }
+  dismissWelcomeEventNoticeServer().catch(() => {});
+
+  setTimeout(() => {
+    const app = document.getElementById('app');
+    const nextNotification = renderDrawResultNotification();
+    if (nextNotification && app) {
+      app.insertAdjacentHTML('beforeend', nextNotification);
+    }
+  }, 120);
+};
+
+window.__shareWelcomeInviteLink = async () => {
+  const shareUrl = 'https://luckypick-ec4cf.web.app';
+  const shareText = t('welcomeEventInviteFriend');
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: 'LuckyPick', text: shareText, url: shareUrl });
+      return;
+    } catch (e) { /* user cancelled or unsupported -> fallback to copy */ }
+  }
+  try {
+    await navigator.clipboard.writeText(shareUrl);
+    alert(t('welcomeEventShareCopied'));
+  } catch (e) {
+    prompt(t('welcomeEventShareBtn'), shareUrl);
+  }
+};
+
 window.__dismissTicketRefundNotice = (noticeKey = '') => {
   const modal = document.getElementById('refund-notice-modal');
   if (modal) modal.remove();
@@ -216,6 +255,63 @@ function renderDrawResultNotification() {
 
   const uid = authUser.uid;
   const dismissed = new Set(getDismissedNoticeKeys(uid));
+
+  // 0-A. First-200 Welcome Event Modal (7 languages + rank + friend invite when rank < max)
+  const userDoc = getCurrentUserDocCache();
+  const welcomeNotice = userDoc?.welcomeEventNotice;
+  if (welcomeNotice && !welcomeNotice.dismissed) {
+    const max = Number(welcomeNotice.maxRecipients) || 200;
+    const rank = Number(welcomeNotice.rank) || 1;
+    const tickets = Number(welcomeNotice.tickets) || 1;
+    const wKey = `welcome_${welcomeNotice.eventId || 'welcome_200'}_${rank}`;
+    if (!dismissed.has(wKey)) {
+      const showFriendInvite = rank < max;
+      return `
+        <div class="fixed inset-0 z-[125] flex items-center justify-center p-4 modal-backdrop bg-black/70 backdrop-blur-sm" id="welcome-event-modal" onclick="if(event.target===this)window.__dismissWelcomeEventModal('${wKey}')">
+          <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden text-center p-7 relative animate-in zoom-in-95">
+            <button class="absolute top-4 right-4 w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-400 transition-colors cursor-pointer" onclick="window.__dismissWelcomeEventModal('${wKey}')" title="${t('close')}">
+              <span class="material-symbols-outlined">close</span>
+            </button>
+            <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-amber-400 to-yellow-300 flex items-center justify-center mx-auto mb-4 shadow-lg">
+              <span class="material-symbols-outlined text-slate-950 text-5xl">confirmation_number</span>
+            </div>
+            <span class="inline-block text-[10px] font-black uppercase tracking-wider bg-amber-400 text-slate-950 px-3 py-1 rounded-full mb-2">
+              🎉 ${t('welcomeEventBadge', { max })}
+            </span>
+            <h2 class="font-headline-md text-xl font-black text-slate-900 mb-2">
+              ${t('welcomeEventTitle', { max, rank })}
+            </h2>
+            <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+              ${t('welcomeEventDesc', { tickets })}
+            </p>
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 mb-4 flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-900">GOLDEN TICKET</span>
+              <span class="font-mono text-xl font-black text-amber-600">+${tickets}</span>
+            </div>
+            ${showFriendInvite ? `
+            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3.5 mb-5 text-left space-y-2.5">
+              <p class="text-xs font-bold text-blue-900 leading-relaxed flex items-start gap-2">
+                <span class="material-symbols-outlined text-blue-600 text-base mt-0.5 flex-shrink-0">group_add</span>
+                <span>${t('welcomeEventInviteFriend')}</span>
+              </p>
+              <button type="button" onclick="window.__shareWelcomeInviteLink()" class="w-full py-2 bg-white hover:bg-blue-100 text-blue-700 border border-blue-200 font-extrabold rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                <span class="material-symbols-outlined text-sm">share</span>
+                <span>${t('welcomeEventShareBtn')}</span>
+              </button>
+            </div>
+            ` : ''}
+            <div class="flex flex-col gap-2">
+              <button onclick="window.__dismissWelcomeEventModal('${wKey}'); window.location.hash='#home';" class="w-full py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-black rounded-2xl text-xs shadow-md hover:opacity-95 active:scale-95 transition-all cursor-pointer">
+                ${t('welcomeEventEnterBtn')}
+              </button>
+              <button onclick="window.__dismissWelcomeEventModal('${wKey}')" class="w-full py-2 text-slate-500 hover:text-slate-700 font-bold text-xs cursor-pointer">
+                ${t('close')}
+              </button>
+            </div>
+          </div>
+        </div>`;
+    }
+  }
 
   // 0. Legacy server ticketRefundNotices if present
   const legacyRefundNotices = getTicketRefundNotices();
@@ -889,6 +985,7 @@ function debouncedNavigate() {
   if (
     document.getElementById('unboxing-stage-modal') ||
     document.getElementById('direct-pay-modal') ||
+    document.getElementById('welcome-event-modal') ||
     document.getElementById('refund-notice-modal') ||
     document.querySelector('[id^="draw-result-modal-"]')
   ) {
