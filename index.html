@@ -145,7 +145,67 @@
   </script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="style.css?v=20261127_V62">
+  <link rel="stylesheet" href="style.css?v=20261130_V73">
+
+  <!-- Android 15+ / Galaxy One UI 7 Edge-to-Edge PWA Safe-Area Fallback -->
+  <script>
+    (function syncAndroidSafeArea() {
+      var latchedEdgeToEdge = { portrait: false, landscape: false };
+      function apply() {
+        var ua = navigator.userAgent || '';
+        var isAndroid = /Android/i.test(ua);
+        var isStandalone = (window.matchMedia && (
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.matchMedia('(display-mode: fullscreen)').matches
+        )) || window.navigator.standalone === true;
+        if (!isAndroid || !isStandalone) return;
+
+        var host = document.body || document.documentElement;
+        var probe = document.createElement('div');
+        probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+          'padding-top:env(safe-area-inset-top, 0px);padding-bottom:env(safe-area-inset-bottom, 0px);';
+        host.appendChild(probe);
+        var cs = window.getComputedStyle(probe);
+        var envTop = parseFloat(cs.paddingTop) || 0;
+        var envBottom = parseFloat(cs.paddingBottom) || 0;
+        probe.remove();
+
+        var sw = window.screen ? window.screen.width : 0;
+        var sh = window.screen ? window.screen.height : 0;
+        var iw = window.innerWidth || 0;
+        var ih = window.innerHeight || 0;
+        var isLandscape = iw > ih;
+        var orientKey = isLandscape ? 'landscape' : 'portrait';
+        var expectedScreenH = isLandscape ? Math.min(sw, sh) : Math.max(sw, sh);
+
+        // Detect keyboard open (viewport height shrunk > 150px below screen height)
+        var isKeyboardOpen = expectedScreenH > 0 && (expectedScreenH - ih) > 150;
+        if (expectedScreenH > 0 && ih >= expectedScreenH - 24) {
+          latchedEdgeToEdge[orientKey] = true;
+        }
+        var isEdgeToEdge = latchedEdgeToEdge[orientKey];
+
+        var root = document.documentElement;
+        if (isEdgeToEdge && envTop < 12) {
+          root.style.setProperty('--safe-top', '36px');
+        } else if (!isKeyboardOpen) {
+          root.style.removeProperty('--safe-top');
+        }
+        if (isEdgeToEdge && !isKeyboardOpen && envBottom < 12) {
+          root.style.setProperty('--safe-bottom', '48px');
+        } else {
+          root.style.removeProperty('--safe-bottom');
+        }
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', apply, { once: true });
+      } else {
+        apply();
+      }
+      window.addEventListener('resize', apply);
+      window.addEventListener('orientationchange', function () { setTimeout(apply, 150); });
+    })();
+  </script>
 </head>
 <body class="font-body-md text-body-md">
   <div id="app">

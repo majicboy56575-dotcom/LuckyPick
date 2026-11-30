@@ -142,7 +142,7 @@ body {
 
 .app-bottom-nav {
   padding-top: 8px;
-  padding-bottom: max(var(--safe-bottom), 12px);
+  padding-bottom: calc(var(--safe-bottom) + 10px);
   padding-left: max(16px, var(--safe-left));
   padding-right: max(16px, var(--safe-right));
   min-height: calc(4.25rem + var(--safe-bottom));
@@ -152,6 +152,11 @@ body {
 .app-page-shell {
   padding-top: calc(4rem + var(--safe-top));
   padding-bottom: calc(5rem + var(--safe-bottom));
+}
+
+.modal-backdrop {
+  padding-top: max(1rem, calc(var(--safe-top) + 0.5rem));
+  padding-bottom: max(1rem, calc(var(--safe-bottom) + 0.5rem));
 }
 
 /* --- Hide scrollbar for language selector --- */
