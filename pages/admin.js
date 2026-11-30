@@ -488,9 +488,9 @@ function renderUsersTab() {
           <p class="text-xs text-gray-500 mt-0.5">전체 가입 회원 명부 실시간 조회 및 회원별 포인트/골든티켓 직접 지급·차감 관리</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="window.__grantWelcomeEventRetroactive()" class="px-3.5 py-2 bg-amber-400 hover:bg-amber-500 text-slate-950 font-black rounded-xl text-xs flex items-center gap-1 transition-colors shadow-xs cursor-pointer" title="테스트·관리자 계정을 제외한 기존 신규 가입자에게 선착순 200명 무료 골든티켓 1장 소급 지급">
+          <button onclick="window.__grantWelcomeEventRetroactive()" class="px-3.5 py-2 bg-amber-400 hover:bg-amber-500 text-slate-950 font-black rounded-xl text-xs flex items-center gap-1 transition-colors shadow-xs cursor-pointer" title="테스트·관리자 계정을 제외한 기존 신규 가입자에게 선착순 300명 무료 골든티켓 1장 소급 지급">
             <span class="material-symbols-outlined text-sm">redeem</span>
-            선착순 200명 소급 지급
+            선착순 300명 소급 지급
           </button>
           <button onclick="window.__switchAdminTab('users')" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs flex items-center gap-1 transition-colors cursor-pointer" title="회원 목록 새로고침">
             <span class="material-symbols-outlined text-sm">refresh</span>
@@ -2113,7 +2113,7 @@ export function render() {
   };
 
   window.__grantWelcomeEventRetroactive = async () => {
-    if (!confirm('🎁 [선착순 200명 가입 축하 이벤트 소급 지급]\n\n테스트·운영자 4개 계정을 제외한 기존 미지급 신규 회원에게\n무료 골든티켓 +1장과 가입 축하 팝업을 일괄 지급하시겠습니까?')) return;
+    if (!confirm('🎁 [선착순 300명 가입 축하 이벤트 소급 지급]\n\n테스트·운영자 4개 계정을 제외한 기존 미지급 신규 회원에게\n무료 골든티켓 +1장과 가입 축하 팝업을 일괄 지급하시겠습니까?')) return;
     try {
       const res = await grantWelcomeEventRetroactiveServer();
       const names = (res.grantedUsers || []).map((u) => `#${u.rank} ${u.name} (${u.email})`).join('\n');

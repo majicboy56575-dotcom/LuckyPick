@@ -495,8 +495,8 @@ exports.checkExpiredProducts = onSchedule(
 //    Ensures user document exists in Firestore on login/signup
 //    + Atomic First-200 Welcome Event (+1 Free Golden Ticket)
 // ============================================
-const WELCOME_EVENT_ID = "welcome_200";
-const WELCOME_EVENT_MAX = 200;
+const WELCOME_EVENT_ID = "welcome_300";
+const WELCOME_EVENT_MAX = 300;
 const WELCOME_EVENT_TICKETS = 1;
 const WELCOME_EVENT_EXCLUDED_EMAILS = new Set([
   "majicboy56575@gmail.com",
@@ -2738,9 +2738,9 @@ exports.markPwaInstalled = onCall({ region: "asia-northeast3" }, async (request)
 // 32. grantWelcomeEventRetroactive (Callable) - Admin 1-Click Retroactive Grant for Existing Real Signups
 // ============================================
 exports.grantWelcomeEventRetroactive = onCall({ region: "asia-northeast3", timeoutSeconds: 120 }, async (request) => {
-  assertAdmin(request, "관리자만 선착순 200명 이벤트 소급 지급을 실행할 수 있습니다.");
+  assertAdmin(request, "관리자만 선착순 300명 이벤트 소급 지급을 실행할 수 있습니다.");
   const eventRef = db.collection("events").doc(WELCOME_EVENT_ID);
-  const usersSnap = await db.collection("users").orderBy("createdAt", "asc").limit(250).get();
+  const usersSnap = await db.collection("users").orderBy("createdAt", "asc").limit(350).get();
 
   const eligibleDocs = [];
   usersSnap.forEach((docSnap) => {
