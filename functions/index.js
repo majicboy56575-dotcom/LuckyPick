@@ -515,77 +515,37 @@ exports.createUserProfile = onCall({ region: "asia-northeast3" }, async (request
   const provider = request.auth.token.firebase?.sign_in_provider || "email";
 
   const userRef = db.collection("users").doc(uid);
-  const eventRef = db.collection("events").doc(WELCOME_EVENT_ID);
+  const docSnap = await userRef.get();
   const isAdmin = email === ADMIN_EMAIL;
 
-  await db.runTransaction(async (tx) => {
-    const [docSnap, eventSnap] = await Promise.all([
-      tx.get(userRef),
-      tx.get(eventRef),
-    ]);
-
-    if (!docSnap.exists) {
-      let initialTickets = 0;
-      let welcomeEventNotice = null;
-      const now = Date.now();
-
-      const eventData = eventSnap.exists
-        ? eventSnap.data()
-        : { enabled: true, maxRecipients: WELCOME_EVENT_MAX, grantedCount: 0, ticketAmount: WELCOME_EVENT_TICKETS };
-
-      const maxCap = Number(eventData.maxRecipients) || WELCOME_EVENT_MAX;
-      const curCount = Number(eventData.grantedCount) || 0;
-      const ticketAmt = Number(eventData.ticketAmount) || WELCOME_EVENT_TICKETS;
-
-      if (eventData.enabled !== false && !WELCOME_EVENT_EXCLUDED_EMAILS.has(email) && curCount < maxCap) {
-        const nextRank = curCount + 1;
-        initialTickets = ticketAmt;
-        welcomeEventNotice = {
-          eventId: WELCOME_EVENT_ID,
-          tickets: ticketAmt,
-          rank: nextRank,
-          maxRecipients: maxCap,
-          grantedAt: now,
-          dismissed: false,
-        };
-        tx.set(eventRef, {
-          enabled: true,
-          maxRecipients: maxCap,
-          grantedCount: nextRank,
-          ticketAmount: ticketAmt,
-          updatedAt: now,
-        }, { merge: true });
-      }
-
-      tx.set(userRef, {
-        uid,
-        displayName,
-        email,
-        provider,
-        isAdmin,
-        points: 0,
-        goldenTickets: initialTickets,
-        vault: [],
-        shippingRequests: [],
-        ticketRefundNotices: [],
-        ...(welcomeEventNotice ? { welcomeEventNotice } : {}),
-        createdAt: now,
-      });
-      console.log(`[Auth] Created user profile: ${displayName} (${email}) - tickets=${initialTickets}${welcomeEventNotice ? `, welcomeRank=${welcomeEventNotice.rank}/${maxCap}` : ""}`);
-    } else {
-      const data = docSnap.data();
-      const updates = {};
-      if (isAdmin && !data.isAdmin) updates.isAdmin = true;
-      if (typeof data.points !== "number") updates.points = 0;
-      if (typeof data.goldenTickets !== "number") updates.goldenTickets = 0;
-      if (!Array.isArray(data.vault)) updates.vault = [];
-      if (!Array.isArray(data.shippingRequests)) updates.shippingRequests = [];
-      if (!Array.isArray(data.ticketRefundNotices)) updates.ticketRefundNotices = [];
-      if (Object.keys(updates).length > 0) {
-        tx.update(userRef, updates);
-      }
+  if (!docSnap.exists) {
+    await userRef.set({
+      uid,
+      displayName,
+      email,
+      provider,
+      isAdmin,
+      points: 0,
+      goldenTickets: 0,
+      vault: [],
+      shippingRequests: [],
+      ticketRefundNotices: [],
+      createdAt: Date.now(),
+    });
+    console.log(`[Auth] Created user profile: ${displayName} (${email}) - Initialized with 0P / 0 Tickets (welcome ticket granted on PWA app open)`);
+  } else {
+    const data = docSnap.data();
+    const updates = {};
+    if (isAdmin && !data.isAdmin) updates.isAdmin = true;
+    if (typeof data.points !== "number") updates.points = 0;
+    if (typeof data.goldenTickets !== "number") updates.goldenTickets = 0;
+    if (!Array.isArray(data.vault)) updates.vault = [];
+    if (!Array.isArray(data.shippingRequests)) updates.shippingRequests = [];
+    if (!Array.isArray(data.ticketRefundNotices)) updates.ticketRefundNotices = [];
+    if (Object.keys(updates).length > 0) {
+      await userRef.update(updates);
     }
-  });
+  }
   return { success: true };
 });
 
@@ -2699,22 +2659,79 @@ exports.dismissWelcomeEventNotice = onCall({ region: "asia-northeast3" }, async 
 });
 
 // ============================================
-// 31. markPwaInstalled (Callable) - Record PWA Standalone Install Once Per User
+// 31. markPwaInstalled (Callable) - Record PWA Standalone Install & Auto-Grant First-200 Welcome Ticket
 // ============================================
 exports.markPwaInstalled = onCall({ region: "asia-northeast3" }, async (request) => {
   if (!request.auth) throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
   const uid = request.auth.uid;
+  const email = (request.auth.token.email || "").trim().toLowerCase();
   const userRef = db.collection("users").doc(uid);
-  const snap = await userRef.get();
-  if (snap.exists && snap.data()?.pwaInstalled === true) {
-    return { success: true, alreadyRecorded: true };
+  const eventRef = db.collection("events").doc(WELCOME_EVENT_ID);
+
+  const result = await db.runTransaction(async (tx) => {
+    const [userSnap, eventSnap] = await Promise.all([
+      tx.get(userRef),
+      tx.get(eventRef),
+    ]);
+    const userData = userSnap.exists ? userSnap.data() : {};
+    const now = Date.now();
+    const updates = {};
+    let grantedWelcome = false;
+    let rank = null;
+
+    if (userData.pwaInstalled !== true) {
+      updates.pwaInstalled = true;
+      updates.pwaInstalledAt = now;
+    }
+
+    const alreadyGotWelcome = userData.welcomeEventNotice && userData.welcomeEventNotice.eventId === WELCOME_EVENT_ID;
+    if (!alreadyGotWelcome && !WELCOME_EVENT_EXCLUDED_EMAILS.has(email)) {
+      const eventData = eventSnap.exists
+        ? eventSnap.data()
+        : { enabled: true, maxRecipients: WELCOME_EVENT_MAX, grantedCount: 0, ticketAmount: WELCOME_EVENT_TICKETS };
+
+      const maxCap = Number(eventData.maxRecipients) || WELCOME_EVENT_MAX;
+      const curCount = Number(eventData.grantedCount) || 0;
+      const ticketAmt = Number(eventData.ticketAmount) || WELCOME_EVENT_TICKETS;
+
+      if (eventData.enabled !== false && curCount < maxCap) {
+        rank = curCount + 1;
+        grantedWelcome = true;
+        updates.goldenTickets = FieldValue.increment(ticketAmt);
+        updates.welcomeEventNotice = {
+          eventId: WELCOME_EVENT_ID,
+          tickets: ticketAmt,
+          rank,
+          maxRecipients: maxCap,
+          grantedAt: now,
+          dismissed: false,
+        };
+        tx.set(eventRef, {
+          enabled: true,
+          maxRecipients: maxCap,
+          grantedCount: rank,
+          ticketAmount: ticketAmt,
+          updatedAt: now,
+        }, { merge: true });
+      }
+    }
+
+    if (Object.keys(updates).length > 0) {
+      updates.updatedAt = now;
+      tx.set(userRef, updates, { merge: true });
+    }
+
+    return {
+      alreadyRecorded: userData.pwaInstalled === true,
+      grantedWelcome,
+      rank,
+    };
+  });
+
+  if (result.grantedWelcome) {
+    console.log(`[PWA Welcome] Granted +1 Golden Ticket to ${email} (rank #${result.rank}/${WELCOME_EVENT_MAX})`);
   }
-  await userRef.set({
-    pwaInstalled: true,
-    pwaInstalledAt: Date.now(),
-    updatedAt: Date.now()
-  }, { merge: true });
-  return { success: true, alreadyRecorded: false };
+  return { success: true, ...result };
 });
 
 // ============================================

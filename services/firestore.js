@@ -174,12 +174,13 @@ if (isFirebaseConfigured()) {
             if (snap.exists()) {
               currentUserDocCache = { id: snap.id, ...snap.data() };
               console.log('[Firestore] User doc loaded successfully:', currentUserDocCache);
-              // Record PWA standalone install once per user (0 extra writes after first record)
+              // Record PWA standalone install & claim First-200 app-install welcome ticket once
               const isStandaloneApp = Boolean(
                 (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
                 window.navigator.standalone === true
               );
-              if (isStandaloneApp && !currentUserDocCache.pwaInstalled && !window.__pwaInstallRecorded) {
+              const needsPwaSync = !currentUserDocCache.pwaInstalled || !currentUserDocCache.welcomeEventNotice;
+              if (isStandaloneApp && needsPwaSync && !window.__pwaInstallRecorded) {
                 window.__pwaInstallRecorded = true;
                 markPwaInstalledServer().catch(() => {});
               }
