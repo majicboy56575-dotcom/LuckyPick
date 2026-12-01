@@ -293,7 +293,6 @@ async function fetchRaffleEntries(raffleId, maxEntries = 500) {
     const list = [];
     snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
     raffleEntriesCache[raffleId] = list;
-    window.dispatchEvent(new CustomEvent('firestoreDataChanged'));
     return list;
   } catch (e) {
     console.warn('[Firestore] fetchRaffleEntries warning:', e.message);

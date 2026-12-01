@@ -981,9 +981,13 @@ document.addEventListener('click', (e) => {
 // --- Debounced Router for Background Data Syncs ---
 let backgroundSyncTimer = null;
 function debouncedNavigate() {
-  // If an active animation or draw-result notification modal is open, defer re-rendering so it is not interrupted
+  // If any modal or active animation is open, defer background re-rendering so the modal is never wiped out
   if (
+    document.querySelector('.modal-backdrop') ||
     document.getElementById('unboxing-stage-modal') ||
+    document.getElementById('transparency-modal') ||
+    document.getElementById('apply-ticket-modal') ||
+    document.getElementById('raffle-participants-modal') ||
     document.getElementById('direct-pay-modal') ||
     document.getElementById('welcome-event-modal') ||
     document.getElementById('refund-notice-modal') ||
