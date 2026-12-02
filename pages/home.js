@@ -1,7 +1,7 @@
 // ============================================
 // LuckyPick - Home Page (Fixed-Price Product Commerce & Multi-Group Golden Raffle Showcase)
 // ============================================
-import { t } from '../i18n.js';
+import { t, getCurrentLanguage } from '../i18n.js';
 import { 
   getRandomBoxTiers, 
   getAllStoreProducts,
@@ -26,13 +26,31 @@ function clearTimers() {
   countdownIntervals = [];
 }
 
+const DAY_UNITS = {
+  ko: '일',
+  en: 'd',
+  ja: '日',
+  zh: '天',
+  vi: 'ngày',
+  th: 'วัน',
+  id: 'h',
+};
+
 function formatTime(ms) {
   if (ms <= 0) return '00:00:00';
   const totalSec = Math.floor(ms / 1000);
-  const h = Math.floor(totalSec / 3600);
+  const d = Math.floor(totalSec / 86400);
+  const h = Math.floor((totalSec % 86400) / 3600);
   const m = Math.floor((totalSec % 3600) / 60);
   const s = totalSec % 60;
-  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  const hms = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  if (d > 0) {
+    const lang = getCurrentLanguage();
+    const unit = DAY_UNITS[lang] || 'd';
+    const spacer = lang === 'vi' ? ' ' : '';
+    return `${d}${spacer}${unit} ${hms}`;
+  }
+  return hms;
 }
 
 function renderLiveTicker() {

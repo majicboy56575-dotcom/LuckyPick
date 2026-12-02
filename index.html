@@ -145,20 +145,30 @@
   </script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="style.css?v=20261130_V73">
+  <link rel="stylesheet" href="style.css?v=20261201_V74">
 
   <!-- Android 15+ / Galaxy One UI 7 Edge-to-Edge PWA Safe-Area Fallback -->
   <script>
     (function syncAndroidSafeArea() {
       var latchedEdgeToEdge = { portrait: false, landscape: false };
+      var isAndroid15Plus = false;
+
       function apply() {
         var ua = navigator.userAgent || '';
         var isAndroid = /Android/i.test(ua);
         var isStandalone = (window.matchMedia && (
           window.matchMedia('(display-mode: standalone)').matches ||
-          window.matchMedia('(display-mode: fullscreen)').matches
-        )) || window.navigator.standalone === true;
+          window.matchMedia('(display-mode: fullscreen)').matches ||
+          window.matchMedia('(display-mode: minimal-ui)').matches
+        )) || window.navigator.standalone === true ||
+           /[?&]source=pwa\b/i.test(window.location.search || '');
         if (!isAndroid || !isStandalone) return;
+
+        // Check Android 15+ directly from UA when unreduced
+        var androidVerMatch = ua.match(/Android\s+(\d+)/i);
+        if (androidVerMatch && parseInt(androidVerMatch[1], 10) >= 15) {
+          isAndroid15Plus = true;
+        }
 
         var host = document.body || document.documentElement;
         var probe = document.createElement('div');
@@ -170,6 +180,7 @@
         var envBottom = parseFloat(cs.paddingBottom) || 0;
         probe.remove();
 
+        var dpr = window.devicePixelRatio || 1;
         var sw = window.screen ? window.screen.width : 0;
         var sh = window.screen ? window.screen.height : 0;
         var iw = window.innerWidth || 0;
@@ -177,13 +188,17 @@
         var isLandscape = iw > ih;
         var orientKey = isLandscape ? 'landscape' : 'portrait';
         var expectedScreenH = isLandscape ? Math.min(sw, sh) : Math.max(sw, sh);
+        // Normalize physical pixels to CSS pixels on browsers (e.g. Samsung Internet) that report physical screen.height
+        if (expectedScreenH > ih * 1.5 && dpr > 1) {
+          expectedScreenH = expectedScreenH / dpr;
+        }
 
         // Detect keyboard open (viewport height shrunk > 150px below screen height)
         var isKeyboardOpen = expectedScreenH > 0 && (expectedScreenH - ih) > 150;
-        if (expectedScreenH > 0 && ih >= expectedScreenH - 24) {
+        if (isAndroid15Plus || (expectedScreenH > 0 && ih >= expectedScreenH - 60)) {
           latchedEdgeToEdge[orientKey] = true;
         }
-        var isEdgeToEdge = latchedEdgeToEdge[orientKey];
+        var isEdgeToEdge = isAndroid15Plus || latchedEdgeToEdge[orientKey];
 
         var root = document.documentElement;
         if (isEdgeToEdge && envTop < 12) {
@@ -197,6 +212,20 @@
           root.style.removeProperty('--safe-bottom');
         }
       }
+
+      // Authoritative Android 15+ check via Client Hints (works even with Chrome UA reduction "Android 10; K")
+      try {
+        if (navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === 'function') {
+          navigator.userAgentData.getHighEntropyValues(['platformVersion']).then(function (uaData) {
+            var pv = parseFloat(uaData && uaData.platformVersion);
+            if (!isNaN(pv) && pv >= 15) {
+              isAndroid15Plus = true;
+              apply();
+            }
+          }).catch(function () {});
+        }
+      } catch (e) {}
+
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', apply, { once: true });
       } else {
@@ -239,6 +268,6 @@
   </script>
 
   <!-- Main App Module -->
-  <script type="module" src="app.js?v=20261201_V73"></script>
+  <script type="module" src="app.js?v=20261201_V74"></script>
 </body>
 </html>
