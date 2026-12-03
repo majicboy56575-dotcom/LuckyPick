@@ -9,6 +9,7 @@ import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebase
 import {
   getAuth,
   signInWithPopup,
+  getAdditionalUserInfo,
   GoogleAuthProvider,
   OAuthProvider,
   createUserWithEmailAndPassword,
@@ -20,6 +21,51 @@ import {
 } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
 
 const ADMIN_EMAIL = 'majicboy56575@gmail.com';
+
+// --- Meta Pixel: CompleteRegistration Helper ---
+function trackMetaRegistration(method = 'email') {
+  if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
+    try {
+      window.fbq('track', 'CompleteRegistration', {
+        content_name: 'LuckyPick Account Signup',
+        status: true,
+        method,
+      });
+    } catch (e) {}
+  }
+}
+
+// --- In-App Browser Detection & External Browser Escape (Instagram/FB/Kakao/Naver/LINE) ---
+function isInAppBrowser() {
+  const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+  return /FBAN|FBAV|FB_IAB|FBIOS|FB4A|Instagram|KAKAOTALK|NAVER|Line\/|DaumApps/i.test(ua);
+}
+
+function isAndroidDevice() {
+  const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+  return /Android/i.test(ua);
+}
+
+function openInExternalBrowser() {
+  const fullUrl = window.location.href;
+  const ua = navigator.userAgent || '';
+  if (/KAKAOTALK/i.test(ua)) {
+    window.location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(fullUrl);
+    return true;
+  }
+  if (isAndroidDevice()) {
+    const stripped = fullUrl.replace(/^https?:\/\//i, '');
+    const scheme = window.location.protocol === 'http:' ? 'http' : 'https';
+    window.location.href = `intent://${stripped}#Intent;scheme=${scheme};package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(fullUrl)};end`;
+    return true;
+  }
+  // iOS in-app browser cannot programmatically jump to Safari; copy URL and show guide
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(fullUrl).catch(() => {});
+  }
+  alert('우측 상단 [⋯] 또는 하단 나침반 버튼을 눌러\n"Safari로 열기"를 선택하시면 구글 로그인이 바로 가능합니다!\n(현재 주소가 복사되었습니다.)');
+  return false;
+}
 
 let firebaseApp = null;
 let firebaseAuth = null;
@@ -77,6 +123,7 @@ async function signUpWithEmail(email, password, displayName) {
     provider: 'email',
     isAdmin: res.user.email === ADMIN_EMAIL,
   };
+  trackMetaRegistration('email');
   return currentUser;
 }
 
@@ -108,8 +155,22 @@ async function sendPasswordReset(email) {
 async function signInWithGoogle() {
   if (!firebaseAuth) throw new Error('Firebase Auth not initialized');
 
+  // Google blocks OAuth inside Instagram/Facebook/Kakao in-app browsers (403 disallowed_useragent)
+  if (isInAppBrowser()) {
+    openInExternalBrowser();
+    throw new Error(
+      isAndroidDevice()
+        ? '인앱 브라우저에서는 구글 로그인이 차단됩니다. Chrome 브라우저로 이동하거나 아래 이메일 간편가입을 이용해 주세요.'
+        : '인앱 브라우저에서는 구글 로그인이 제한됩니다. Safari로 열거나 아래 이메일 간편가입을 이용해 주세요.'
+    );
+  }
+
   const provider = new GoogleAuthProvider();
   const res = await signInWithPopup(firebaseAuth, provider);
+  const info = getAdditionalUserInfo(res);
+  if (info?.isNewUser) {
+    trackMetaRegistration('google');
+  }
   currentUser = {
     uid: res.user.uid,
     displayName: res.user.displayName || 'Google 사용자',
@@ -126,6 +187,10 @@ async function signInWithApple() {
 
   const provider = new OAuthProvider('apple.com');
   const res = await signInWithPopup(firebaseAuth, provider);
+  const info = getAdditionalUserInfo(res);
+  if (info?.isNewUser) {
+    trackMetaRegistration('apple');
+  }
   currentUser = {
     uid: res.user.uid,
     displayName: res.user.displayName || 'Apple 사용자',
@@ -270,4 +335,7 @@ export {
   isAdmin,
   onAuthStateChanged,
   waitForAuth,
+  isInAppBrowser,
+  isAndroidDevice,
+  openInExternalBrowser,
 };

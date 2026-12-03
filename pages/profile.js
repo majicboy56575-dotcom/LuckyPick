@@ -4,7 +4,7 @@
 // ============================================
 import { t } from '../i18n.js';
 import { getCurrentUser, convertVaultItemToPointsServer, requestVaultShippingServer, chargeUserPointsServer, grantUserBalanceServer } from '../services/firestore.js';
-import { signInWithGoogle, signInWithApple, signInWithEmail, signUpWithEmail, sendPasswordReset, signOut, getCurrentAuthUser } from '../services/auth.js';
+import { signInWithGoogle, signInWithApple, signInWithEmail, signUpWithEmail, sendPasswordReset, signOut, getCurrentAuthUser, isInAppBrowser, isAndroidDevice, openInExternalBrowser } from '../services/auth.js';
 import { 
   getUserPoints, 
   setUserPoints, 
@@ -23,6 +23,10 @@ let activeProfileTab = 'vault'; // 'vault' | 'tickets' | 'charge'
 let isSignUpMode = false;
 
 function renderLoginSection() {
+  const inApp = isInAppBrowser();
+  const isAndroid = isAndroidDevice();
+  window.__openExternalForLogin = () => openInExternalBrowser();
+
   return `
     <main class="pt-20 px-4 max-w-[500px] mx-auto pb-32 page-enter">
       <div class="glass-card rounded-3xl p-8 shadow-xl text-center space-y-6 bg-white border border-slate-200">
@@ -33,6 +37,23 @@ function renderLoginSection() {
           <h2 class="font-headline-sm text-2xl text-on-surface font-bold mb-1">${t('quickAccess')}</h2>
           <p class="text-on-surface-variant text-sm">${t('loginSubtitle')}</p>
         </div>
+
+        ${inApp ? `
+        <div class="p-3.5 bg-amber-50 border border-amber-300 rounded-2xl text-left space-y-2.5">
+          <div class="flex items-start gap-2">
+            <span class="material-symbols-outlined text-amber-600 text-[18px] mt-0.5 shrink-0">open_in_browser</span>
+            <p class="text-xs text-amber-950 font-semibold leading-relaxed">
+              ${isAndroid
+                ? '인스타그램·페북·카톡 내장 브라우저에서는 구글 로그인이 차단됩니다. 아래 버튼으로 Chrome에서 열거나 이메일 간편가입을 이용해 주세요!'
+                : '인스타그램·페북 내장 브라우저에서는 구글 로그인이 제한됩니다. 우측 상단 ⋯ ➔ "Safari로 열기" 또는 아래 이메일 간편가입을 이용해 주세요!'}
+            </p>
+          </div>
+          <button type="button" onclick="window.__openExternalForLogin()" class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black rounded-xl text-xs transition-all active:scale-95 flex items-center justify-center gap-1.5 shadow-xs cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]">launch</span>
+            <span>${isAndroid ? 'Chrome 브라우저로 1초 만에 열기' : 'Safari로 여는 방법 안내'}</span>
+          </button>
+        </div>
+        ` : ''}
 
         <!-- Social Login -->
         <div class="space-y-3">

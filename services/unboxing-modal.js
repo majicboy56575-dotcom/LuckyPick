@@ -143,6 +143,10 @@ export function openProductPurchaseModal(itemId, tierId) {
               <span class="text-gray-500">${t('deliveryStorageLabel')}</span>
               <span class="font-bold text-emerald-700">${t('deliveryStorageValue')}</span>
             </div>
+            <div class="flex justify-between items-center gap-2">
+              <span class="text-gray-500 shrink-0">${t('preShipReturnLabel')}</span>
+              <span class="font-semibold text-slate-600 text-right">${t('preShipReturnValue')}</span>
+            </div>
             <div class="flex justify-between items-center border-t border-slate-200 pt-2">
               <span class="text-gray-500">${t('myPointsLabel')}</span>
               <span class="font-bold ${hasEnoughPoints ? 'text-gray-900' : 'text-red-500'} font-mono">
