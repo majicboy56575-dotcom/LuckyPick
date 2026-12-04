@@ -567,6 +567,87 @@ export function render() {
         `}
       </section>
 
+      <!-- How It Works: Compact High-Impact 4-Step Strip (Matches Raffle Card Dark Aesthetic) -->
+      <section class="mb-12">
+        <div class="bg-[#0B1120] border border-slate-800 rounded-3xl p-5 md:p-6 shadow-xl text-white">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-black tracking-widest uppercase bg-amber-400/15 text-amber-300 border border-amber-400/30 px-2.5 py-0.5 rounded-full">${t('howToUseEyebrow')}</span>
+              <h2 class="text-base md:text-lg font-black text-white">${t('howToUseTitle')}</h2>
+            </div>
+            <span class="text-[11px] text-slate-400">${t('howToUseSub')}</span>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 md:gap-3">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono font-black text-slate-400">STEP 01</span>
+                <span class="material-symbols-outlined text-blue-400 text-[18px]">shopping_bag</span>
+              </div>
+              <h3 class="font-extrabold text-xs sm:text-sm text-white leading-tight">${t('howStep1Title')}</h3>
+              <div class="text-[11px] font-extrabold text-amber-300 bg-amber-400/10 border border-amber-400/20 rounded-xl px-2.5 py-1.5 leading-snug">
+                ${t('howStep1Desc')}
+              </div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-emerald-500/30 rounded-2xl p-3.5 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono font-black text-emerald-400">STEP 02</span>
+                <span class="material-symbols-outlined text-emerald-400 text-[18px]">inventory_2</span>
+              </div>
+              <h3 class="font-extrabold text-xs sm:text-sm text-white leading-tight">${t('howStep2Title')}</h3>
+              <div class="text-[11px] font-extrabold text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 rounded-xl px-2.5 py-1.5 leading-snug">
+                ${t('howStep2Desc')}
+              </div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-emerald-500/30 rounded-2xl p-3.5 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono font-black text-emerald-400">STEP 03</span>
+                <span class="material-symbols-outlined text-amber-400 text-[18px]">confirmation_number</span>
+              </div>
+              <h3 class="font-extrabold text-xs sm:text-sm text-white leading-tight">${t('howStep3Title')}</h3>
+              <div class="text-[11px] font-extrabold text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 rounded-xl px-2.5 py-1.5 leading-snug">
+                ${t('howStep3Desc')}
+              </div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-amber-400/30 rounded-2xl p-3.5 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono font-black text-amber-300">STEP 04</span>
+                <span class="material-symbols-outlined text-amber-300 text-[18px]">emoji_events</span>
+              </div>
+              <h3 class="font-extrabold text-xs sm:text-sm text-white leading-tight">${t('howStep4Title')}</h3>
+              <div class="text-[11px] font-extrabold text-amber-300 bg-amber-400/10 border border-amber-400/25 rounded-xl px-2.5 py-1.5 leading-snug">
+                ${t('howStep4Desc')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Instant Visual Breakdown: 60% Store Credit Conversion & Bonus Tickets per Tier -->
+          <div class="mt-3.5 pt-3.5 border-t border-slate-800/90">
+            <div class="flex items-center gap-1.5 text-[11px] font-bold text-emerald-300 mb-2.5">
+              <span class="material-symbols-outlined text-[15px]">verified_user</span>
+              <span>${t('howCreditExampleTitle')}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="bg-slate-900/70 border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                <span class="font-mono font-bold text-slate-200">${t('howCreditEx1')}</span>
+                <span class="font-black text-amber-300 bg-amber-400/15 px-2 py-0.5 rounded-full text-[11px] whitespace-nowrap">${t('howCreditEx1Sub')}</span>
+              </div>
+              <div class="bg-slate-900/70 border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                <span class="font-mono font-bold text-slate-200">${t('howCreditEx2')}</span>
+                <span class="font-black text-amber-300 bg-amber-400/15 px-2 py-0.5 rounded-full text-[11px] whitespace-nowrap">${t('howCreditEx2Sub')}</span>
+              </div>
+              <div class="bg-slate-900/70 border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                <span class="font-mono font-bold text-slate-200">${t('howCreditEx3')}</span>
+                <span class="font-black text-amber-300 bg-amber-400/15 px-2 py-0.5 rounded-full text-[11px] whitespace-nowrap">${t('howCreditEx3Sub')}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Main Showcase: 3 Fixed-Price Tiers (Selectable 3 Items each) -->
       <section id="box_lineup" class="mb-16">
         <div class="flex justify-between items-end mb-6">
