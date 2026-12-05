@@ -161,6 +161,14 @@ function shell({ subtitle, body, buttons, centered = false, arrow = false }) {
               <span class="material-symbols-outlined">close</span>
             </button>
           </div>
+          <!-- First-300 Free Golden Ticket Celebration Banner -->
+          <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-amber-400/40 rounded-2xl p-3.5 text-white shadow-md">
+            <div class="inline-flex items-center gap-1 text-[10px] font-black text-amber-300 bg-amber-400/15 border border-amber-400/30 px-2 py-0.5 rounded-full mb-1.5">
+              <span>🎁</span><span>${t('pwaEventBadge')}</span>
+            </div>
+            <p class="font-black text-[13.5px] text-amber-300 leading-snug">${t('pwaEventTitle')}</p>
+            <p class="text-[12px] text-slate-200 mt-1 leading-relaxed">${t('pwaEventDesc')}</p>
+          </div>
           ${body}
           <div class="space-y-1 pt-1">${buttons}</div>
         </div>
