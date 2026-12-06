@@ -388,7 +388,11 @@ function registerServiceWorker() {
 function init() {
   registerServiceWorker();
   if (isPwaStandalone()) return;
-  scheduleShow();
+  // Do NOT interrupt first-time visitors with a 1s auto-popup (caused 72% bounce in Clarity).
+  // Only auto-open when explicitly requested via ?lp_install=1; header install button remains always available.
+  if (forceRequested()) {
+    scheduleShow(300);
+  }
 }
 
 if (document.readyState === 'loading') {

@@ -25,13 +25,23 @@ let isSignUpMode = false;
 function renderLoginSection() {
   const inApp = isInAppBrowser();
   const isAndroid = isAndroidDevice();
+  const wantsSignup = (window.location.hash || '').includes('mode=signup');
+  isSignUpMode = wantsSignup;
   window.__openExternalForLogin = () => openInExternalBrowser();
 
   return `
     <main class="pt-20 px-4 max-w-[500px] mx-auto pb-32 page-enter">
       <div class="glass-card rounded-3xl p-8 shadow-xl text-center space-y-6 bg-white border border-slate-200">
-        <div class="w-16 h-16 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-2">
-          <span class="material-symbols-outlined text-4xl">lock</span>
+        <!-- First-300 Instant Free Ticket Banner -->
+        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-amber-400/40 rounded-2xl p-3.5 text-left text-white shadow-sm">
+          <div class="inline-flex items-center gap-1 text-[10px] font-black text-amber-300 bg-amber-400/15 border border-amber-400/30 px-2 py-0.5 rounded-full mb-1">
+            <span>🎁</span><span>${t('signupFreeTicketBadge')}</span>
+          </div>
+          <p class="font-black text-xs sm:text-[13px] text-amber-300 leading-snug">${t('signupFreeTicketTitle')}</p>
+        </div>
+
+        <div class="w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-1">
+          <span class="material-symbols-outlined text-3xl">${wantsSignup ? 'person_add' : 'lock'}</span>
         </div>
         <div>
           <h2 class="font-headline-sm text-2xl text-on-surface font-bold mb-1">${t('quickAccess')}</h2>
@@ -74,7 +84,7 @@ function renderLoginSection() {
 
         <!-- Email Auth Form -->
         <form id="email-auth-form" onsubmit="event.preventDefault(); window.__submitEmailAuth();" class="space-y-3 text-left">
-          <div id="signup-name-field" class="space-y-1 hidden">
+          <div id="signup-name-field" class="space-y-1 ${wantsSignup ? '' : 'hidden'}">
             <label class="text-xs font-bold text-on-surface-variant">${t('name')}</label>
             <input type="text" id="auth-name-input" class="w-full bg-surface-bright border border-outline-variant rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary outline-none" placeholder="홍길동">
           </div>
@@ -92,13 +102,13 @@ function renderLoginSection() {
             <input type="password" id="auth-pw-input" class="w-full bg-surface-bright border border-outline-variant rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary outline-none" placeholder="${t('pwPlaceholder')}" minlength="6" required>
           </div>
           <button type="submit" id="email-submit-btn" class="w-full py-3 bg-primary text-on-primary font-bold rounded-full hover:bg-primary-container transition-all active:scale-95 text-sm shadow-md mt-2 cursor-pointer">
-            ${t('emailLogin')}
+            ${wantsSignup ? t('emailSignup') : t('emailLogin')}
           </button>
         </form>
 
         <div class="flex justify-between items-center text-xs pt-1 px-1">
           <button onclick="window.__toggleAuthMode()" id="toggle-auth-btn" class="text-primary font-bold hover:underline cursor-pointer">
-            ${t('noAccountSignup')}
+            ${wantsSignup ? t('alreadyHaveAccount') : t('noAccountSignup')}
           </button>
           <button type="button" onclick="window.__openPasswordResetModal()" class="text-slate-400 hover:text-slate-600 cursor-pointer">
             ${t('findIdPw')}

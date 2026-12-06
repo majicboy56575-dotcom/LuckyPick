@@ -513,12 +513,12 @@ export function render() {
               ${t('heroDesc')}
             </p>
 
-            <div class="flex flex-wrap items-center gap-4">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+              ${loggedIn ? `
               <a href="#box_lineup" class="px-8 py-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black rounded-2xl shadow-xl transition-all active:scale-95 flex items-center gap-2">
                 <span class="material-symbols-outlined">package_2</span>
                 ${t('heroBrowseBtn')}
               </a>
-              ${loggedIn ? `
               <div class="flex items-center gap-3 px-4 py-3 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 text-xs">
                 <div>
                   <span class="text-gray-300 text-[10px] block">${t('myPointsLabel')}</span>
@@ -531,9 +531,13 @@ export function render() {
                 </div>
               </div>
               ` : `
-              <a href="#profile?redirect=home" id="hero-login-cta" class="flex items-center gap-2 px-5 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-2xl border border-white/20 text-xs font-bold text-white transition-all active:scale-95">
-                <span class="material-symbols-outlined text-amber-300 text-lg">login</span>
-                <span>${t('heroLoginCta')}</span>
+              <a href="#profile?redirect=home&mode=signup" id="hero-free-ticket-cta" class="w-full sm:w-auto px-6 sm:px-8 py-4 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black rounded-2xl shadow-xl shadow-amber-500/25 transition-all active:scale-95 flex items-center justify-center gap-2 text-sm sm:text-base">
+                <span class="material-symbols-outlined text-xl">confirmation_number</span>
+                <span>${t('heroFreeTicketCta')}</span>
+              </a>
+              <a href="#box_lineup" class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3.5 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-2xl border border-white/20 text-xs sm:text-sm font-bold text-white transition-all active:scale-95">
+                <span class="material-symbols-outlined text-amber-300 text-lg">package_2</span>
+                <span>${t('heroBrowseBtn')}</span>
               </a>
               `}
             </div>

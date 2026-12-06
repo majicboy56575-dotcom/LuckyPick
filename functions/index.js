@@ -519,20 +519,74 @@ exports.createUserProfile = onCall({ region: "asia-northeast3" }, async (request
   const isAdmin = email === ADMIN_EMAIL;
 
   if (!docSnap.exists) {
-    await userRef.set({
-      uid,
-      displayName,
-      email,
-      provider,
-      isAdmin,
-      points: 0,
-      goldenTickets: 0,
-      vault: [],
-      shippingRequests: [],
-      ticketRefundNotices: [],
-      createdAt: Date.now(),
+    const now = Date.now();
+    const eventRef = db.collection("events").doc(WELCOME_EVENT_ID);
+    const eligibleForWelcome = Boolean(email) && !WELCOME_EVENT_EXCLUDED_EMAILS.has(email);
+
+    const welcomeResult = await db.runTransaction(async (tx) => {
+      const existingSnap = await tx.get(userRef);
+      if (existingSnap.exists) return { created: false, granted: false, rank: null };
+
+      let granted = false;
+      let rank = null;
+      let ticketAmt = 0;
+      let maxCap = WELCOME_EVENT_MAX;
+
+      if (eligibleForWelcome) {
+        const eventSnap = await tx.get(eventRef);
+        const eventData = eventSnap.exists
+          ? eventSnap.data()
+          : { enabled: true, maxRecipients: WELCOME_EVENT_MAX, grantedCount: 0, ticketAmount: WELCOME_EVENT_TICKETS };
+        maxCap = Number(eventData.maxRecipients) || WELCOME_EVENT_MAX;
+        const curCount = Number(eventData.grantedCount) || 0;
+        const cfgTickets = Number(eventData.ticketAmount) || WELCOME_EVENT_TICKETS;
+
+        if (eventData.enabled !== false && curCount < maxCap) {
+          granted = true;
+          rank = curCount + 1;
+          ticketAmt = cfgTickets;
+          tx.set(eventRef, {
+            enabled: true,
+            maxRecipients: maxCap,
+            grantedCount: rank,
+            ticketAmount: cfgTickets,
+            updatedAt: now,
+          }, { merge: true });
+        }
+      }
+
+      const newUserDoc = {
+        uid,
+        displayName,
+        email,
+        provider,
+        isAdmin,
+        points: 0,
+        goldenTickets: granted ? ticketAmt : 0,
+        vault: [],
+        shippingRequests: [],
+        ticketRefundNotices: [],
+        createdAt: now,
+      };
+      if (granted) {
+        newUserDoc.welcomeEventNotice = {
+          eventId: WELCOME_EVENT_ID,
+          tickets: ticketAmt,
+          rank,
+          maxRecipients: maxCap,
+          grantedAt: now,
+          dismissed: false,
+        };
+      }
+      tx.set(userRef, newUserDoc);
+      return { created: true, granted, rank };
     });
-    console.log(`[Auth] Created user profile: ${displayName} (${email}) - Initialized with 0P / 0 Tickets (welcome ticket granted on PWA app open)`);
+
+    if (welcomeResult.granted) {
+      console.log(`[Auth] Created user profile & granted First-300 Welcome Ticket: ${displayName} (${email}) rank #${welcomeResult.rank}/${WELCOME_EVENT_MAX}`);
+    } else if (welcomeResult.created) {
+      console.log(`[Auth] Created user profile: ${displayName} (${email}) - Initialized with 0P / 0 Tickets`);
+    }
   } else {
     const data = docSnap.data();
     const updates = {};
