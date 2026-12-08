@@ -65,38 +65,39 @@ export function openProductPurchaseModal(itemId, tierId) {
   const hasEnoughPoints = currentPts >= price;
 
   const modalHtml = `
-    <div class="fixed inset-0 z-[90] flex items-center justify-center p-4 modal-backdrop" id="purchase-confirm-modal" onclick="if(event.target===this)window.__closePurchaseModal()">
-      <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in-95 flex flex-col">
-        <!-- Header -->
-        <div class="p-5 bg-gradient-to-r ${tier.color || 'from-slate-900 to-indigo-950'} text-white flex justify-between items-center">
+    <div class="fixed inset-0 z-[90] flex items-center justify-center p-2.5 sm:p-4 modal-backdrop" id="purchase-confirm-modal" onclick="if(event.target===this)window.__closePurchaseModal()">
+      <div class="bg-white w-full max-w-md max-h-[92dvh] rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in-95 flex flex-col">
+        <!-- Header (Fixed) -->
+        <div class="px-4 py-3 sm:p-5 bg-gradient-to-r ${tier.color || 'from-slate-900 to-indigo-950'} text-white flex justify-between items-center shrink-0">
           <div>
             <span class="text-[10px] font-black bg-white/20 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
               ${t('purchaseHeaderBadge')}
             </span>
-            <h3 class="text-lg font-black mt-1">${t('purchaseHeaderTitle')}</h3>
+            <h3 class="text-base sm:text-lg font-black mt-0.5 sm:mt-1">${t('purchaseHeaderTitle')}</h3>
           </div>
-          <button onclick="window.__closePurchaseModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+          <button onclick="window.__closePurchaseModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer">
             <span class="material-symbols-outlined text-lg">close</span>
           </button>
         </div>
 
-        <div class="p-6 space-y-5">
+        <!-- Scrollable Body (Auto-fits any mobile screen) -->
+        <div class="px-4 py-3 sm:p-5 space-y-3 sm:space-y-4 overflow-y-auto flex-1 min-h-0 overscroll-contain custom-scrollbar">
           <!-- 3 Products Selector -->
-          <div class="space-y-2">
+          <div class="space-y-1.5">
             <div class="flex justify-between items-center text-xs">
               <span class="font-bold text-gray-700">${t('selectProductLabel')}</span>
               <span class="text-[10px] text-primary font-bold">${t('fixedPriceGuarantee')}</span>
             </div>
-            <div class="grid grid-cols-3 gap-2">
+            <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
               ${(tier.items || []).map(it => {
                 const isSelected = it.id === item.id;
                 const itName = locItemName(it);
                 return `
-                  <button type="button" onclick="window.__switchModalProduct('${it.id}', '${tier.id}')" class="p-2 rounded-2xl border text-left flex flex-col items-center gap-1.5 transition-all ${isSelected ? 'bg-primary/5 border-primary ring-2 ring-primary/20 text-gray-900 font-extrabold shadow-xs' : 'bg-white border-slate-200 text-gray-500 hover:bg-slate-50'}">
-                    <div class="w-12 h-12 rounded-xl bg-slate-50 p-1 flex items-center justify-center overflow-hidden border border-slate-100">
+                  <button type="button" onclick="window.__switchModalProduct('${it.id}', '${tier.id}')" class="p-1.5 sm:p-2 rounded-2xl border text-left flex flex-col items-center gap-1 transition-all cursor-pointer ${isSelected ? 'bg-primary/5 border-primary ring-2 ring-primary/20 text-gray-900 font-extrabold shadow-xs' : 'bg-white border-slate-200 text-gray-500 hover:bg-slate-50'}">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-slate-50 p-1 flex items-center justify-center overflow-hidden border border-slate-100">
                       <img src="${it.image || 'assets/products/phonestand_metal.jpg'}" alt="${itName}" onerror="this.onerror=null; this.src='assets/products/phonestand_metal.jpg';" class="w-full h-full object-contain">
                     </div>
-                    <span class="text-[10px] text-center line-clamp-1 w-full text-center leading-tight">${itName}</span>
+                    <span class="text-[10px] text-center line-clamp-1 w-full leading-tight">${itName}</span>
                     <span class="text-[9px] font-mono font-bold ${isSelected ? 'text-primary' : 'text-gray-400'}">₩${(it.retailPrice || tier.price).toLocaleString()}</span>
                   </button>
                 `;
@@ -105,89 +106,90 @@ export function openProductPurchaseModal(itemId, tierId) {
           </div>
 
           <!-- Product Preview Card -->
-          <div class="flex items-center gap-4 p-4 bg-slate-50 border border-slate-200/80 rounded-2xl">
-            <div class="w-20 h-20 rounded-xl bg-white border border-slate-200 p-1 flex-shrink-0 flex items-center justify-center overflow-hidden shadow-xs">
+          <div class="flex items-center gap-3 p-3 sm:p-3.5 bg-slate-50 border border-slate-200/80 rounded-2xl">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-white border border-slate-200 p-1 flex-shrink-0 flex items-center justify-center overflow-hidden shadow-xs">
               <img src="${item.image || 'assets/products/phonestand_metal.jpg'}" alt="${locItemName(item)}" onerror="this.onerror=null; this.src='assets/products/phonestand_metal.jpg';" class="w-full h-full object-contain">
             </div>
             <div class="flex-grow min-w-0">
               <span class="text-[10px] font-extrabold text-primary bg-primary/10 px-2 py-0.5 rounded">${locTierName(tier)} ${t('selectedTierSuffix')}</span>
-              <h4 class="font-extrabold text-sm text-gray-900 mt-1 line-clamp-2 leading-snug">${locItemName(item)}</h4>
-              <div class="flex items-baseline gap-1 mt-1">
-                <span class="text-xs text-gray-400 font-bold">${t('retail')}:</span>
-                <span class="text-base font-black text-gray-900 font-mono">₩${price.toLocaleString()}${t('wonUnit')}</span>
+              <h4 class="font-extrabold text-xs sm:text-sm text-gray-900 mt-0.5 line-clamp-2 leading-snug">${locItemName(item)}</h4>
+              <div class="flex items-baseline gap-1 mt-0.5">
+                <span class="text-[11px] text-gray-400 font-bold">${t('retail')}:</span>
+                <span class="text-sm sm:text-base font-black text-gray-900 font-mono">₩${price.toLocaleString()}${t('wonUnit')}</span>
               </div>
             </div>
           </div>
 
           <!-- Bonus Golden Ticket Promotion Box -->
-          <div class="p-3.5 bg-gradient-to-r from-amber-500/10 via-yellow-500/10 to-amber-500/10 border border-amber-300 rounded-2xl flex items-center justify-between text-xs">
-            <div class="flex items-center gap-2">
-              <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 text-slate-950 flex items-center justify-center font-black shadow-xs">
+          <div class="p-2.5 sm:p-3 bg-gradient-to-r from-amber-500/10 via-yellow-500/10 to-amber-500/10 border border-amber-300 rounded-2xl flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 text-slate-950 flex items-center justify-center font-black shadow-xs shrink-0">
                 🎫
               </span>
-              <div>
-                <p class="font-bold text-amber-950">${t('bonusTicketTitle')}</p>
-                <p class="text-[11px] text-amber-800">${t('bonusTicketDesc', { n: earnedTickets })}</p>
+              <div class="min-w-0">
+                <p class="font-bold text-amber-950 text-[11px] sm:text-xs leading-tight">${t('bonusTicketTitle')}</p>
+                <p class="text-[10px] sm:text-[11px] text-amber-800 leading-tight mt-0.5">${t('bonusTicketDesc', { n: earnedTickets })}</p>
               </div>
             </div>
-            <span class="text-xs font-black text-amber-600 font-mono">+${earnedTickets}${t('ticketUnit')}</span>
+            <span class="text-xs sm:text-sm font-black text-amber-600 font-mono shrink-0 ml-2">+${earnedTickets}${t('ticketUnit')}</span>
           </div>
 
           <!-- Payment Summary -->
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs space-y-2">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 sm:p-3.5 text-[11px] sm:text-xs space-y-1.5">
             <div class="flex justify-between items-center">
               <span class="text-gray-500">${t('orderAmountLabel')}</span>
-              <span class="font-black text-gray-900 text-sm font-mono">₩${price.toLocaleString()}${t('wonUnit')}</span>
+              <span class="font-black text-gray-900 text-xs sm:text-sm font-mono">₩${price.toLocaleString()}${t('wonUnit')}</span>
             </div>
-            <div class="flex justify-between items-center">
-              <span class="text-gray-500">${t('deliveryStorageLabel')}</span>
-              <span class="font-bold text-emerald-700">${t('deliveryStorageValue')}</span>
+            <div class="flex justify-between items-center gap-2">
+              <span class="text-gray-500 shrink-0">${t('deliveryStorageLabel')}</span>
+              <span class="font-bold text-emerald-700 text-right">${t('deliveryStorageValue')}</span>
             </div>
             <div class="flex justify-between items-center gap-2">
               <span class="text-gray-500 shrink-0">${t('preShipReturnLabel')}</span>
               <span class="font-semibold text-slate-600 text-right">${t('preShipReturnValue')}</span>
             </div>
-            <div class="flex justify-between items-center border-t border-slate-200 pt-2">
+            <div class="flex justify-between items-center border-t border-slate-200 pt-1.5">
               <span class="text-gray-500">${t('myPointsLabel')}</span>
               <span class="font-bold ${hasEnoughPoints ? 'text-gray-900' : 'text-red-500'} font-mono">
                 ₩${currentPts.toLocaleString()} P ${!hasEnoughPoints ? t('insufficientTag') : ''}
               </span>
             </div>
           </div>
+        </div>
 
-          <!-- Payment Options (Card Only - Hybrid Points + Card Supported) -->
-          <div class="space-y-2.5">
+        <!-- Sticky Bottom Payment Actions (Always visible on every mobile screen) -->
+        <div class="px-4 py-3 sm:px-5 sm:py-3.5 bg-white border-t border-slate-100 shrink-0 space-y-2">
+          <div class="space-y-2">
             ${hasEnoughPoints ? `
-              <button onclick="window.__executePurchaseWithPoints('${item.id}', '${tier.id}')" class="w-full py-4 bg-gradient-to-r from-primary to-indigo-700 text-white font-black rounded-2xl shadow-lg hover:opacity-95 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer">
-                <span class="material-symbols-outlined text-xl">shopping_cart_checkout</span>
+              <button onclick="window.__executePurchaseWithPoints('${item.id}', '${tier.id}')" class="w-full py-3 sm:py-3.5 bg-gradient-to-r from-primary to-indigo-700 text-white font-black rounded-2xl shadow-lg hover:opacity-95 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer text-xs sm:text-sm">
+                <span class="material-symbols-outlined text-lg sm:text-xl">shopping_cart_checkout</span>
                 <span>${t('payWithPointsBtn', { price: price.toLocaleString() })}</span>
               </button>
             ` : currentPts > 0 ? (() => {
               const ptsToUse = Math.min(currentPts, Math.max(0, price - 100));
               const cardRemainder = Math.max(100, price - ptsToUse);
               return `
-                <button onclick="window.__processDirectPayment('${tier.id}', ${cardRemainder}, 'danal_card', '${item.id}', ${ptsToUse})" class="w-full py-4 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black rounded-2xl shadow-lg shadow-amber-500/20 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer text-sm">
-                  <span class="material-symbols-outlined text-xl">credit_card</span>
+                <button onclick="window.__processDirectPayment('${tier.id}', ${cardRemainder}, 'danal_card', '${item.id}', ${ptsToUse})" class="w-full py-3 sm:py-3.5 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black rounded-2xl shadow-lg shadow-amber-500/20 active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs sm:text-sm">
+                  <span class="material-symbols-outlined text-lg sm:text-xl">credit_card</span>
                   <span>${t('payHybridCardBtn', { pts: ptsToUse.toLocaleString(), card: cardRemainder.toLocaleString() })}</span>
                 </button>
               `;
             })() : `
-              <div class="p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 text-left">
+              <div class="p-2.5 bg-red-50 border border-red-200 rounded-xl text-[11px] text-red-700 text-left">
                 ${t('insufficientPointsNotice')}
               </div>
             `}
 
-            <button onclick="window.__processDirectPayment('${tier.id}', ${price}, 'danal_card', '${item.id}', 0)" class="w-full py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-2xl shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 text-xs cursor-pointer">
+            <button onclick="window.__processDirectPayment('${tier.id}', ${price}, 'danal_card', '${item.id}', 0)" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-2xl shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 text-xs cursor-pointer">
               <span class="material-symbols-outlined text-sm">credit_card</span>
               <span>${t('payWithCardDirectBtn')}</span>
             </button>
           </div>
-        </div>
-
-        <div class="p-3.5 bg-gray-50 border-t border-gray-100 text-center">
-          <button onclick="window.__closePurchaseModal()" class="text-xs font-bold text-gray-400 hover:text-gray-600">
-            ${t('cancelAndClose')}
-          </button>
+          <div class="text-center pt-0.5">
+            <button onclick="window.__closePurchaseModal()" class="text-xs font-bold text-gray-400 hover:text-gray-600 cursor-pointer py-1 px-4">
+              ${t('cancelAndClose')}
+            </button>
+          </div>
         </div>
       </div>
     </div>`;
@@ -376,7 +378,7 @@ window.__processDirectPayment = async (tierId, amount, method, itemId, pointsToU
   const tier = tiers.find(b => b.id === tierId);
   const tierName = tier ? tier.name : '상품 구매';
 
-  const modalContainer = document.querySelector('#direct-pay-modal .space-y-2\\.5') || document.querySelector('#purchase-confirm-modal .space-y-2\\.5');
+  const modalContainer = document.querySelector('#direct-pay-modal .space-y-2\\.5') || document.querySelector('#purchase-confirm-modal .space-y-2');
   const originalHtml = modalContainer ? modalContainer.innerHTML : '';
 
   const showLoading = (label) => {

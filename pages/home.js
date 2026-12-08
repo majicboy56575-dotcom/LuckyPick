@@ -397,7 +397,7 @@ function renderApplyTicketModal(raffleId, raffleTitle, userTickets) {
 
   return `
     <div class="fixed inset-0 z-[100] flex items-center justify-center p-4 modal-backdrop" id="apply-ticket-modal" onclick="if(event.target===this)window.__closeApplyTicketModal()">
-      <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-6 animate-in zoom-in-95">
+      <div class="bg-white w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-3xl shadow-2xl p-5 sm:p-6 animate-in zoom-in-95 custom-scrollbar">
         <div class="flex justify-between items-center mb-4">
           <h3 class="text-lg font-bold text-gray-900">${t('applyTicketTitle')}</h3>
           <button onclick="window.__closeApplyTicketModal()" class="text-gray-400 hover:text-gray-600">

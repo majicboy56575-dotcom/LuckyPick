@@ -411,7 +411,7 @@ function renderSingleShippingModal(vaultItemId, itemTitle, itemImage, itemPrice)
 function renderPointsPaymentModal(points, amount) {
   return `
     <div class="fixed inset-0 z-[100] flex items-center justify-center p-4 modal-backdrop" id="charge-pay-modal" onclick="if(event.target===this)window.__closeChargePayModal()">
-      <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in-95">
+      <div class="bg-white w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-3xl shadow-2xl animate-in zoom-in-95 custom-scrollbar">
         <div class="p-6 bg-slate-900 text-white flex justify-between items-center">
           <div>
             <h3 class="font-bold text-lg">${t('chargeModalTitle')}</h3>

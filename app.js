@@ -270,7 +270,7 @@ function renderDrawResultNotification() {
       const showFriendInvite = rank < max;
       return `
         <div class="fixed inset-0 z-[125] flex items-center justify-center p-4 modal-backdrop bg-black/70 backdrop-blur-sm" id="welcome-event-modal" onclick="if(event.target===this)window.__dismissWelcomeEventModal('${wKey}')">
-          <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden text-center p-7 relative animate-in zoom-in-95">
+          <div class="bg-white w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-3xl shadow-2xl text-center p-6 sm:p-7 relative animate-in zoom-in-95 custom-scrollbar">
             <button class="absolute top-4 right-4 w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-400 transition-colors cursor-pointer" onclick="window.__dismissWelcomeEventModal('${wKey}')" title="${t('close')}">
               <span class="material-symbols-outlined">close</span>
             </button>
@@ -365,7 +365,7 @@ function renderDrawResultNotification() {
       const groupNum = w.groupNumber || 1;
       return `
         <div class="fixed inset-0 z-[120] flex items-center justify-center p-4 modal-backdrop bg-black/70 backdrop-blur-sm" id="draw-result-modal-${raffle.id}" onclick="if(event.target===this)window.__closeDrawNotification('${noticeKey}')">
-          <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden text-center p-7 relative animate-in zoom-in-95">
+          <div class="bg-white w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-3xl shadow-2xl text-center p-6 sm:p-7 relative animate-in zoom-in-95 custom-scrollbar">
             <button class="absolute top-4 right-4 w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-400 transition-colors cursor-pointer" onclick="window.__closeDrawNotification('${noticeKey}')" title="${t('close')}">
               <span class="material-symbols-outlined">close</span>
             </button>

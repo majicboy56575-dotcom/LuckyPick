@@ -158,6 +158,9 @@ body {
   padding-top: max(1rem, calc(var(--safe-top) + 0.5rem));
   padding-bottom: max(1rem, calc(var(--safe-bottom) + 0.5rem));
 }
+.modal-backdrop > div {
+  max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 1.5rem);
+}
 
 /* --- Hide scrollbar for language selector --- */
 .hide-scrollbar {
