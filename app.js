@@ -10,7 +10,7 @@ import { getTicketRefundNotices, clearTicketRefundNotices, getSuperRaffles, getA
 import { executeUnboxingAnimation } from '/services/unboxing-modal.js';
 import { isPwaStandalone } from '/services/pwa-install.js'; // PWA: app install prompt (Android one-tap / iPhone guide / in-app browser escape)
 
-import * as homePage from './pages/home.js?v=20261206_V80';
+import * as homePage from './pages/home.js?v=20261208_V81';
 import * as historyPage from './pages/history.js?v=20261130_V72';
 import * as profilePage from './pages/profile.js?v=20261206_V80';
 import * as adminPage from './pages/admin.js?v=20261130_V72';
@@ -256,13 +256,15 @@ function renderDrawResultNotification() {
   const uid = authUser.uid;
   const dismissed = new Set(getDismissedNoticeKeys(uid));
 
-  // 0-A. First-200 Welcome Event Modal (7 languages + rank + friend invite when rank < max)
+  // 0-A. First-300 Welcome Event Modal (supports both 4,000P credit & legacy ticket notices)
   const userDoc = getCurrentUserDocCache();
   const welcomeNotice = userDoc?.welcomeEventNotice;
   if (welcomeNotice && !welcomeNotice.dismissed) {
     const max = Number(welcomeNotice.maxRecipients) || 300;
     const rank = Number(welcomeNotice.rank) || 1;
-    const tickets = Number(welcomeNotice.tickets) || 1;
+    const grantedPts = Number(welcomeNotice.points) || 0;
+    const tickets = Number(welcomeNotice.tickets) || 0;
+    const isPointsReward = grantedPts > 0;
     const wKey = `welcome_${welcomeNotice.eventId || 'welcome_300'}_${rank}`;
     if (!dismissed.has(wKey)) {
       const showFriendInvite = rank < max;
@@ -273,7 +275,7 @@ function renderDrawResultNotification() {
               <span class="material-symbols-outlined">close</span>
             </button>
             <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-amber-400 to-yellow-300 flex items-center justify-center mx-auto mb-4 shadow-lg">
-              <span class="material-symbols-outlined text-slate-950 text-5xl">confirmation_number</span>
+              <span class="material-symbols-outlined text-slate-950 text-5xl">${isPointsReward ? 'redeem' : 'confirmation_number'}</span>
             </div>
             <span class="inline-block text-[10px] font-black uppercase tracking-wider bg-amber-400 text-slate-950 px-3 py-1 rounded-full mb-2">
               🎉 ${t('welcomeEventBadge', { max })}
@@ -282,11 +284,11 @@ function renderDrawResultNotification() {
               ${t('welcomeEventTitle', { max, rank })}
             </h2>
             <p class="text-xs text-slate-600 mb-4 leading-relaxed">
-              ${t('welcomeEventDesc', { tickets })}
+              ${isPointsReward ? t('welcomeEventPointsDesc', { points: grantedPts.toLocaleString() }) : t('welcomeEventDesc', { tickets: tickets || 1 })}
             </p>
             <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 mb-4 flex items-center justify-between">
-              <span class="text-xs font-bold text-amber-900">GOLDEN TICKET</span>
-              <span class="font-mono text-xl font-black text-amber-600">+${tickets}</span>
+              <span class="text-xs font-bold text-amber-900">${isPointsReward ? t('welcomeEventPointsLabel') : 'GOLDEN TICKET'}</span>
+              <span class="font-mono text-xl font-black text-amber-600">${isPointsReward ? `+₩${grantedPts.toLocaleString()}` : `+${tickets || 1}`}</span>
             </div>
             ${showFriendInvite ? `
             <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3.5 mb-5 text-left space-y-2.5">
@@ -561,9 +563,17 @@ function navigate() {
         const { status, returnParams, amount, productId, itemId, tid } = event.data;
         if (itemId) sessionStorage.setItem('danal_pending_item_id', itemId);
         if (status === 'card_confirmed') {
+          document.getElementById('purchase-confirm-modal')?.remove();
+          document.getElementById('direct-pay-modal')?.remove();
           await handlePaymentSuccessAction(productId, amount, '다날 신용카드', tid || '');
         } else if (status === 'card_failed') {
+          document.getElementById('purchase-confirm-modal')?.remove();
+          document.getElementById('direct-pay-modal')?.remove();
           alert(`⚠️ 결제 승인 실패\n\n${event.data.msg || '카드사 승인이 거절되었습니다.'}${event.data.code ? ` (코드: ${event.data.code})` : ''}`);
+        } else if (status === 'cancel') {
+          document.getElementById('purchase-confirm-modal')?.remove();
+          document.getElementById('direct-pay-modal')?.remove();
+          alert('다날 결제가 취소되었습니다.');
         } else if (status === 'card_return' && returnParams) {
           try {
             const result = await handleDanalSuccess(returnParams, amount, productId, null, 'card');

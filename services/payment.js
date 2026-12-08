@@ -34,7 +34,7 @@ const DANAL_CARD_RETURN_ENDPOINT = 'https://asia-northeast3-luckypick-ec4cf.clou
 /**
  * --- Danal Credit Card Integration ---
  */
-async function requestDanalCardPayment({ amount, itemName = '럭키픽 상품', productId, metadata = {} }) {
+async function requestDanalCardPayment({ amount, pointsToUse = 0, itemName = '럭키픽 상품', productId, metadata = {} }) {
   trackMetaEvent('InitiateCheckout', {
     content_name: itemName,
     content_ids: [productId],
@@ -101,6 +101,7 @@ async function requestDanalCardPayment({ amount, itemName = '럭키픽 상품', 
     readyRes = await readyDanalPaymentServer({
       method: 'card',
       amount: Number(amount),
+      pointsToUse: Math.max(0, Math.floor(Number(pointsToUse) || 0)),
       itemName,
       productId,
       itemId,
@@ -143,6 +144,19 @@ async function requestDanalCardPayment({ amount, itemName = '럭키픽 상품', 
     popup.document.open();
     popup.document.write(formHtml);
     popup.document.close();
+
+    // Prevent infinite spinner on parent modal if user manually closes the popup
+    const closeWatcher = setInterval(() => {
+      if (!popup || popup.closed) {
+        clearInterval(closeWatcher);
+        setTimeout(() => {
+          const modal = document.getElementById('purchase-confirm-modal') || document.getElementById('direct-pay-modal');
+          if (modal && modal.querySelector('.animate-spin')) {
+            modal.remove();
+          }
+        }, 1200);
+      }
+    }, 600);
   } else {
     // If popup blocked or on mobile device, submit in the current window
     const form = document.createElement('form');
@@ -265,6 +279,19 @@ async function requestDanalPhonePayment({ amount, itemName = '럭키픽 상품',
     popup.document.open();
     popup.document.write(formHtml);
     popup.document.close();
+
+    // Prevent infinite spinner on parent modal if user manually closes the popup
+    const closeWatcher = setInterval(() => {
+      if (!popup || popup.closed) {
+        clearInterval(closeWatcher);
+        setTimeout(() => {
+          const modal = document.getElementById('purchase-confirm-modal') || document.getElementById('direct-pay-modal');
+          if (modal && modal.querySelector('.animate-spin')) {
+            modal.remove();
+          }
+        }, 1200);
+      }
+    }, 600);
   } else {
     // If popup blocked or on mobile device, submit in current window
     const form = document.createElement('form');

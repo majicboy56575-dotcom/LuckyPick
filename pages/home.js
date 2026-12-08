@@ -99,10 +99,10 @@ function renderProductTierCard(box) {
         </span>
       </div>
 
-      <div class="absolute top-4 right-4 z-10">
-        <span class="bg-slate-900/80 backdrop-blur-md text-amber-300 font-extrabold text-[11px] px-3 py-1 rounded-full border border-amber-400/30 flex items-center gap-1 shadow-sm">
-          <span class="material-symbols-outlined text-[14px]">confirmation_number</span>
-          ${t('goldenTicketBonus', { n: box.goldenTickets })}
+      <div class="absolute top-3.5 right-3.5 z-10">
+        <span class="bg-slate-900/95 backdrop-blur-md text-amber-300 font-black text-sm sm:text-[15px] tracking-tight px-3.5 py-1.5 rounded-full border-2 border-amber-400/80 flex items-center gap-1.5 shadow-lg shadow-amber-500/20">
+          <span class="material-symbols-outlined text-[18px] text-amber-400">confirmation_number</span>
+          <span>${t('goldenTicketBonus', { n: box.goldenTickets })}</span>
         </span>
       </div>
 

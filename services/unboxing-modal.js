@@ -155,20 +155,29 @@ export function openProductPurchaseModal(itemId, tierId) {
             </div>
           </div>
 
-          <!-- Payment Options -->
+          <!-- Payment Options (Card Only - Hybrid Points + Card Supported) -->
           <div class="space-y-2.5">
             ${hasEnoughPoints ? `
-              <button onclick="window.__executePurchaseWithPoints('${item.id}', '${tier.id}')" class="w-full py-4 bg-gradient-to-r from-primary to-indigo-700 text-white font-black rounded-2xl shadow-lg hover:opacity-95 active:scale-95 transition-all flex items-center justify-center gap-2">
+              <button onclick="window.__executePurchaseWithPoints('${item.id}', '${tier.id}')" class="w-full py-4 bg-gradient-to-r from-primary to-indigo-700 text-white font-black rounded-2xl shadow-lg hover:opacity-95 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer">
                 <span class="material-symbols-outlined text-xl">shopping_cart_checkout</span>
                 <span>${t('payWithPointsBtn', { price: price.toLocaleString() })}</span>
               </button>
-            ` : `
+            ` : currentPts > 0 ? (() => {
+              const ptsToUse = Math.min(currentPts, Math.max(0, price - 100));
+              const cardRemainder = Math.max(100, price - ptsToUse);
+              return `
+                <button onclick="window.__processDirectPayment('${tier.id}', ${cardRemainder}, 'danal_card', '${item.id}', ${ptsToUse})" class="w-full py-4 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black rounded-2xl shadow-lg shadow-amber-500/20 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer text-sm">
+                  <span class="material-symbols-outlined text-xl">credit_card</span>
+                  <span>${t('payHybridCardBtn', { pts: ptsToUse.toLocaleString(), card: cardRemainder.toLocaleString() })}</span>
+                </button>
+              `;
+            })() : `
               <div class="p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 text-left">
                 ${t('insufficientPointsNotice')}
               </div>
             `}
 
-            <button onclick="window.__processDirectPayment('${tier.id}', ${price}, 'danal_card', '${item.id}')" class="w-full py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-2xl shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 text-xs">
+            <button onclick="window.__processDirectPayment('${tier.id}', ${price}, 'danal_card', '${item.id}', 0)" class="w-full py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-2xl shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 text-xs cursor-pointer">
               <span class="material-symbols-outlined text-sm">credit_card</span>
               <span>${t('payWithCardDirectBtn')}</span>
             </button>
@@ -361,7 +370,7 @@ window.__executePurchaseWithPoints = async (itemId, tierId) => {
   }
 };
 
-window.__processDirectPayment = async (tierId, amount, method, itemId) => {
+window.__processDirectPayment = async (tierId, amount, method, itemId, pointsToUse = 0) => {
   if (!requireLogin()) return;
   const tiers = getRandomBoxTiers();
   const tier = tiers.find(b => b.id === tierId);
@@ -395,6 +404,7 @@ window.__processDirectPayment = async (tierId, amount, method, itemId) => {
     try {
       await requestDanalCardPayment({
         amount: Number(amount),
+        pointsToUse: Math.max(0, Math.floor(Number(pointsToUse) || 0)),
         itemName: tierName,
         productId: tierId,
         metadata: { itemId }

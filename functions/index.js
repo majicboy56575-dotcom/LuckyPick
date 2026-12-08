@@ -497,7 +497,8 @@ exports.checkExpiredProducts = onSchedule(
 // ============================================
 const WELCOME_EVENT_ID = "welcome_300";
 const WELCOME_EVENT_MAX = 300;
-const WELCOME_EVENT_TICKETS = 1;
+const WELCOME_EVENT_POINTS = 4000;
+const WELCOME_EVENT_TICKETS = 0;
 const WELCOME_EVENT_EXCLUDED_EMAILS = new Set([
   "majicboy56575@gmail.com",
   "majicboy@naver.com",
@@ -529,27 +530,27 @@ exports.createUserProfile = onCall({ region: "asia-northeast3" }, async (request
 
       let granted = false;
       let rank = null;
-      let ticketAmt = 0;
+      let grantedPoints = 0;
       let maxCap = WELCOME_EVENT_MAX;
 
       if (eligibleForWelcome) {
         const eventSnap = await tx.get(eventRef);
         const eventData = eventSnap.exists
           ? eventSnap.data()
-          : { enabled: true, maxRecipients: WELCOME_EVENT_MAX, grantedCount: 0, ticketAmount: WELCOME_EVENT_TICKETS };
+          : { enabled: true, maxRecipients: WELCOME_EVENT_MAX, grantedCount: 0, pointsAmount: WELCOME_EVENT_POINTS };
         maxCap = Number(eventData.maxRecipients) || WELCOME_EVENT_MAX;
         const curCount = Number(eventData.grantedCount) || 0;
-        const cfgTickets = Number(eventData.ticketAmount) || WELCOME_EVENT_TICKETS;
+        const cfgPoints = Number(eventData.pointsAmount) || WELCOME_EVENT_POINTS;
 
         if (eventData.enabled !== false && curCount < maxCap) {
           granted = true;
           rank = curCount + 1;
-          ticketAmt = cfgTickets;
+          grantedPoints = cfgPoints;
           tx.set(eventRef, {
             enabled: true,
             maxRecipients: maxCap,
             grantedCount: rank,
-            ticketAmount: cfgTickets,
+            pointsAmount: cfgPoints,
             updatedAt: now,
           }, { merge: true });
         }
@@ -561,8 +562,8 @@ exports.createUserProfile = onCall({ region: "asia-northeast3" }, async (request
         email,
         provider,
         isAdmin,
-        points: 0,
-        goldenTickets: granted ? ticketAmt : 0,
+        points: granted ? grantedPoints : 0,
+        goldenTickets: 0,
         vault: [],
         shippingRequests: [],
         ticketRefundNotices: [],
@@ -571,7 +572,8 @@ exports.createUserProfile = onCall({ region: "asia-northeast3" }, async (request
       if (granted) {
         newUserDoc.welcomeEventNotice = {
           eventId: WELCOME_EVENT_ID,
-          tickets: ticketAmt,
+          points: grantedPoints,
+          tickets: 0,
           rank,
           maxRecipients: maxCap,
           grantedAt: now,
@@ -579,11 +581,11 @@ exports.createUserProfile = onCall({ region: "asia-northeast3" }, async (request
         };
       }
       tx.set(userRef, newUserDoc);
-      return { created: true, granted, rank };
+      return { created: true, granted, rank, grantedPoints };
     });
 
     if (welcomeResult.granted) {
-      console.log(`[Auth] Created user profile & granted First-300 Welcome Ticket: ${displayName} (${email}) rank #${welcomeResult.rank}/${WELCOME_EVENT_MAX}`);
+      console.log(`[Auth] Created user profile & granted First-300 Welcome ${welcomeResult.grantedPoints}P: ${displayName} (${email}) rank #${welcomeResult.rank}/${WELCOME_EVENT_MAX}`);
     } else if (welcomeResult.created) {
       console.log(`[Auth] Created user profile: ${displayName} (${email}) - Initialized with 0P / 0 Tickets`);
     }
@@ -1120,6 +1122,7 @@ exports.readyDanalPayment = onRequest(
       const {
         method = "card", // "card" | "phone"
         amount,
+        pointsToUse = 0,
         itemName = "럭키픽 상품",
         productId,
         itemId = "",
@@ -1128,6 +1131,7 @@ exports.readyDanalPayment = onRequest(
         cancelUrl,
         userAgent = "PC",
       } = bodyData;
+      const safePointsToUse = Math.max(0, Math.floor(Number(pointsToUse) || 0));
 
       const userEmail = (authUser && authUser.email) || bodyData.userEmail || "";
       const orderId = `LP_DANAL_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
@@ -1135,8 +1139,9 @@ exports.readyDanalPayment = onRequest(
       console.log(`[Danal Ready] Method: ${method}, UA: ${userAgent}, user: ${uid}, amount: ${amount}, product: ${productId}, item: ${itemId || itemName}`);
 
       if (method === "card") {
-        // Always use a clean RETURNURL with ZERO '&' query params so Danal never truncates it.
-        const cleanReturnUrl = "https://asia-northeast3-luckypick-ec4cf.cloudfunctions.net/danalCardReturn";
+        // Always use a clean RETURNURL matching the active Firebase project (dev or prod) with ZERO '&' query params.
+        const activeProjectId = process.env.GCLOUD_PROJECT || process.env.GCP_PROJECT || "luckypick-ec4cf";
+        const cleanReturnUrl = `https://asia-northeast3-${activeProjectId}.cloudfunctions.net/danalCardReturn`;
         const result = await readyDanalCardPayment({
           amount: Number(amount),
           itemName,
@@ -1161,6 +1166,7 @@ exports.readyDanalPayment = onRequest(
               itemId: itemId || "",
               itemName,
               amount: Number(amount),
+              pointsToUse: safePointsToUse,
               orderId,
               redirectBase,
               status: "pending",
@@ -1440,6 +1446,7 @@ exports.danalCardReturn = onRequest(
         productId: pending.productId || "",
         itemId: pending.itemId || "",
         amount: Number(pending.amount),
+        pointsToUse: Math.max(0, Math.floor(Number(pending.pointsToUse) || 0)),
         orderId: pending.orderId || tid,
         paymentKey: tid,
         method: "DANAL_CARD",
@@ -1707,9 +1714,11 @@ exports.purchaseProduct = onCall({ region: "asia-northeast3" }, async (request) 
     const userDoc = await transaction.get(userRef);
     const userData = userDoc.exists ? userDoc.data() : { points: 0, goldenTickets: 0, vault: [] };
 
+    const currentPoints = Number(userData.points) || 0;
     let payRef = null;
+    let hybridPointsUsed = 0;
+
     if (payMethod === "points") {
-      const currentPoints = Number(userData.points) || 0;
       if (currentPoints < itemPrice) {
         throw new HttpsError("failed-precondition", `포인트가 부족합니다. (보유: ${currentPoints.toLocaleString()}P / 필요: ${itemPrice.toLocaleString()}P)`);
       }
@@ -1733,12 +1742,14 @@ exports.purchaseProduct = onCall({ region: "asia-northeast3" }, async (request) 
       if (payData.consumed === true) {
         throw new HttpsError("already-exists", "이미 상품 지급이 완료된 결제입니다.");
       }
-      if (Number(payData.amount) < itemPrice) {
-        throw new HttpsError("failed-precondition", `결제 금액(${Number(payData.amount).toLocaleString()}원)이 상품 가격(${itemPrice.toLocaleString()}원)보다 부족합니다.`);
+      hybridPointsUsed = Math.max(0, Math.floor(Number(payData.pointsToUse) || 0));
+      if (hybridPointsUsed > 0 && currentPoints < hybridPointsUsed) {
+        throw new HttpsError("failed-precondition", `복합 결제에 필요한 보유 포인트가 부족합니다. (보유: ${currentPoints.toLocaleString()}P / 필요: ${hybridPointsUsed.toLocaleString()}P)`);
+      }
+      if (Number(payData.amount) + hybridPointsUsed < itemPrice) {
+        throw new HttpsError("failed-precondition", `결제 금액(${(Number(payData.amount) + hybridPointsUsed).toLocaleString()}원)이 상품 가격(${itemPrice.toLocaleString()}원)보다 부족합니다.`);
       }
     }
-
-    const currentPoints = Number(userData.points) || 0;
 
     const purchasedItem = {
       id: "vault_" + Date.now() + "_" + crypto.randomUUID().slice(0, 6),
@@ -1759,7 +1770,9 @@ exports.purchaseProduct = onCall({ region: "asia-northeast3" }, async (request) 
       paymentKey: payMethod === "points" ? "" : String(paymentKey)
     };
 
-    const newPoints = payMethod === "points" ? (currentPoints - itemPrice) : currentPoints;
+    const newPoints = payMethod === "points"
+      ? (currentPoints - itemPrice)
+      : Math.max(0, currentPoints - hybridPointsUsed);
     const newTickets = (Number(userData.goldenTickets) || 0) + earnedTickets;
     const updatedVault = [purchasedItem, ...(userData.vault || [])];
 
