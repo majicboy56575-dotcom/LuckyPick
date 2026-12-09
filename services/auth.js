@@ -9,6 +9,7 @@ import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebase
 import {
   getAuth,
   signInWithPopup,
+  signInWithCustomToken,
   getAdditionalUserInfo,
   GoogleAuthProvider,
   OAuthProvider,
@@ -19,8 +20,10 @@ import {
   signOut as firebaseSignOut,
   onAuthStateChanged as firebaseOnAuthStateChanged,
 } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
+import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-functions.js';
 
 const ADMIN_EMAIL = 'majicboy56575@gmail.com';
+const KAKAO_REST_API_KEY = 'ac12a3c43ed395ed4788c99decef6890';
 
 // --- Meta Pixel: CompleteRegistration Helper ---
 function trackMetaRegistration(method = 'email') {
@@ -152,6 +155,58 @@ async function sendPasswordReset(email) {
 }
 
 // --- Social Auth ---
+function signInWithKakao(redirectTarget = 'home') {
+  try {
+    sessionStorage.setItem('kakao_redirect_after', redirectTarget || 'home');
+  } catch (e) {}
+  const redirectUri = window.location.origin;
+  const authUrl =
+    `https://kauth.kakao.com/oauth/authorize` +
+    `?client_id=${encodeURIComponent(KAKAO_REST_API_KEY)}` +
+    `&redirect_uri=${encodeURIComponent(redirectUri)}` +
+    `&response_type=code` +
+    `&state=kakao`;
+  window.location.href = authUrl;
+}
+
+async function handleKakaoCallback(code) {
+  if (!firebaseAuth || !firebaseApp) throw new Error('Firebase Auth not initialized');
+  const fns = getFunctions(firebaseApp, 'asia-northeast3');
+  const kakaoLoginFn = httpsCallable(fns, 'kakaoLogin');
+  const redirectUri = window.location.origin;
+  const res = await kakaoLoginFn({ code, redirectUri });
+  const data = res?.data;
+  if (!data || !data.success || !data.customToken) {
+    throw new Error('카카오 로그인 토큰 발급에 실패했습니다.');
+  }
+
+  const cred = await signInWithCustomToken(firebaseAuth, data.customToken);
+  const u = data.user || {};
+  currentUser = {
+    uid: cred.user.uid,
+    displayName: u.displayName || cred.user.displayName || '카카오 회원',
+    email: u.email || cred.user.email || '',
+    photoURL: u.photoURL || cred.user.photoURL || null,
+    provider: 'kakao',
+    isAdmin: (u.email || cred.user.email) === ADMIN_EMAIL,
+  };
+
+  if (data.isNewUser) {
+    trackMetaRegistration('kakao');
+  }
+  await createUserProfile();
+
+  let redirectTarget = 'home';
+  try {
+    redirectTarget = sessionStorage.getItem('kakao_redirect_after') || 'home';
+    sessionStorage.removeItem('kakao_redirect_after');
+  } catch (e) {}
+
+  window.dispatchEvent(new CustomEvent('authStateChanged', { detail: { user: currentUser } }));
+  window.dispatchEvent(new CustomEvent('firestoreDataChanged'));
+  return { success: true, isNewUser: Boolean(data.isNewUser), redirectTarget };
+}
+
 async function signInWithGoogle() {
   if (!firebaseAuth) throw new Error('Firebase Auth not initialized');
 
@@ -259,7 +314,11 @@ function showLoginRequiredModal(message = '') {
         <p class="text-xs text-gray-500 mb-6 leading-relaxed whitespace-pre-line">${displayMsg}</p>
 
         <div class="space-y-2">
-          <button onclick="window.__goToLoginFromModal('${current}')" class="w-full py-3.5 bg-primary text-white font-bold rounded-2xl text-xs hover:bg-primary-container shadow-md transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer">
+          <button onclick="window.__kakaoLoginFromModal('${current}')" class="w-full py-3.5 bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-black rounded-2xl text-sm shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-1.19 4.38c-.1.36.31.65.62.44l5.19-3.46c.23.02.46.04.7.04 5.52 0 10-3.58 10-8.15C22 6.58 17.52 3 12 3z"/></svg>
+            <span>카카오로 3초 만에 시작하기</span>
+          </button>
+          <button onclick="window.__goToLoginFromModal('${current}')" class="w-full py-3 bg-primary text-white font-bold rounded-2xl text-xs hover:bg-primary-container shadow-sm transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer">
             <span class="material-symbols-outlined text-base">login</span>
             <span>${t('goToLoginBtn')}</span>
           </button>
@@ -277,6 +336,11 @@ function showLoginRequiredModal(message = '') {
 window.__closeLoginRequiredModal = () => {
   const modal = document.getElementById('login-required-modal');
   if (modal) modal.remove();
+};
+
+window.__kakaoLoginFromModal = (redirectTarget = 'home') => {
+  window.__closeLoginRequiredModal();
+  signInWithKakao(redirectTarget);
 };
 
 window.__goToLoginFromModal = (redirectTarget = 'home') => {
@@ -324,6 +388,8 @@ export {
   signUpWithEmail,
   signInWithEmail,
   sendPasswordReset,
+  signInWithKakao,
+  handleKakaoCallback,
   signInWithGoogle,
   signInWithApple,
   continueAsGuest,

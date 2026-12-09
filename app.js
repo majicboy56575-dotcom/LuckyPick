@@ -3,17 +3,19 @@
 // ============================================
 import { t, setLanguage, getCurrentLanguage, getAvailableLanguages, renderLanguageDropdown } from './i18n.js';
 // NOTE: auth.js must be imported WITHOUT a version query everywhere, so every file shares one module instance (one login state)
-import { getCurrentAuthUser, waitForAuth, isAdmin } from './services/auth.js';
+import { getCurrentAuthUser, waitForAuth, isAdmin, handleKakaoCallback, signInWithKakao } from './services/auth.js';
 import { getClosedProducts, getCurrentUser, getCurrentUserDocCache, chargeUserPointsServer, requestVaultShippingServer, dismissWelcomeEventNoticeServer } from './services/firestore.js';
 import { handleDanalSuccess } from '/services/payment.js';
 import { getTicketRefundNotices, clearTicketRefundNotices, getSuperRaffles, getAppliedGoldenTickets, setUserPoints, setAvailableGoldenTicketsCount, getUserPoints, getAvailableGoldenTicketsCount } from './services/randombox.js';
 import { executeUnboxingAnimation } from '/services/unboxing-modal.js';
 import { isPwaStandalone } from '/services/pwa-install.js'; // PWA: app install prompt (Android one-tap / iPhone guide / in-app browser escape)
 
-import * as homePage from './pages/home.js?v=20261208_V81';
+import * as homePage from './pages/home.js?v=20261209_V83';
 import * as historyPage from './pages/history.js?v=20261130_V72';
-import * as profilePage from './pages/profile.js?v=20261206_V80';
+import * as profilePage from './pages/profile.js?v=20261209_V83';
 import * as adminPage from './pages/admin.js?v=20261130_V72';
+
+window.__quickKakaoLogin = (redirectTarget = 'home') => signInWithKakao(redirectTarget);
 
 // Expose dev helpers to window
 window.setUserPoints = setUserPoints;
@@ -591,6 +593,49 @@ function navigate() {
         }
       }
     });
+  }
+
+  // --- Kakao OAuth Callback Handler (?code=...&state=kakao) ---
+  const kakaoCode = urlParams.get('code');
+  const kakaoState = urlParams.get('state');
+  const kakaoErr = urlParams.get('error');
+  if (kakaoState === 'kakao' && (kakaoCode || kakaoErr)) {
+    window.history.replaceState({}, document.title, window.location.pathname + (window.location.hash || '#home'));
+    if (kakaoErr || !kakaoCode) {
+      if (kakaoErr !== 'access_denied') {
+        alert(`카카오 로그인이 취소되었거나 실패했습니다. (${kakaoErr || 'code_missing'})`);
+      }
+      window.location.hash = '#profile';
+    } else if (!window.__kakaoHandling) {
+      window.__kakaoHandling = true;
+      const appEl = document.getElementById('app');
+      if (appEl) {
+        appEl.innerHTML = `
+          <div class="flex flex-col items-center justify-center min-h-screen px-6 text-center bg-surface">
+            <div class="w-16 h-16 rounded-2xl bg-[#FEE500] text-[#191919] flex items-center justify-center shadow-lg mb-4 animate-bounce">
+              <svg class="w-9 h-9" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-1.19 4.38c-.1.36.31.65.62.44l5.19-3.46c.23.02.46.04.7.04 5.52 0 10-3.58 10-8.15C22 6.58 17.52 3 12 3z"/></svg>
+            </div>
+            <h2 class="font-black text-lg text-gray-900 mb-1">카카오 3초 로그인 처리 중...</h2>
+            <p class="text-xs text-gray-500">선착순 300명 쇼핑지원금 4,000원 혜택을 확인하고 있습니다 🎁</p>
+          </div>`;
+      }
+      (async () => {
+        try {
+          const res = await handleKakaoCallback(kakaoCode);
+          window.__kakaoHandling = false;
+          const target = res?.redirectTarget || 'home';
+          window.location.hash = `#${target}`;
+          navigate();
+        } catch (err) {
+          window.__kakaoHandling = false;
+          console.error('[KakaoLogin] Callback error:', err);
+          alert(`카카오 로그인 오류: ${err?.message || '다시 시도해주세요.'}`);
+          window.location.hash = '#profile';
+          navigate();
+        }
+      })();
+      return;
+    }
   }
 
   // --- Danal Payment Redirect Handlers ---

@@ -15,10 +15,19 @@
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <title>LuckyPick | Premium Lucky Draw Market</title>
 
-  <!-- Google Fonts: Inter + JetBrains Mono -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
-  <!-- Material Symbols -->
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <!-- Preconnect critical origins to slash mobile LCP -->
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Google Fonts & Material Symbols (non-render-blocking for fast mobile LCP) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400..700,0..1&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400..700,0..1&display=swap" rel="stylesheet">
+  </noscript>
   <!-- Meta Pixel Code -->
   <script>
     !function(f,b,e,v,n,t,s)
@@ -238,11 +247,13 @@
 </head>
 <body class="font-body-md text-body-md">
   <div id="app">
-    <!-- SPA content rendered here -->
-    <div class="flex items-center justify-center min-h-screen">
-      <div class="text-center">
-        <span class="material-symbols-outlined text-primary text-6xl animate-pulse">package_2</span>
-        <p class="text-on-surface-variant mt-4 font-body-lg">Loading LuckyPick...</p>
+    <!-- Instant zero-JS above-the-fold hero shell for sub-1s mobile LCP -->
+    <div style="min-height:100vh;background:#f8f9ff;padding:72px 16px 32px;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;">
+      <div style="max-width:640px;margin:0 auto;border-radius:24px;padding:28px 22px;background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 55%,#0f172a 100%);color:#fff;box-shadow:0 20px 40px rgba(15,23,42,.25);">
+        <div style="display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(245,158,11,.2);border:1px solid rgba(251,191,36,.45);color:#fcd34d;font-size:12px;font-weight:800;margin-bottom:14px;">🎁 선착순 300명 한정 이벤트</div>
+        <h1 style="font-size:28px;line-height:1.25;font-weight:900;margin:0 0 10px;letter-spacing:-0.02em;">가입 즉시 4,000원 지급!<br><span style="color:#fcd34d;">1,000원 구매 시 에어팟 응모권 2장!</span></h1>
+        <p style="font-size:13px;line-height:1.55;color:#cbd5e1;margin:0 0 18px;">5,000원 정품(거치대·텀블러)을 지원금 적용 단 1,000원에 구매하고, 에어팟·아이폰·명품 응모권 2장을 무료로 받으세요.</p>
+        <div style="height:48px;border-radius:14px;background:#FEE500;color:#191919;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;">카카오로 3초 만에 4,000원 받기</div>
       </div>
     </div>
   </div>
@@ -252,22 +263,22 @@
   <script type="importmap">
   {
     "imports": {
-      "/firebase-config.js": "/firebase-config.js?v=20261208_V81",
-      "/i18n.js": "/i18n.js?v=20261208_V81",
-      "/services/i18n-ui.js": "/services/i18n-ui.js?v=20261208_V81",
-      "/services/auth.js": "/services/auth.js?v=20261208_V81",
-      "/services/firestore.js": "/services/firestore.js?v=20261208_V81",
-      "/services/payment.js": "/services/payment.js?v=20261208_V81",
-      "./services/payment.js": "/services/payment.js?v=20261208_V81",
-      "./payment.js": "/services/payment.js?v=20261208_V81",
-      "/services/randombox.js": "/services/randombox.js?v=20261208_V81",
-      "/services/unboxing-modal.js": "/services/unboxing-modal.js?v=20261208_V82",
-      "/services/pwa-install.js": "/services/pwa-install.js?v=20261208_V81"
+      "/firebase-config.js": "/firebase-config.js?v=20261209_V83",
+      "/i18n.js": "/i18n.js?v=20261209_V83",
+      "/services/i18n-ui.js": "/services/i18n-ui.js?v=20261209_V83",
+      "/services/auth.js": "/services/auth.js?v=20261209_V83",
+      "/services/firestore.js": "/services/firestore.js?v=20261209_V83",
+      "/services/payment.js": "/services/payment.js?v=20261209_V83",
+      "./services/payment.js": "/services/payment.js?v=20261209_V83",
+      "./payment.js": "/services/payment.js?v=20261209_V83",
+      "/services/randombox.js": "/services/randombox.js?v=20261209_V83",
+      "/services/unboxing-modal.js": "/services/unboxing-modal.js?v=20261209_V83",
+      "/services/pwa-install.js": "/services/pwa-install.js?v=20261209_V83"
     }
   }
   </script>
 
   <!-- Main App Module -->
-  <script type="module" src="app.js?v=20261208_V81"></script>
+  <script type="module" src="app.js?v=20261209_V83"></script>
 </body>
 </html>

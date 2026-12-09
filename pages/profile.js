@@ -4,7 +4,7 @@
 // ============================================
 import { t } from '../i18n.js';
 import { getCurrentUser, convertVaultItemToPointsServer, requestVaultShippingServer, chargeUserPointsServer, grantUserBalanceServer } from '../services/firestore.js';
-import { signInWithGoogle, signInWithApple, signInWithEmail, signUpWithEmail, sendPasswordReset, signOut, getCurrentAuthUser, isInAppBrowser, isAndroidDevice, openInExternalBrowser } from '../services/auth.js';
+import { signInWithKakao, signInWithGoogle, signInWithApple, signInWithEmail, signUpWithEmail, sendPasswordReset, signOut, getCurrentAuthUser, isInAppBrowser, isAndroidDevice, openInExternalBrowser } from '../services/auth.js';
 import { 
   getUserPoints, 
   setUserPoints, 
@@ -48,25 +48,28 @@ function renderLoginSection() {
           <p class="text-on-surface-variant text-sm">${t('loginSubtitle')}</p>
         </div>
 
-        ${inApp ? `
-        <div class="p-3.5 bg-amber-50 border border-amber-300 rounded-2xl text-left space-y-2.5">
-          <div class="flex items-start gap-2">
-            <span class="material-symbols-outlined text-amber-600 text-[18px] mt-0.5 shrink-0">open_in_browser</span>
-            <p class="text-xs text-amber-950 font-semibold leading-relaxed">
-              ${isAndroid
-                ? '인스타그램·페북·카톡 내장 브라우저에서는 구글 로그인이 차단됩니다. 아래 버튼으로 Chrome에서 열거나 이메일 간편가입을 이용해 주세요!'
-                : '인스타그램·페북 내장 브라우저에서는 구글 로그인이 제한됩니다. 우측 상단 ⋯ ➔ "Safari로 열기" 또는 아래 이메일 간편가입을 이용해 주세요!'}
-            </p>
-          </div>
-          <button type="button" onclick="window.__openExternalForLogin()" class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black rounded-xl text-xs transition-all active:scale-95 flex items-center justify-center gap-1.5 shadow-xs cursor-pointer">
-            <span class="material-symbols-outlined text-[16px]">launch</span>
-            <span>${isAndroid ? 'Chrome 브라우저로 1초 만에 열기' : 'Safari로 여는 방법 안내'}</span>
-          </button>
-        </div>
-        ` : ''}
-
-        <!-- Social Login -->
+        <!-- Primary 3-Second Kakao Login (Works 100% in Instagram/FB In-App Browsers) -->
         <div class="space-y-3">
+          <button onclick="window.__doLogin('kakao')" class="w-full flex items-center justify-center gap-2.5 bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] px-6 py-3.5 rounded-full transition-all font-black shadow-lg shadow-amber-400/25 active:scale-95 text-sm sm:text-[15px] cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-1.19 4.38c-.1.36.31.65.62.44l5.19-3.46c.23.02.46.04.7.04 5.52 0 10-3.58 10-8.15C22 6.58 17.52 3 12 3z"/></svg>
+            <span>카카오로 3초 만에 시작하기</span>
+          </button>
+
+          ${inApp ? `
+          <div class="p-3 bg-amber-50 border border-amber-200 rounded-2xl text-left space-y-2">
+            <div class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-amber-600 text-[16px] mt-0.5 shrink-0">info</span>
+              <p class="text-[11px] text-amber-950 font-semibold leading-relaxed">
+                위 <strong>카카오 3초 시작하기</strong>는 인스타·페북 브라우저에서도 바로 됩니다! (구글 로그인만 ${isAndroid ? 'Chrome' : 'Safari'}에서 이용 가능)
+              </p>
+            </div>
+            <button type="button" onclick="window.__openExternalForLogin()" class="w-full py-2 bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold rounded-xl text-[11px] transition-all active:scale-95 flex items-center justify-center gap-1 cursor-pointer">
+              <span class="material-symbols-outlined text-[14px]">launch</span>
+              <span>${isAndroid ? '구글 로그인용 Chrome으로 열기' : 'Safari로 여는 방법 안내'}</span>
+            </button>
+          </div>
+          ` : ''}
+
           <button onclick="window.__doLogin('google')" class="w-full flex items-center justify-center gap-3 bg-white border border-outline-variant px-6 py-3 rounded-full hover:bg-surface-bright transition-all font-semibold text-on-surface shadow-sm active:scale-95 text-sm cursor-pointer">
             <svg class="w-5 h-5" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
             ${t('continueGoogle')}
@@ -84,10 +87,6 @@ function renderLoginSection() {
 
         <!-- Email Auth Form -->
         <form id="email-auth-form" onsubmit="event.preventDefault(); window.__submitEmailAuth();" class="space-y-3 text-left">
-          <div id="signup-name-field" class="space-y-1 ${wantsSignup ? '' : 'hidden'}">
-            <label class="text-xs font-bold text-on-surface-variant">${t('name')}</label>
-            <input type="text" id="auth-name-input" class="w-full bg-surface-bright border border-outline-variant rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary outline-none" placeholder="홍길동">
-          </div>
           <div class="space-y-1">
             <label class="text-xs font-bold text-on-surface-variant">${t('emailAddress')}</label>
             <input type="email" id="auth-email-input" class="w-full bg-surface-bright border border-outline-variant rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary outline-none" placeholder="user@example.com" required>
@@ -725,16 +724,13 @@ function renderChargeTab() {
 export function render() {
   window.__toggleAuthMode = () => {
     isSignUpMode = !isSignUpMode;
-    const nameField = document.getElementById('signup-name-field');
     const submitBtn = document.getElementById('email-submit-btn');
     const toggleBtn = document.getElementById('toggle-auth-btn');
 
     if (isSignUpMode) {
-      if (nameField) nameField.classList.remove('hidden');
       if (submitBtn) submitBtn.textContent = t('emailSignup');
       if (toggleBtn) toggleBtn.textContent = t('alreadyHaveAccount');
     } else {
-      if (nameField) nameField.classList.add('hidden');
       if (submitBtn) submitBtn.textContent = t('emailLogin');
       if (toggleBtn) toggleBtn.textContent = t('noAccountSignup');
     }
@@ -743,7 +739,6 @@ export function render() {
   window.__submitEmailAuth = async () => {
     const email = document.getElementById('auth-email-input')?.value.trim();
     const password = document.getElementById('auth-pw-input')?.value.trim();
-    const name = document.getElementById('auth-name-input')?.value.trim();
 
     if (!email || !password) return;
 
@@ -755,7 +750,7 @@ export function render() {
 
     try {
       if (isSignUpMode) {
-        await signUpWithEmail(email, password, name);
+        await signUpWithEmail(email, password);
         alert(`🎉 회원가입이 완료되었습니다!\n(${email})`);
       } else {
         await signInWithEmail(email, password);
@@ -785,13 +780,18 @@ export function render() {
 
   window.__doLogin = async (provider) => {
     try {
+      const hash = window.location.hash;
+      const redirectTarget = hash.includes('redirect=') ? hash.split('redirect=')[1].split('&')[0] : 'home';
+
+      if (provider === 'kakao') {
+        signInWithKakao(redirectTarget);
+        return;
+      }
       if (provider === 'google') await signInWithGoogle();
       else if (provider === 'apple') await signInWithApple();
 
-      const hash = window.location.hash;
       if (hash.includes('redirect=')) {
-        const target = hash.split('redirect=')[1].split('&')[0];
-        window.location.hash = `#${target}`;
+        window.location.hash = `#${redirectTarget}`;
       } else {
         window.location.hash = '#profile';
         window.location.reload();

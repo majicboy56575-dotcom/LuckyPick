@@ -513,7 +513,7 @@ exports.createUserProfile = onCall({ region: "asia-northeast3" }, async (request
   const uid = request.auth.uid;
   const email = (request.auth.token.email || "").trim().toLowerCase();
   const displayName = request.auth.token.name || email.split("@")[0] || "사용자";
-  const provider = request.auth.token.firebase?.sign_in_provider || "email";
+  const provider = request.auth.token.provider || request.auth.token.firebase?.sign_in_provider || "email";
 
   const userRef = db.collection("users").doc(uid);
   const docSnap = await userRef.get();
@@ -2866,6 +2866,143 @@ exports.grantWelcomeEventRetroactive = onCall({ region: "asia-northeast3", timeo
   });
 
   return { success: true, ...result };
+});
+
+// ============================================
+// 33. kakaoLogin (Callable) - Kakao OAuth -> Firebase Custom Token
+// Works seamlessly inside Instagram/Facebook/Kakao in-app browsers (no popups!)
+// ============================================
+const KAKAO_REST_API_KEY = process.env.KAKAO_REST_API_KEY || "ac12a3c43ed395ed4788c99decef6890";
+const ALLOWED_KAKAO_REDIRECTS = new Set([
+  "https://luckypick-ec4cf.web.app",
+  "https://luckypick-ec4cf.firebaseapp.com",
+  "https://lucky-pick-dev.web.app",
+  "https://lucky-pick-dev.firebaseapp.com",
+  "http://localhost:5000",
+  "http://127.0.0.1:5000",
+]);
+
+exports.kakaoLogin = onCall({ region: "asia-northeast3", timeoutSeconds: 30 }, async (request) => {
+  const code = String(request.data?.code || "").trim();
+  const rawRedirect = String(request.data?.redirectUri || "").trim().replace(/\/+$/, "");
+
+  if (!code) {
+    throw new HttpsError("invalid-argument", "카카오 인증 코드가 누락되었습니다.");
+  }
+  const redirectUri = ALLOWED_KAKAO_REDIRECTS.has(rawRedirect)
+    ? rawRedirect
+    : "https://luckypick-ec4cf.web.app";
+
+  // 1. Exchange authorization code for Kakao access token
+  const tokenParams = new URLSearchParams({
+    grant_type: "authorization_code",
+    client_id: KAKAO_REST_API_KEY,
+    redirect_uri: redirectUri,
+    code,
+  });
+  if (process.env.KAKAO_CLIENT_SECRET) {
+    tokenParams.set("client_secret", process.env.KAKAO_CLIENT_SECRET);
+  }
+
+  const tokenRes = await fetch("https://kauth.kakao.com/oauth/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=utf-8" },
+    body: tokenParams.toString(),
+  });
+  const tokenJson = await tokenRes.json();
+  if (!tokenRes.ok || !tokenJson.access_token) {
+    console.error("[KakaoLogin] Token exchange failed:", tokenJson);
+    throw new HttpsError(
+      "internal",
+      `카카오 인증 토큰 발급 실패: ${tokenJson.error_description || tokenJson.error || "다시 시도해주세요."}`
+    );
+  }
+
+  // 2. Fetch Kakao user profile
+  const profileRes = await fetch("https://kapi.kakao.com/v2/user/me", {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${tokenJson.access_token}`,
+      "Content-Type": "application/x-www-form-urlencoded;charset=utf-8",
+    },
+  });
+  const profileJson = await profileRes.json();
+  if (!profileRes.ok || !profileJson.id) {
+    console.error("[KakaoLogin] Profile fetch failed:", profileJson);
+    throw new HttpsError("internal", "카카오 사용자 정보를 가져오지 못했습니다.");
+  }
+
+  const kakaoId = String(profileJson.id);
+  const kakaoAccount = profileJson.kakao_account || {};
+  const kakaoProfile = kakaoAccount.profile || profileJson.properties || {};
+  const nickname = String(kakaoProfile.nickname || "카카오 회원").trim();
+  const photoURL = String(kakaoProfile.profile_image_url || kakaoProfile.thumbnail_image_url || "").trim();
+  const rawEmail = String(kakaoAccount.email || "").trim().toLowerCase();
+  const fallbackEmail = `kakao_${kakaoId}@kakao.luckypick.local`;
+  const uid = `kakao_${kakaoId}`;
+
+  // 3. Create or update Firebase Auth user
+  const authAdmin = getAuth();
+  let isNewUser = false;
+  let finalEmail = rawEmail || fallbackEmail;
+
+  try {
+    const existing = await authAdmin.getUser(uid);
+    finalEmail = existing.email || finalEmail;
+    const updates = {};
+    if (nickname && existing.displayName !== nickname) updates.displayName = nickname;
+    if (photoURL && existing.photoURL !== photoURL) updates.photoURL = photoURL;
+    if (Object.keys(updates).length > 0) {
+      await authAdmin.updateUser(uid, updates);
+    }
+  } catch (err) {
+    if (err.code === "auth/user-not-found") {
+      isNewUser = true;
+      try {
+        await authAdmin.createUser({
+          uid,
+          email: finalEmail,
+          displayName: nickname,
+          ...(photoURL ? { photoURL } : {}),
+        });
+      } catch (createErr) {
+        if (createErr.code === "auth/email-already-exists") {
+          finalEmail = fallbackEmail;
+          await authAdmin.createUser({
+            uid,
+            email: finalEmail,
+            displayName: nickname,
+            ...(photoURL ? { photoURL } : {}),
+          });
+        } else {
+          throw createErr;
+        }
+      }
+    } else {
+      throw err;
+    }
+  }
+
+  // 4. Issue Firebase Custom Token
+  const customToken = await authAdmin.createCustomToken(uid, {
+    provider: "kakao",
+    email: finalEmail,
+    name: nickname,
+  });
+
+  console.log(`[KakaoLogin] Issued custom token for ${uid} (${nickname}, isNewUser=${isNewUser})`);
+  return {
+    success: true,
+    customToken,
+    isNewUser,
+    user: {
+      uid,
+      displayName: nickname,
+      email: finalEmail,
+      photoURL: photoURL || null,
+      provider: "kakao",
+    },
+  };
 });
 
 

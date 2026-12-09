@@ -109,7 +109,7 @@ function renderProductTierCard(box) {
       <!-- Box Image & Glow Header -->
       <div class="relative h-56 w-full overflow-hidden bg-gradient-to-b from-slate-100 to-slate-200/60 flex items-center justify-center">
         <div class="absolute inset-0 bg-gradient-to-r ${box.color} opacity-10 group-hover:opacity-20 transition-opacity"></div>
-        <img src="${box.boxImage || 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=600&auto=format&fit=crop&q=80'}" alt="${tierName}" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=600&auto=format&fit=crop&q=80';" class="w-36 h-36 object-cover rounded-2xl shadow-xl border-2 border-white group-hover:scale-105 transition-transform duration-300 float-anim">
+        <img src="${box.boxImage || 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=600&auto=format&fit=crop&q=80'}" alt="${tierName}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=600&auto=format&fit=crop&q=80';" class="w-36 h-36 object-cover rounded-2xl shadow-xl border-2 border-white group-hover:scale-105 transition-transform duration-300 float-anim">
       </div>
 
       <!-- Content Details -->
@@ -531,13 +531,13 @@ export function render() {
                 </div>
               </div>
               ` : `
-              <a href="#profile?redirect=home&mode=signup" id="hero-free-ticket-cta" class="w-full sm:w-auto px-6 sm:px-8 py-4 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black rounded-2xl shadow-xl shadow-amber-500/25 transition-all active:scale-95 flex items-center justify-center gap-2 text-sm sm:text-base">
-                <span class="material-symbols-outlined text-xl">confirmation_number</span>
-                <span>${t('heroFreeTicketCta')}</span>
-              </a>
-              <a href="#box_lineup" class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3.5 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-2xl border border-white/20 text-xs sm:text-sm font-bold text-white transition-all active:scale-95">
-                <span class="material-symbols-outlined text-amber-300 text-lg">package_2</span>
-                <span>${t('heroBrowseBtn')}</span>
+              <button type="button" onclick="window.__quickKakaoLogin && window.__quickKakaoLogin('home')" id="hero-kakao-cta" class="w-full sm:w-auto px-6 sm:px-8 py-4 bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-black rounded-2xl shadow-xl shadow-amber-400/25 transition-all active:scale-95 flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-1.19 4.38c-.1.36.31.65.62.44l5.19-3.46c.23.02.46.04.7.04 5.52 0 10-3.58 10-8.15C22 6.58 17.52 3 12 3z"/></svg>
+                <span>카카오 3초 가입하고 4,000원 즉시 받기</span>
+              </button>
+              <a href="#profile?redirect=home&mode=signup" id="hero-free-ticket-cta" class="w-full sm:w-auto flex items-center justify-center gap-1.5 px-5 py-3.5 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-2xl border border-white/20 text-xs sm:text-sm font-bold text-white transition-all active:scale-95">
+                <span class="material-symbols-outlined text-amber-300 text-lg">mail</span>
+                <span>이메일·구글로 가입하기</span>
               </a>
               `}
             </div>
@@ -668,6 +668,21 @@ export function render() {
       </section>
 
     </main>
+    ${!loggedIn ? `
+    <!-- Sticky Floating 4,000W Kakao 3-Second Signup Bar (Captures scrolling mobile visitors) -->
+    <div id="sticky-welcome-cta" class="fixed left-3 right-3 sm:left-1/2 sm:-translate-x-1/2 sm:max-w-md z-40 bottom-[calc(70px+var(--safe-bottom,env(safe-area-inset-bottom,0px)))] pointer-events-auto">
+      <div class="bg-slate-950/95 backdrop-blur-md border border-amber-400/50 rounded-2xl px-3.5 py-2.5 shadow-2xl shadow-black/40 flex items-center justify-between gap-2.5">
+        <div class="min-w-0">
+          <p class="text-[10px] font-extrabold text-amber-300 leading-none mb-0.5">🎁 선착순 300명 한정</p>
+          <p class="text-xs font-black text-white truncate">가입 즉시 4,000원 + 에어팟 응모권 2장</p>
+        </div>
+        <button type="button" onclick="window.__quickKakaoLogin && window.__quickKakaoLogin('home')" class="shrink-0 px-3.5 py-2 bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-black text-xs rounded-xl shadow-md active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-1.19 4.38c-.1.36.31.65.62.44l5.19-3.46c.23.02.46.04.7.04 5.52 0 10-3.58 10-8.15C22 6.58 17.52 3 12 3z"/></svg>
+          <span>3초 받기</span>
+        </button>
+      </div>
+    </div>
+    ` : ''}
     <div id="home-modal-container"></div>`;
 
   // Setup Timers
