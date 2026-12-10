@@ -10,10 +10,10 @@ import { getTicketRefundNotices, clearTicketRefundNotices, getSuperRaffles, getA
 import { executeUnboxingAnimation } from '/services/unboxing-modal.js';
 import { isPwaStandalone } from '/services/pwa-install.js'; // PWA: app install prompt (Android one-tap / iPhone guide / in-app browser escape)
 
-import * as homePage from './pages/home.js?v=20261210_V84';
+import * as homePage from './pages/home.js?v=20261210_V88';
 import * as historyPage from './pages/history.js?v=20261130_V72';
-import * as profilePage from './pages/profile.js?v=20261209_V83';
-import * as adminPage from './pages/admin.js?v=20261130_V72';
+import * as profilePage from './pages/profile.js?v=20261210_V86';
+import * as adminPage from './pages/admin.js?v=20261210_V88';
 
 window.__quickKakaoLogin = (redirectTarget = 'home') => signInWithKakao(redirectTarget);
 
@@ -375,7 +375,7 @@ function renderDrawResultNotification() {
               <span class="material-symbols-outlined text-amber-500 text-5xl">emoji_events</span>
             </div>
             <span class="inline-block text-[10px] font-black uppercase tracking-wider bg-amber-400 text-slate-950 px-3 py-1 rounded-full mb-2">
-              스페셜 래플 [그룹 ${groupNum}] 1등 당첨!
+              ${t('raffleWinnerGroupBadge', { group: groupNum })}
             </span>
             <h2 class="font-headline-md text-xl font-black text-slate-900 mb-1">${t('congratsWinner')}</h2>
             <p class="text-sm font-bold text-slate-700 mb-4">${raffle.title}</p>
@@ -383,7 +383,7 @@ function renderDrawResultNotification() {
             <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 mb-5">
               <p class="text-[11px] font-bold text-emerald-700 mb-1">${t('ticketNumberLabel')}</p>
               <p class="font-timer-numeric text-xl font-black text-primary">${ticketNumber}</p>
-              <p class="text-[11px] text-emerald-800 mt-1.5">당첨 경품이 <strong>내 보관함</strong>에 안전하게 지급되었습니다.</p>
+              <p class="text-[11px] text-emerald-800 mt-1.5">${t('raffleWinnerVaultDesc')}</p>
             </div>
             <div class="flex flex-col gap-2.5">
               <button onclick="window.__closeDrawNotification('${noticeKey}'); window.location.hash='#profile';" class="w-full py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-black rounded-2xl hover:opacity-95 active:scale-95 transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer">
@@ -430,21 +430,21 @@ function renderDrawResultNotification() {
             <span class="material-symbols-outlined text-3xl">verified_user</span>
           </div>
           <span class="text-[10px] font-black uppercase tracking-wider bg-emerald-500 text-white px-2.5 py-0.5 rounded-full">
-            골든 티켓 100% 자동 반환 완료
+            ${t('refundBadge')}
           </span>
           <h3 class="font-headline-sm text-lg font-bold text-gray-900 mt-2 mb-1">[${latestRefund.raffleTitle}]</h3>
           <p class="text-xs text-gray-600 mb-4 leading-relaxed">
-            <strong>그룹 ${latestRefund.groupNumber}</strong>이 목표 인원 미달로 마감되어 응모하신 골든 티켓이 100% 자동 반환되었습니다.
+            ${t('refundDesc', { group: latestRefund.groupNumber })}
           </p>
           <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-left text-xs mb-5 space-y-1">
             <div class="flex justify-between items-center font-bold text-emerald-950">
-              <span>반환된 골든 티켓</span>
-              <span class="font-mono text-base text-emerald-700">+${latestRefund.refundCount}장</span>
+              <span>${t('refundReturnedTickets')}</span>
+              <span class="font-mono text-base text-emerald-700">+${latestRefund.refundCount}${t('ticketUnit')}</span>
             </div>
-            <p class="text-[11px] text-emerald-800">보유 골든 티켓에 즉시 복구되어 다른 스페셜 경품에 바로 응모하실 수 있습니다.</p>
+            <p class="text-[11px] text-emerald-800">${t('refundInstantRestoreDesc')}</p>
           </div>
           <button onclick="window.__dismissTicketRefundNotice('${latestRefund.noticeKey}')" class="w-full py-3.5 bg-primary text-white font-bold rounded-2xl text-xs shadow-md hover:bg-primary-container transition-all active:scale-95 cursor-pointer">
-            확인 및 다른 경품 응모하기
+            ${t('refundConfirmBtn')}
           </button>
         </div>
       </div>`;
@@ -475,7 +475,7 @@ function renderDrawResultNotification() {
     const latestLost = sortedLost[0];
     const olderKeysCsv = sortedLost.slice(1).map((x) => x.noticeKey).join(',');
     const extraCountNote = sortedLost.length > 1
-      ? `<p class="text-[11px] text-slate-400 mt-1">외 최근 마감된 응모 ${sortedLost.length - 1}건의 결과는 '당첨자' 탭에서 확인하실 수 있습니다.</p>`
+      ? `<p class="text-[11px] text-slate-400 mt-1">${t('lostExtraNote', { n: sortedLost.length - 1 })}</p>`
       : '';
 
     return `
@@ -490,16 +490,16 @@ function renderDrawResultNotification() {
           <h2 class="font-headline-md text-lg font-black text-slate-900 mb-1">${t('drawResultTitle')}</h2>
           <p class="text-sm font-bold text-slate-700 mb-2">[${latestLost.raffleTitle}]</p>
           <p class="text-xs text-slate-600 mb-4 leading-relaxed">
-            아쉽게도 이번 추첨에는 당첨되지 않았습니다.<br>
-            1등 당첨자: <strong>${latestLost.winnerName}</strong> ${latestLost.winnerTicket ? `<span class="font-mono text-primary">(${latestLost.winnerTicket})</span>` : ''}
+            ${t('lostDesc')}<br>
+            ${t('lostFirstWinner')} <strong>${latestLost.winnerName}</strong> ${latestLost.winnerTicket ? `<span class="font-mono text-primary">(${latestLost.winnerTicket})</span>` : ''}
           </p>
           ${extraCountNote}
           <div class="mt-5 flex flex-col gap-2">
             <button onclick="window.__closeDrawNotification('${latestLost.noticeKey}','${olderKeysCsv}'); window.location.hash='#home';" class="w-full py-3.5 bg-primary text-white font-bold rounded-2xl text-xs shadow-md hover:opacity-95 active:scale-95 transition-all cursor-pointer">
-              다음 스페셜 경품 도전하기
+              ${t('lostTryNextBtn')}
             </button>
             <button onclick="window.__closeDrawNotification('${latestLost.noticeKey}','${olderKeysCsv}'); window.location.hash='#history';" class="w-full py-2.5 bg-slate-100 text-slate-600 font-bold rounded-2xl text-xs hover:bg-slate-200 transition-all cursor-pointer">
-              전체 당첨자 명단 보기
+              ${t('lostViewAllWinnersBtn')}
             </button>
           </div>
         </div>
@@ -615,8 +615,8 @@ function navigate() {
             <div class="w-16 h-16 rounded-2xl bg-[#FEE500] text-[#191919] flex items-center justify-center shadow-lg mb-4 animate-bounce">
               <svg class="w-9 h-9" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-1.19 4.38c-.1.36.31.65.62.44l5.19-3.46c.23.02.46.04.7.04 5.52 0 10-3.58 10-8.15C22 6.58 17.52 3 12 3z"/></svg>
             </div>
-            <h2 class="font-black text-lg text-gray-900 mb-1">카카오 3초 로그인 처리 중...</h2>
-            <p class="text-xs text-gray-500">선착순 300명 쇼핑지원금 4,000원 혜택을 확인하고 있습니다 🎁</p>
+            <h2 class="font-black text-lg text-gray-900 mb-1">${t('kakaoLoadingTitle')}</h2>
+            <p class="text-xs text-gray-500">${t('kakaoLoadingSub')}</p>
           </div>`;
       }
       (async () => {

@@ -19,7 +19,7 @@ import {
 import { saveUserDocData } from './firestore.js';
 import { requestDanalCardPayment, requestDanalPhonePayment } from './payment.js';
 import { getCurrentAuthUser, requireLogin } from './auth.js';
-import { t } from '../i18n.js';
+import { t, translateProductName } from '../i18n.js';
 
 function locTierName(tier) {
   const key = `tier_${tier?.id}_name`;
@@ -27,9 +27,7 @@ function locTierName(tier) {
   return val !== key ? val : (tier?.name || '');
 }
 function locItemName(item) {
-  const key = `item_${item?.id}_name`;
-  const val = t(key);
-  return val !== key ? val : (item?.title || item?.name || '');
+  return translateProductName({ id: item?.id, name: item?.title || item?.name || '', nameI18n: item?.nameI18n });
 }
 
 // Open Fixed-Price Product Purchase Modal

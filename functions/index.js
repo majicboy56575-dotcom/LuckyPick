@@ -3005,5 +3005,56 @@ exports.kakaoLogin = onCall({ region: "asia-northeast3", timeoutSeconds: 30 }, a
   };
 });
 
+// ============================================
+// 34. translateTexts (Callable) - Admin Auto-Translate to 7 Languages
+// Called once when Admin adds/edits a product or raffle; cached in Firestore.
+// ============================================
+const AUTO_TRANSLATE_TARGETS = ["en", "th", "vi", "id", "es", "ru"];
+
+async function translateSingleText(text, targetLang) {
+  const clean = String(text || "").trim();
+  if (!clean) return "";
+  try {
+    const url =
+      `https://translate.googleapis.com/translate_a/single` +
+      `?client=gtx&sl=auto&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(clean)}`;
+    const res = await fetch(url, { method: "GET" });
+    if (!res.ok) return clean;
+    const data = await res.json();
+    if (Array.isArray(data) && Array.isArray(data[0])) {
+      const joined = data[0].map((seg) => (Array.isArray(seg) ? seg[0] : "")).join("").trim();
+      return joined || clean;
+    }
+    return clean;
+  } catch (err) {
+    console.warn(`[translateTexts] ${targetLang} failed:`, err.message);
+    return clean;
+  }
+}
+
+exports.translateTexts = onCall({ region: "asia-northeast3", timeoutSeconds: 60 }, async (request) => {
+  assertAdmin(request, "관리자만 자동 번역을 실행할 수 있습니다.");
+  const texts = Array.isArray(request.data?.texts) ? request.data.texts.slice(0, 40) : [];
+  if (texts.length === 0) {
+    return { success: true, results: [] };
+  }
+
+  const results = await Promise.all(
+    texts.map(async (raw) => {
+      const original = String(raw || "").trim();
+      if (!original) return { original: "", translations: {} };
+      const entries = await Promise.all(
+        AUTO_TRANSLATE_TARGETS.map(async (lang) => [lang, await translateSingleText(original, lang)])
+      );
+      return {
+        original,
+        translations: Object.fromEntries(entries),
+      };
+    })
+  );
+
+  return { success: true, results };
+});
+
 
 

@@ -1,7 +1,7 @@
 // ============================================
 // LuckyPick - Home Page (Fixed-Price Product Commerce & Multi-Group Golden Raffle Showcase)
 // ============================================
-import { t, getCurrentLanguage } from '../i18n.js';
+import { t, getCurrentLanguage, translateProductName, translateRaffleTitle } from '../i18n.js';
 import { 
   getRandomBoxTiers, 
   getAllStoreProducts,
@@ -35,6 +35,104 @@ const DAY_UNITS = {
   th: 'วัน',
   id: 'h',
 };
+
+const PROMO_COPY = {
+  ko: {
+    badge: '선착순 300명 한정 이벤트',
+    h1Line1: '가입 즉시 <span class="text-white">4,000원 지급!</span>',
+    h1Line2: '1,000원 구매 시 에어팟 응모권 2장!',
+    b1: '<strong>5,000원 정품(거치대·텀블러)</strong> ➔ 지원금 적용 <strong class="text-amber-300">단 1,000원</strong> 구매!',
+    b2: '구매 즉시 <strong class="text-amber-300">에어팟·아이폰·명품 응모권 2장</strong> 무료 증정',
+    b3: '배송 전 단순변심 시 <strong>스토어 적립금(60%) 전환 가능</strong> <span class="text-amber-300 font-bold">(증정된 응모권 그대로 유지!)</span>',
+    kakaoCta: '카카오 3초 가입하고 4,000원 즉시 받기',
+    altCta: '이메일·구글로 가입하기',
+    stickyBadge: '🎁 선착순 300명 한정',
+    stickyText: '가입 즉시 4,000원 + 에어팟 응모권 2장',
+    stickyBtn: '3초 받기',
+  },
+  th: {
+    badge: 'จำกัด 300 คนแรกเท่านั้น!',
+    h1Line1: 'สมัครปุ๊บ <span class="text-white">รับฟรี 4,000 วอน!</span>',
+    h1Line2: 'ช้อป 1,000 วอน รับสิทธิ์ลุ้น AirPods 2 ใบ!',
+    b1: '<strong>สินค้าของแท้ 5,000 วอน (แท่นวางมือถือ·แก้วเก็บความเย็น)</strong> ➔ ใช้ส่วนลดจ่ายแค่ <strong class="text-amber-300">1,000 วอน!</strong>',
+    b2: 'ช้อปปุ๊บ รับฟรี <strong class="text-amber-300">สิทธิ์ลุ้น AirPods · iPhone · แบรนด์เนม 2 ใบ</strong>',
+    b3: 'เปลี่ยนใจก่อนจัดส่ง <strong>แลกเป็นพอยต์คืน 60% ได้</strong> <span class="text-amber-300 font-bold">(สิทธิ์ลุ้นยังคงอยู่ครบ!)</span>',
+    kakaoCta: 'สมัครด้วย Kakao 3 วิ รับฟรี 4,000 วอน',
+    altCta: 'สมัครด้วยอีเมล · Google',
+    stickyBadge: '🎁 จำกัด 300 คนแรก',
+    stickyText: 'รับฟรี 4,000 วอน + สิทธิ์ลุ้น AirPods 2 ใบ',
+    stickyBtn: 'รับเลย 3 วิ',
+  },
+  en: {
+    badge: 'Limited to First 300 Signups',
+    h1Line1: 'Sign Up & <span class="text-white">Get ₩4,000 Free!</span>',
+    h1Line2: 'Shop for ₩1,000 & Get 2 AirPods Tickets!',
+    b1: '<strong>₩5,000 Genuine Items (Stand · Tumbler)</strong> ➔ Only <strong class="text-amber-300">₩1,000</strong> with credit!',
+    b2: 'Instant <strong class="text-amber-300">2 Free Raffle Tickets</strong> for AirPods · iPhone · Luxury Bags',
+    b3: 'Convert to <strong>60% Store Credit</strong> before shipping <span class="text-amber-300 font-bold">(Keep all raffle tickets!)</span>',
+    kakaoCta: '3-Sec Kakao Signup & Get ₩4,000',
+    altCta: 'Sign up with Email / Google',
+    stickyBadge: '🎁 First 300 Only',
+    stickyText: '₩4,000 Free + 2 AirPods Tickets',
+    stickyBtn: 'Claim Now',
+  },
+  vi: {
+    badge: 'Giới hạn 300 người đầu tiên',
+    h1Line1: 'Đăng ký nhận ngay <span class="text-white">4,000 KRW!</span>',
+    h1Line2: 'Mua 1,000 KRW tặng 2 vé trúng AirPods!',
+    b1: '<strong>Hàng chính hãng 5,000 KRW</strong> ➔ Giảm còn <strong class="text-amber-300">1,000 KRW</strong>!',
+    b2: 'Tặng ngay <strong class="text-amber-300">2 vé bốc thăm AirPods · iPhone · Hàng hiệu</strong>',
+    b3: 'Đổi ý trước khi giao? <strong>Hoàn 60% điểm</strong> <span class="text-amber-300 font-bold">(Vẫn giữ nguyên vé!)</span>',
+    kakaoCta: 'Đăng ký Kakao 3 giây nhận 4,000 KRW',
+    altCta: 'Đăng ký bằng Email / Google',
+    stickyBadge: '🎁 300 người đầu',
+    stickyText: 'Tặng 4,000 KRW + 2 vé AirPods',
+    stickyBtn: 'Nhận ngay',
+  },
+  id: {
+    badge: 'Terbatas 300 Pendaftar Pertama',
+    h1Line1: 'Daftar & <span class="text-white">Gratis ₩4,000!</span>',
+    h1Line2: 'Belanja ₩1,000 Dapat 2 Tiket AirPods!',
+    b1: '<strong>Produk Asli ₩5,000</strong> ➔ Bayar hanya <strong class="text-amber-300">₩1,000</strong>!',
+    b2: 'Gratis <strong class="text-amber-300">2 Tiket Undian AirPods · iPhone · Barang Mewah</strong>',
+    b3: 'Bisa tukar <strong>60% Poin</strong> sebelum kirim <span class="text-amber-300 font-bold">(Tiket tetap aktif!)</span>',
+    kakaoCta: 'Daftar Kakao 3 Detik & Klaim ₩4,000',
+    altCta: 'Daftar dengan Email / Google',
+    stickyBadge: '🎁 Khusus 300 Orang',
+    stickyText: 'Gratis ₩4,000 + 2 Tiket AirPods',
+    stickyBtn: 'Klaim',
+  },
+  es: {
+    badge: 'Solo para los primeros 300',
+    h1Line1: 'Regístrate y <span class="text-white">Recibe ₩4,000 Gratis!</span>',
+    h1Line2: 'Compra por ₩1,000 + 2 Boletos AirPods!',
+    b1: '<strong>Producto ₩5,000</strong> ➔ Paga solo <strong class="text-amber-300">₩1,000</strong>!',
+    b2: '<strong class="text-amber-300">2 Boletos Gratis</strong> para AirPods · iPhone · Lujo',
+    b3: 'Convierte a <strong>60% Crédito</strong> antes de envío <span class="text-amber-300 font-bold">(¡Conservas tus boletos!)</span>',
+    kakaoCta: 'Registro Kakao 3 seg y Recibe ₩4,000',
+    altCta: 'Registrarse con Email / Google',
+    stickyBadge: '🎁 Primeros 300',
+    stickyText: '₩4,000 Gratis + 2 Boletos AirPods',
+    stickyBtn: 'Reclamar',
+  },
+  ru: {
+    badge: 'Только для первых 300',
+    h1Line1: 'Регистрация = <span class="text-white">₩4,000 Бесплатно!</span>',
+    h1Line2: 'Покупка за ₩1,000 + 2 билета на AirPods!',
+    b1: '<strong>Товар ₩5,000</strong> ➔ Всего <strong class="text-amber-300">₩1,000</strong> с бонусом!',
+    b2: '<strong class="text-amber-300">2 бесплатных билета</strong> на AirPods · iPhone · Люкс',
+    b3: 'Возврат <strong>60% баллами</strong> до отправки <span class="text-amber-300 font-bold">(Билеты сохраняются!)</span>',
+    kakaoCta: 'Вход через Kakao за 3 сек (+₩4,000)',
+    altCta: 'Регистрация через Email / Google',
+    stickyBadge: '🎁 Первые 300',
+    stickyText: '₩4,000 + 2 билета на AirPods',
+    stickyBtn: 'Получить',
+  },
+};
+
+function getPromoCopy() {
+  return PROMO_COPY[getCurrentLanguage()] || PROMO_COPY.en;
+}
 
 function formatTime(ms) {
   if (ms <= 0) return '00:00:00';
@@ -81,9 +179,7 @@ function locTierTagline(box) {
   return v !== k ? v : (box?.tagline || '');
 }
 function locItemName(it) {
-  const k = `item_${it?.id}_name`;
-  const v = t(k);
-  return v !== k ? v : (it?.name || '');
+  return translateProductName(it);
 }
 
 function renderProductTierCard(box) {
@@ -224,7 +320,7 @@ function renderSuperRaffleCard(raffle, index) {
 
         <!-- Product Title & Retail Price -->
         <div class="mb-4">
-          <h4 class="font-black text-xl sm:text-2xl text-white tracking-tight leading-snug">${raffle.title}</h4>
+          <h4 class="font-black text-xl sm:text-2xl text-white tracking-tight leading-snug">${translateRaffleTitle(raffle)}</h4>
           <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1 mt-1">
             <span class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">RETAIL VALUE</span>
             <span class="text-base sm:text-lg font-black text-amber-300 font-mono">${t('retailValueApprox', { price: Number(raffle.retailPrice || 0).toLocaleString() })}</span>
@@ -277,7 +373,7 @@ function renderSuperRaffleCard(raffle, index) {
             ${t('raffleClosedBtn')}
           </button>
         ` : loggedIn ? `
-          <button onclick="window.__openApplyTicketModal('${raffle.id}', '${raffle.title}', ${getAvailableGoldenTicketsCount()})" class="w-full py-4 bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black rounded-2xl shadow-xl transition-all active:scale-95 flex items-center justify-center gap-2">
+          <button onclick="window.__openApplyTicketModal('${raffle.id}', '${translateRaffleTitle(raffle).replace(/'/g, "\\'")}', ${getAvailableGoldenTicketsCount()})" class="w-full py-4 bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black rounded-2xl shadow-xl transition-all active:scale-95 flex items-center justify-center gap-2">
             <span class="material-symbols-outlined text-xl">confirmation_number</span>
             <span>${t('enterWithGoldenTicketBtn')}</span>
           </button>
@@ -310,7 +406,7 @@ function renderTransparencyModal(raffleId) {
               <span class="text-[10px] font-black bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full uppercase">${t('fairDrawBadge')}</span>
               <span class="text-xs text-slate-400 font-mono">${t('unitPerWinner', { n: raffle.unitSize || 200 })}</span>
             </div>
-            <h3 class="text-xl font-bold mt-1 text-white">${raffle.title}</h3>
+            <h3 class="text-xl font-bold mt-1 text-white">${translateRaffleTitle(raffle)}</h3>
             <p class="text-xs text-slate-300">${t('retailPriceLabel')}: ${t('retailValueApprox', { price: Number(raffle.retailPrice || 0).toLocaleString() })}</p>
           </div>
           <button onclick="window.__closeTransparencyModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
@@ -516,18 +612,18 @@ export function render() {
             ` : `
             <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-amber-500/20 border border-amber-400/50 rounded-full text-amber-300 font-black text-xs mb-3.5 shadow-sm">
               <span>🎁</span>
-              <span>선착순 300명 한정 이벤트</span>
+              <span>${getPromoCopy().badge}</span>
             </div>
 
             <h1 class="font-black text-[26px] sm:text-4xl md:text-5xl leading-[1.2] mb-3.5 tracking-tight">
-              가입 즉시 <span class="text-white">4,000원 지급!</span><br>
-              <span class="gold-gradient-text">1,000원 구매 시 에어팟 응모권 2장!</span>
+              ${getPromoCopy().h1Line1}<br>
+              <span class="gold-gradient-text">${getPromoCopy().h1Line2}</span>
             </h1>
 
             <div class="bg-white/5 border border-white/15 rounded-2xl p-3.5 mb-5 space-y-1.5 text-xs sm:text-sm text-slate-200">
-              <p class="flex items-start gap-2"><span class="text-amber-300 font-black">✓</span><span><strong>5,000원 정품(거치대·텀블러)</strong> ➔ 지원금 적용 <strong class="text-amber-300">단 1,000원</strong> 구매!</span></p>
-              <p class="flex items-start gap-2"><span class="text-amber-300 font-black">✓</span><span>구매 즉시 <strong class="text-amber-300">에어팟·아이폰·명품 응모권 2장</strong> 무료 증정</span></p>
-              <p class="flex items-start gap-2"><span class="text-emerald-300 font-black">✓</span><span>배송 전 단순변심 시 <strong>스토어 적립금(60%) 전환 가능</strong> <span class="text-amber-300 font-bold">(증정된 응모권 그대로 유지!)</span></span></p>
+              <p class="flex items-start gap-2"><span class="text-amber-300 font-black">✓</span><span>${getPromoCopy().b1}</span></p>
+              <p class="flex items-start gap-2"><span class="text-amber-300 font-black">✓</span><span>${getPromoCopy().b2}</span></p>
+              <p class="flex items-start gap-2"><span class="text-emerald-300 font-black">✓</span><span>${getPromoCopy().b3}</span></p>
             </div>
             `}
 
@@ -551,11 +647,11 @@ export function render() {
               ` : `
               <button type="button" onclick="window.__quickKakaoLogin && window.__quickKakaoLogin('home')" id="hero-kakao-cta" class="w-full sm:w-auto px-6 sm:px-8 py-4 bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-black rounded-2xl shadow-xl shadow-amber-400/25 transition-all active:scale-95 flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer">
                 <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-1.19 4.38c-.1.36.31.65.62.44l5.19-3.46c.23.02.46.04.7.04 5.52 0 10-3.58 10-8.15C22 6.58 17.52 3 12 3z"/></svg>
-                <span>카카오 3초 가입하고 4,000원 즉시 받기</span>
+                <span>${getPromoCopy().kakaoCta}</span>
               </button>
               <a href="#profile?redirect=home&mode=signup" id="hero-free-ticket-cta" class="w-full sm:w-auto flex items-center justify-center gap-1.5 px-5 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-2xl border border-white/20 text-xs sm:text-sm font-bold text-white transition-all active:scale-95">
                 <span class="material-symbols-outlined text-amber-300 text-lg">mail</span>
-                <span>이메일·구글로 가입하기</span>
+                <span>${getPromoCopy().altCta}</span>
               </a>
               `}
             </div>
@@ -691,12 +787,12 @@ export function render() {
     <div id="sticky-welcome-cta" class="fixed left-3 right-3 sm:left-1/2 sm:-translate-x-1/2 sm:max-w-md z-40 bottom-[calc(70px+var(--safe-bottom,env(safe-area-inset-bottom,0px)))] pointer-events-auto">
       <div class="bg-slate-950/95 backdrop-blur-md border border-amber-400/50 rounded-2xl px-3.5 py-2.5 shadow-2xl shadow-black/40 flex items-center justify-between gap-2.5">
         <div class="min-w-0">
-          <p class="text-[10px] font-extrabold text-amber-300 leading-none mb-0.5">🎁 선착순 300명 한정</p>
-          <p class="text-xs font-black text-white truncate">가입 즉시 4,000원 + 에어팟 응모권 2장</p>
+          <p class="text-[10px] font-extrabold text-amber-300 leading-none mb-0.5">${getPromoCopy().stickyBadge}</p>
+          <p class="text-xs font-black text-white truncate">${getPromoCopy().stickyText}</p>
         </div>
         <button type="button" onclick="window.__quickKakaoLogin && window.__quickKakaoLogin('home')" class="shrink-0 px-3.5 py-2 bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-black text-xs rounded-xl shadow-md active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-1.19 4.38c-.1.36.31.65.62.44l5.19-3.46c.23.02.46.04.7.04 5.52 0 10-3.58 10-8.15C22 6.58 17.52 3 12 3z"/></svg>
-          <span>3초 받기</span>
+          <span>${getPromoCopy().stickyBtn}</span>
         </button>
       </div>
     </div>

@@ -52,7 +52,7 @@ function renderLoginSection() {
         <div class="space-y-3">
           <button onclick="window.__doLogin('kakao')" class="w-full flex items-center justify-center gap-2.5 bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] px-6 py-3.5 rounded-full transition-all font-black shadow-lg shadow-amber-400/25 active:scale-95 text-sm sm:text-[15px] cursor-pointer">
             <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-1.19 4.38c-.1.36.31.65.62.44l5.19-3.46c.23.02.46.04.7.04 5.52 0 10-3.58 10-8.15C22 6.58 17.52 3 12 3z"/></svg>
-            <span>카카오로 3초 만에 시작하기</span>
+            <span>${t('kakaoStartBtn')}</span>
           </button>
 
           ${inApp ? `
@@ -60,12 +60,12 @@ function renderLoginSection() {
             <div class="flex items-start gap-2">
               <span class="material-symbols-outlined text-amber-600 text-[16px] mt-0.5 shrink-0">info</span>
               <p class="text-[11px] text-amber-950 font-semibold leading-relaxed">
-                위 <strong>카카오 3초 시작하기</strong>는 인스타·페북 브라우저에서도 바로 됩니다! (구글 로그인만 ${isAndroid ? 'Chrome' : 'Safari'}에서 이용 가능)
+                ${isAndroid ? t('inAppKakaoNoticeAndroid') : t('inAppKakaoNoticeIos')}
               </p>
             </div>
             <button type="button" onclick="window.__openExternalForLogin()" class="w-full py-2 bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold rounded-xl text-[11px] transition-all active:scale-95 flex items-center justify-center gap-1 cursor-pointer">
               <span class="material-symbols-outlined text-[14px]">launch</span>
-              <span>${isAndroid ? '구글 로그인용 Chrome으로 열기' : 'Safari로 여는 방법 안내'}</span>
+              <span>${isAndroid ? t('openChromeForGoogle') : t('openSafariGuideBtn')}</span>
             </button>
           </div>
           ` : ''}

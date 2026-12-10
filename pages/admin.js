@@ -26,7 +26,7 @@ import {
   getRaffleGroupData,
   fetchRaffleEntries
 } from '../services/randombox.js';
-import { getMembers, grantUserBalanceServer, grantWelcomeEventRetroactiveServer } from '../services/firestore.js';
+import { getMembers, grantUserBalanceServer, grantWelcomeEventRetroactiveServer, translateTextsServer } from '../services/firestore.js';
 
 let activeAdminTab = 'boxes'; // 'boxes' | 'raffles' | 'shipping' | 'users' | 'analytics'
 let selectedBoxId = 'box_basic';
@@ -1238,9 +1238,16 @@ export function render() {
     const boxes = getRandomBoxTiers();
     const box = boxes.find(b => b.id === boxId);
     if (box) {
+      let nameI18n = {};
+      try {
+        const trRes = await translateTextsServer([name]);
+        if (trRes[0]?.translations) nameI18n = trRes[0].translations;
+      } catch (e) {}
+
       box.items.push({
         id: 'item_' + Date.now(),
         name,
+        nameI18n,
         description: desc,
         badge,
         retailPrice: retail,
@@ -1253,7 +1260,7 @@ export function render() {
       try {
         await saveRandomBoxTiers(boxes);
         window.__closeAdminModal();
-        alert('✓ 새 정가 상품이 서버 DB에 정상 추가되었습니다.');
+        alert('✓ 새 정가 상품이 7개국어 자동 번역과 함께 서버 DB에 추가되었습니다.');
         window.__switchAdminTab('boxes');
       } catch (err) {
         console.error('[Admin] saveNewItem error:', err);
@@ -1279,6 +1286,10 @@ export function render() {
       const item = box.items.find(it => it.id === itemId);
       if (item) {
         item.name = name;
+        try {
+          const trRes = await translateTextsServer([name]);
+          if (trRes[0]?.translations) item.nameI18n = trRes[0].translations;
+        } catch (e) {}
         item.description = desc;
         item.badge = badge;
         item.retailPrice = retail;
@@ -1288,7 +1299,7 @@ export function render() {
         try {
           await saveRandomBoxTiers(boxes);
           window.__closeAdminModal();
-          alert('✓ 상품 정보가 서버 DB에 성공적으로 저장되었습니다.');
+          alert('✓ 상품 정보가 7개국어 자동 번역과 함께 저장되었습니다.');
           window.__switchAdminTab('boxes');
         } catch (err) {
           console.error('[Admin] saveEditedItem error:', err);
@@ -1459,10 +1470,17 @@ export function render() {
 
     if (!title) { alert('래플 상품명을 입력해주세요.'); return; }
 
+    let titleI18n = {};
+    try {
+      const trRes = await translateTextsServer([title]);
+      if (trRes[0]?.translations) titleI18n = trRes[0].translations;
+    } catch (e) {}
+
     const raffles = getSuperRaffles();
     const newRaffle = {
       id: 'super_' + Date.now(),
       title,
+      titleI18n,
       retailPrice: retail,
       imageUrl: img,
       unitSize: unitSize,
@@ -1475,7 +1493,7 @@ export function render() {
     try {
       await saveSuperRaffles(raffles);
       window.__closeAdminModal();
-      alert('✓ 새 스페셜 골든래플이 서버 DB에 정상 등록되었습니다.');
+      alert('✓ 새 스페셜 골든래플이 7개국어 자동 번역과 함께 등록되었습니다.');
       window.__switchAdminTab('raffles');
     } catch (err) {
       console.error('[Admin] saveNewRaffle error:', err);
@@ -1497,6 +1515,10 @@ export function render() {
     const raffle = raffles.find(r => r.id === raffleId);
     if (raffle) {
       raffle.title = title;
+      try {
+        const trRes = await translateTextsServer([title]);
+        if (trRes[0]?.translations) raffle.titleI18n = trRes[0].translations;
+      } catch (e) {}
       raffle.retailPrice = retail;
       raffle.unitSize = unitSize;
       raffle.badge = badge;

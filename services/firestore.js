@@ -1064,6 +1064,18 @@ function maskEmail(email) {
   return `${maskedUser}@${domain}`;
 }
 
+async function translateTextsServer(texts = []) {
+  if (!firebaseFunctions || !Array.isArray(texts) || texts.length === 0) return [];
+  try {
+    const fn = httpsCallable(firebaseFunctions, 'translateTexts');
+    const res = await fn({ texts });
+    return res?.data?.results || [];
+  } catch (err) {
+    console.warn('[Firestore] translateTextsServer failed (non-blocking):', err);
+    return [];
+  }
+}
+
 // ============================================
 // Exports
 // ============================================
@@ -1131,4 +1143,5 @@ export {
   dismissWelcomeEventNoticeServer,
   markPwaInstalledServer,
   grantWelcomeEventRetroactiveServer,
+  translateTextsServer,
 };

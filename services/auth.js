@@ -316,7 +316,7 @@ function showLoginRequiredModal(message = '') {
         <div class="space-y-2">
           <button onclick="window.__kakaoLoginFromModal('${current}')" class="w-full py-3.5 bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-black rounded-2xl text-sm shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-1.19 4.38c-.1.36.31.65.62.44l5.19-3.46c.23.02.46.04.7.04 5.52 0 10-3.58 10-8.15C22 6.58 17.52 3 12 3z"/></svg>
-            <span>카카오로 3초 만에 시작하기</span>
+            <span>${t('kakaoStartBtn')}</span>
           </button>
           <button onclick="window.__goToLoginFromModal('${current}')" class="w-full py-3 bg-primary text-white font-bold rounded-2xl text-xs hover:bg-primary-container shadow-sm transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer">
             <span class="material-symbols-outlined text-base">login</span>

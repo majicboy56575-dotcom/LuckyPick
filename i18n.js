@@ -775,13 +775,26 @@ const translations = {
 };
 
 // --- i18n Engine ---
-let currentLang = localStorage.getItem('luckypick_lang') || 'ko';
-
 // Merge extended UI translations for all 7 languages
 Object.keys(UI_TRANSLATIONS).forEach((lang) => {
   if (!translations[lang]) translations[lang] = {};
   Object.assign(translations[lang], UI_TRANSLATIONS[lang]);
 });
+
+// Support ?lang=th / ?lang=en / ?lang=vi etc. (case-insensitive) for localized ad landing pages
+let initialUrlLang = null;
+try {
+  const qsLang = new URLSearchParams(window.location.search).get('lang');
+  if (qsLang) {
+    const normalized = qsLang.trim().toLowerCase();
+    if (translations[normalized]) {
+      initialUrlLang = normalized;
+      localStorage.setItem('luckypick_lang', normalized);
+    }
+  }
+} catch (e) {}
+
+let currentLang = initialUrlLang || localStorage.getItem('luckypick_lang') || 'ko';
 
 function t(key, vars = {}) {
   let val = (translations[currentLang] && translations[currentLang][key]) ||
@@ -863,4 +876,97 @@ function renderLanguageDropdown(containerId = 'lang-dropdown-wrapper') {
     </div>`;
 }
 
-export { t, setLanguage, getCurrentLanguage, getAvailableLanguages, renderLanguageDropdown };
+const PRODUCT_NAME_PATTERNS = [
+  {
+    match: /거치대/,
+    map: {
+      th: 'แท่นวางมือถืออลูมิเนียมพับได้ ปรับองศาได้',
+      en: 'Foldable Adjustable Metal Phone Stand',
+      vi: 'Giá đỡ điện thoại kim loại gấp gọn điều chỉnh góc',
+      id: 'Stand HP Metal Lipat Dapat Disesuaikan',
+      es: 'Soporte Metálico Plegable para Móvil',
+      ru: 'Складная металлическая подставка для телефона',
+    },
+  },
+  {
+    match: /텀블러/,
+    map: {
+      th: 'แก้วเก็บความเย็นอลูมิเนียมพรีเมียม',
+      en: 'Premium Insulated Aluminum Tumbler',
+      vi: 'Bình giữ nhiệt nhôm cao cấp',
+      id: 'Tumbler Aluminium Tahan Panas/Dingin',
+      es: 'Termo de Aluminio Premium',
+      ru: 'Премиальный алюминиевый термостакан',
+    },
+  },
+  {
+    match: /충전패드|맥세이프|무선.*충전/,
+    map: {
+      th: 'แท่นชาร์จไร้สาย MagSafe 15W 3in1 ชาร์จเร็ว',
+      en: 'MagSafe 15W 3-in-1 Fast Wireless Charging Pad',
+      vi: 'Đế sạc nhanh không dây MagSafe 15W 3in1',
+      id: 'Charger Nirkabel Cepat MagSafe 15W 3in1',
+      es: 'Cargador Inalámbrico Rápido MagSafe 15W 3en1',
+      ru: 'Беспроводная быстрая зарядка MagSafe 15W 3в1',
+    },
+  },
+  {
+    match: /에어건|먼지제거기/,
+    map: {
+      th: 'เครื่องเป่าลมไร้สายเทอร์โบแรงสูง กำจัดฝุ่น',
+      en: 'High-Power Cordless Turbo Air Duster',
+      vi: 'Máy thổi bụi Turbo không dây công suất cao',
+      id: 'Peniup Debu Turbo Nirkabel Daya Tinggi',
+      es: 'Soplador de Aire Turbo Inalámbrico',
+      ru: 'Мощная беспроводная турбо-воздуходувка',
+    },
+  },
+  {
+    match: /보조배터리/,
+    map: {
+      th: 'พาวเวอร์แบงค์ชาร์จเร็วพกพา',
+      en: 'Fast-Charging Portable Power Bank',
+      vi: 'Sạc dự phòng sạc nhanh di động',
+      id: 'Power Bank Fast Charging Portabel',
+      es: 'Batería Externa de Carga Rápida',
+      ru: 'Портативный пауэрбанк с быстрой зарядкой',
+    },
+  },
+  {
+    match: /케이블/,
+    map: {
+      th: 'สายชาร์จเร็วคุณภาพสูง',
+      en: 'High-Speed Fast Charging Cable',
+      vi: 'Cáp sạc nhanh tốc độ cao',
+      id: 'Kabel Pengisian Cepat Berkualitas Tinggi',
+      es: 'Cable de Carga Rápida de Alta Velocidad',
+      ru: 'Кабель быстрой зарядки',
+    },
+  },
+];
+
+function translateProductName(it) {
+  if (currentLang !== 'ko' && it?.nameI18n && it.nameI18n[currentLang]) {
+    return it.nameI18n[currentLang];
+  }
+  const k = `item_${it?.id}_name`;
+  const v = t(k);
+  if (v !== k) return v;
+  const raw = String(it?.name || it?.title || '');
+  if (currentLang === 'ko' || !raw) return raw;
+  for (const rule of PRODUCT_NAME_PATTERNS) {
+    if (rule.match.test(raw)) {
+      return rule.map[currentLang] || rule.map.en || raw;
+    }
+  }
+  return raw;
+}
+
+function translateRaffleTitle(raffle) {
+  if (currentLang !== 'ko' && raffle?.titleI18n && raffle.titleI18n[currentLang]) {
+    return raffle.titleI18n[currentLang];
+  }
+  return String(raffle?.title || '');
+}
+
+export { t, setLanguage, getCurrentLanguage, getAvailableLanguages, renderLanguageDropdown, translateProductName, translateRaffleTitle };
