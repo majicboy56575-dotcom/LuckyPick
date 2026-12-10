@@ -494,12 +494,13 @@ export function render() {
     <main class="pt-8 pb-32 px-container-margin max-w-[1240px] mx-auto page-enter">
       
       <!-- Hero Banner -->
-      <section class="mb-12">
-        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 md:p-12 text-white shadow-2xl border border-slate-800">
+      <section class="mb-10 sm:mb-12">
+        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-6 sm:p-8 md:p-12 text-white shadow-2xl border border-slate-800">
           <div class="absolute -right-16 -bottom-16 w-80 h-80 bg-primary/30 rounded-full blur-3xl pointer-events-none"></div>
           <div class="absolute -left-16 -top-16 w-80 h-80 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
 
           <div class="relative z-10 max-w-2xl">
+            ${loggedIn ? `
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-amber-500/20 border border-amber-400/40 rounded-full text-amber-300 font-extrabold text-xs mb-4 shadow-sm">
               <span class="material-symbols-outlined text-sm">verified_user</span>
               ${t('heroBadge')}
@@ -512,8 +513,25 @@ export function render() {
             <p class="text-sm md:text-base text-slate-300 mb-8 leading-relaxed">
               ${t('heroDesc')}
             </p>
+            ` : `
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-amber-500/20 border border-amber-400/50 rounded-full text-amber-300 font-black text-xs mb-3.5 shadow-sm">
+              <span>🎁</span>
+              <span>선착순 300명 한정 이벤트</span>
+            </div>
 
-            <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+            <h1 class="font-black text-[26px] sm:text-4xl md:text-5xl leading-[1.2] mb-3.5 tracking-tight">
+              가입 즉시 <span class="text-white">4,000원 지급!</span><br>
+              <span class="gold-gradient-text">1,000원 구매 시 에어팟 응모권 2장!</span>
+            </h1>
+
+            <div class="bg-white/5 border border-white/15 rounded-2xl p-3.5 mb-5 space-y-1.5 text-xs sm:text-sm text-slate-200">
+              <p class="flex items-start gap-2"><span class="text-amber-300 font-black">✓</span><span><strong>5,000원 정품(거치대·텀블러)</strong> ➔ 지원금 적용 <strong class="text-amber-300">단 1,000원</strong> 구매!</span></p>
+              <p class="flex items-start gap-2"><span class="text-amber-300 font-black">✓</span><span>구매 즉시 <strong class="text-amber-300">에어팟·아이폰·명품 응모권 2장</strong> 무료 증정</span></p>
+              <p class="flex items-start gap-2"><span class="text-emerald-300 font-black">✓</span><span>배송 전 단순변심 시 <strong>스토어 적립금(60%) 전환 가능</strong> <span class="text-amber-300 font-bold">(증정된 응모권 그대로 유지!)</span></span></p>
+            </div>
+            `}
+
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-4">
               ${loggedIn ? `
               <a href="#box_lineup" class="px-8 py-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black rounded-2xl shadow-xl transition-all active:scale-95 flex items-center gap-2">
                 <span class="material-symbols-outlined">package_2</span>
@@ -535,7 +553,7 @@ export function render() {
                 <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-1.19 4.38c-.1.36.31.65.62.44l5.19-3.46c.23.02.46.04.7.04 5.52 0 10-3.58 10-8.15C22 6.58 17.52 3 12 3z"/></svg>
                 <span>카카오 3초 가입하고 4,000원 즉시 받기</span>
               </button>
-              <a href="#profile?redirect=home&mode=signup" id="hero-free-ticket-cta" class="w-full sm:w-auto flex items-center justify-center gap-1.5 px-5 py-3.5 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-2xl border border-white/20 text-xs sm:text-sm font-bold text-white transition-all active:scale-95">
+              <a href="#profile?redirect=home&mode=signup" id="hero-free-ticket-cta" class="w-full sm:w-auto flex items-center justify-center gap-1.5 px-5 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-2xl border border-white/20 text-xs sm:text-sm font-bold text-white transition-all active:scale-95">
                 <span class="material-symbols-outlined text-amber-300 text-lg">mail</span>
                 <span>이메일·구글로 가입하기</span>
               </a>
