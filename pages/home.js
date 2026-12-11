@@ -151,8 +151,55 @@ function formatTime(ms) {
   return hms;
 }
 
+const LOCALIZED_TICKER_FEED = {
+  ko: [
+    { icon: 'verified', title: '100% 정품 실물 재화 보장', desc: '모든 상품은 엄선된 제조사 정품 실물로만 구성되어 있습니다' },
+    { icon: 'local_shipping', title: '전국 안심 택배 배송', desc: '획득한 모든 실물 상품은 마이페이지에서 간편하게 택배 배송 신청 가능합니다' },
+    { icon: 'published_with_changes', title: '단순변심 반품 적립 지원', desc: '배송 전 단순변심 시 60% 스토어 적립금으로 즉시 반품 전환 가능합니다' },
+    { icon: 'security', title: '구매안전서비스(에스크로) 가입', desc: '네이버파이낸셜 구매안전서비스 정식 가입 안전 쇼핑몰' },
+  ],
+  th: [
+    { icon: 'verified', title: 'รับประกันสินค้าของแท้ 100%', desc: 'สินค้าทุกชิ้นเป็นของแท้คัดสรรคุณภาพจากผู้ผลิตโดยตรง' },
+    { icon: 'local_shipping', title: 'จัดส่งพัสดุทั่วประเทศเกาหลี', desc: 'ขอรับการจัดส่งสินค้าได้ง่ายๆ ในหน้ากล่องเก็บของของฉัน' },
+    { icon: 'published_with_changes', title: 'คืนสินค้าเป็นเครดิตร้านค้า 60%', desc: 'เปลี่ยนใจก่อนจัดส่ง สามารถเปลี่ยนเป็นเครดิตร้านค้า 60% ได้ทันที (คงสิทธิ์ลุ้นรางวัลเดิม)' },
+    { icon: 'security', title: 'ระบบคุ้มครองผู้ซื้อ (Escrow)', desc: 'ร้านค้าออนไลน์ปลอดภัย จดทะเบียนระบบคุ้มครองผู้ซื้ออย่างเป็นทางการ' },
+  ],
+  en: [
+    { icon: 'verified', title: '100% Authentic Physical Goods', desc: 'All products are carefully curated genuine brand-new items' },
+    { icon: 'local_shipping', title: 'Nationwide Safe Delivery', desc: 'Request doorstep shipping anytime from My Vault' },
+    { icon: 'published_with_changes', title: '60% Store Credit Return', desc: 'Change your mind before shipping? Convert to 60% store credit (keep bonus tickets!)' },
+    { icon: 'security', title: 'Escrow Buyer Protection', desc: 'Officially registered Naver Financial Escrow safe shopping mall' },
+  ],
+  vi: [
+    { icon: 'verified', title: 'Cam kết 100% hàng chính hãng', desc: 'Tất cả sản phẩm đều là hàng thật chính hãng được tuyển chọn kỹ' },
+    { icon: 'local_shipping', title: 'Giao hàng toàn quốc an toàn', desc: 'Yêu cầu giao hàng tận nơi dễ dàng trong Kho của tôi' },
+    { icon: 'published_with_changes', title: 'Đổi điểm cửa hàng 60%', desc: 'Đổi ý trước khi giao? Chuyển ngay thành 60% điểm mua sắm (vẫn giữ nguyên vé)' },
+    { icon: 'security', title: 'Bảo vệ người mua (Escrow)', desc: 'Cửa hàng đăng ký chính thức dịch vụ bảo vệ thanh toán Naver Financial' },
+  ],
+  id: [
+    { icon: 'verified', title: '100% Produk Fisik Asli', desc: 'Semua produk adalah barang baru asli pilihan berkualitas tinggi' },
+    { icon: 'local_shipping', title: 'Pengiriman Aman Nasional', desc: 'Ajukan pengiriman kurir dengan mudah di Brankas Saya' },
+    { icon: 'published_with_changes', title: 'Retur Kredit Toko 60%', desc: 'Berubah pikiran sebelum dikirim? Tukar ke 60% kredit toko (tiket tetap aman!)' },
+    { icon: 'security', title: 'Perlindungan Pembeli Escrow', desc: 'Terdaftar resmi di layanan perlindungan pembeli Naver Financial' },
+  ],
+  es: [
+    { icon: 'verified', title: '100% Productos Originales', desc: 'Todos los artículos son productos físicos nuevos y auténticos' },
+    { icon: 'local_shipping', title: 'Envío Seguro Nacional', desc: 'Solicita el envío a domicilio fácilmente desde Mi Bóveda' },
+    { icon: 'published_with_changes', title: 'Devolución 60% Crédito', desc: '¿Cambiaste de opinión antes del envío? Convierte al 60% en crédito de tienda' },
+    { icon: 'security', title: 'Protección al Comprador Escrow', desc: 'Tienda registrada oficialmente con protección de compra Naver Financial' },
+  ],
+  ru: [
+    { icon: 'verified', title: '100% Оригинальные товары', desc: 'Все товары — новые оригинальные изделия от проверенных брендов' },
+    { icon: 'local_shipping', title: 'Надёжная доставка по стране', desc: 'Оформите доставку в любое время в разделе Моё хранилище' },
+    { icon: 'published_with_changes', title: 'Возврат 60% бонусами', desc: 'Передумали до отправки? Обменяйте на 60% кредита магазина (билеты сохраняются)' },
+    { icon: 'security', title: 'Защита покупателей Escrow', desc: 'Официально зарегистрированный сервис безопасной покупки Naver Financial' },
+  ],
+};
+
 function renderLiveTicker() {
-  const itemsHtml = LIVE_WINNING_FEED.concat(LIVE_WINNING_FEED).map((f) => `
+  const lang = getCurrentLanguage();
+  const feed = LOCALIZED_TICKER_FEED[lang] || LOCALIZED_TICKER_FEED.en || LIVE_WINNING_FEED;
+  const itemsHtml = feed.concat(feed).map((f) => `
     <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 backdrop-blur-md rounded-full border border-white/20 text-xs text-white whitespace-nowrap mr-3 shadow-2xs">
       <span class="material-symbols-outlined text-amber-300 text-sm">${f.icon}</span>
       <span class="font-bold text-amber-300">${f.title}</span>
