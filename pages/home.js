@@ -807,24 +807,34 @@ export function render() {
 
     </main>
     ${!loggedIn ? `
-    <!-- Sticky Floating 4,000W Kakao 3-Second Signup Bar (Captures scrolling mobile visitors) -->
-    <div id="sticky-welcome-cta" class="fixed left-3 right-3 sm:left-1/2 sm:-translate-x-1/2 sm:max-w-md z-40 bottom-[calc(70px+var(--safe-bottom,env(safe-area-inset-bottom,0px)))] pointer-events-auto">
-      <div class="bg-slate-950/95 backdrop-blur-md border border-amber-400/50 rounded-2xl px-3.5 py-2.5 shadow-2xl shadow-black/40 flex items-center justify-between gap-2.5">
-        <div class="min-w-0">
-          <p class="text-[10px] font-extrabold text-amber-300 leading-none mb-0.5">${getPromoCopy().stickyBadge}</p>
-          <p class="text-xs font-black text-white truncate">${getPromoCopy().stickyText}</p>
+    <!-- Sticky Floating 4,000W 3-Second Signup Bar (Kakao + LINE for all languages) -->
+    <div id="sticky-welcome-cta" class="fixed left-3 right-3 sm:left-1/2 sm:-translate-x-1/2 sm:max-w-lg z-40 bottom-[calc(70px+var(--safe-bottom,env(safe-area-inset-bottom,0px)))] pointer-events-auto">
+      <div class="bg-slate-950/95 backdrop-blur-md border border-amber-400/50 rounded-2xl px-3 py-2.5 shadow-2xl shadow-black/40 flex items-center justify-between gap-2">
+        <div class="min-w-0 flex-1">
+          <p class="text-[10px] font-extrabold text-amber-300 leading-none mb-0.5 truncate">${getPromoCopy().stickyBadge}</p>
+          <p class="text-[11px] sm:text-xs font-black text-white truncate">${getPromoCopy().stickyText}</p>
         </div>
-        ${getCurrentLanguage() !== 'ko' ? `
-        <button type="button" onclick="window.__quickFacebookLogin && window.__quickFacebookLogin('home')" class="shrink-0 px-3.5 py-2 bg-[#1877F2] hover:bg-[#166FE5] text-white font-black text-xs rounded-xl shadow-md active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="white"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.269h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
-          <span>${getPromoCopy().stickyBtn}</span>
-        </button>
-        ` : `
-        <button type="button" onclick="window.__quickKakaoLogin && window.__quickKakaoLogin('home')" class="shrink-0 px-3.5 py-2 bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-black text-xs rounded-xl shadow-md active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-1.19 4.38c-.1.36.31.65.62.44l5.19-3.46c.23.02.46.04.7.04 5.52 0 10-3.58 10-8.15C22 6.58 17.52 3 12 3z"/></svg>
-          <span>${getPromoCopy().stickyBtn}</span>
-        </button>
-        `}
+        <div class="shrink-0 flex items-center gap-1.5">
+          ${getCurrentLanguage() !== 'ko' ? `
+          <button type="button" onclick="window.__quickLineLogin && window.__quickLineLogin('home')" class="px-2.5 py-2 bg-[#06C755] hover:bg-[#05B34C] text-white font-black text-[11px] rounded-xl shadow-md active:scale-95 transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+            <span>LINE</span>
+          </button>
+          <button type="button" onclick="window.__quickKakaoLogin && window.__quickKakaoLogin('home')" class="px-2.5 py-2 bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-black text-[11px] rounded-xl shadow-md active:scale-95 transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-1.19 4.38c-.1.36.31.65.62.44l5.19-3.46c.23.02.46.04.7.04 5.52 0 10-3.58 10-8.15C22 6.58 17.52 3 12 3z"/></svg>
+            <span>Kakao</span>
+          </button>
+          ` : `
+          <button type="button" onclick="window.__quickKakaoLogin && window.__quickKakaoLogin('home')" class="px-2.5 py-2 bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-black text-[11px] rounded-xl shadow-md active:scale-95 transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-1.19 4.38c-.1.36.31.65.62.44l5.19-3.46c.23.02.46.04.7.04 5.52 0 10-3.58 10-8.15C22 6.58 17.52 3 12 3z"/></svg>
+            <span>카카오</span>
+          </button>
+          <button type="button" onclick="window.__quickLineLogin && window.__quickLineLogin('home')" class="px-2.5 py-2 bg-[#06C755] hover:bg-[#05B34C] text-white font-black text-[11px] rounded-xl shadow-md active:scale-95 transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+            <span>LINE</span>
+          </button>
+          `}
+        </div>
       </div>
     </div>
     ` : ''}
