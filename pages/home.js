@@ -44,8 +44,8 @@ const PROMO_COPY = {
     b1: '<strong>5,000원 정품(거치대·텀블러)</strong> ➔ 지원금 적용 <strong class="text-amber-300">단 1,000원</strong> 구매!',
     b2: '구매 즉시 <strong class="text-amber-300">에어팟·아이폰·명품 응모권 2장</strong> 무료 증정',
     b3: '배송 전 단순변심 시 <strong>스토어 적립금(60%) 전환 가능</strong> <span class="text-amber-300 font-bold">(증정된 응모권 그대로 유지!)</span>',
-    kakaoCta: '카카오 3초 가입하고 4,000원 즉시 받기',
-    altCta: '이메일·구글로 가입하기',
+    ctaHeader: '🎁 3초 간편 가입하고 4,000원 즉시 받기',
+    altCta: '이메일 · Google',
     stickyBadge: '🎁 선착순 300명 한정',
     stickyText: '가입 즉시 4,000원 + 에어팟 응모권 2장',
     stickyBtn: '3초 받기',
@@ -57,8 +57,8 @@ const PROMO_COPY = {
     b1: '<strong>สินค้าของแท้ 5,000 วอน (แท่นวางมือถือ·แก้วเก็บความเย็น)</strong> ➔ ใช้ส่วนลดจ่ายแค่ <strong class="text-amber-300">1,000 วอน!</strong>',
     b2: 'ช้อปปุ๊บ รับฟรี <strong class="text-amber-300">สิทธิ์ลุ้น AirPods · iPhone · แบรนด์เนม 2 ใบ</strong>',
     b3: 'เปลี่ยนใจก่อนจัดส่ง <strong>แลกเป็นพอยต์คืน 60% ได้</strong> <span class="text-amber-300 font-bold">(สิทธิ์ลุ้นยังคงอยู่ครบ!)</span>',
-    kakaoCta: 'สมัครด้วย Kakao 3 วิ รับฟรี 4,000 วอน',
-    altCta: 'สมัครด้วยอีเมล · Google',
+    ctaHeader: '🎁 สมัครง่ายใน 3 วิ รับฟรีทันที 4,000 วอน',
+    altCta: 'อีเมล · Google',
     stickyBadge: '🎁 จำกัด 300 คนแรก',
     stickyText: 'รับฟรี 4,000 วอน + สิทธิ์ลุ้น AirPods 2 ใบ',
     stickyBtn: 'รับเลย 3 วิ',
@@ -70,8 +70,8 @@ const PROMO_COPY = {
     b1: '<strong>₩5,000 Genuine Items (Stand · Tumbler)</strong> ➔ Only <strong class="text-amber-300">₩1,000</strong> with credit!',
     b2: 'Instant <strong class="text-amber-300">2 Free Raffle Tickets</strong> for AirPods · iPhone · Luxury Bags',
     b3: 'Convert to <strong>60% Store Credit</strong> before shipping <span class="text-amber-300 font-bold">(Keep all raffle tickets!)</span>',
-    kakaoCta: '3-Sec Kakao Signup & Get ₩4,000',
-    altCta: 'Sign up with Email / Google',
+    ctaHeader: '🎁 3-Sec Signup & Get ₩4,000 Instantly',
+    altCta: 'Email · Google',
     stickyBadge: '🎁 First 300 Only',
     stickyText: '₩4,000 Free + 2 AirPods Tickets',
     stickyBtn: 'Claim Now',
@@ -83,8 +83,8 @@ const PROMO_COPY = {
     b1: '<strong>Hàng chính hãng 5,000 KRW</strong> ➔ Giảm còn <strong class="text-amber-300">1,000 KRW</strong>!',
     b2: 'Tặng ngay <strong class="text-amber-300">2 vé bốc thăm AirPods · iPhone · Hàng hiệu</strong>',
     b3: 'Đổi ý trước khi giao? <strong>Hoàn 60% điểm</strong> <span class="text-amber-300 font-bold">(Vẫn giữ nguyên vé!)</span>',
-    kakaoCta: 'Đăng ký Kakao 3 giây nhận 4,000 KRW',
-    altCta: 'Đăng ký bằng Email / Google',
+    ctaHeader: '🎁 Đăng ký 3 giây nhận ngay 4,000 KRW',
+    altCta: 'Email · Google',
     stickyBadge: '🎁 300 người đầu',
     stickyText: 'Tặng 4,000 KRW + 2 vé AirPods',
     stickyBtn: 'Nhận ngay',
@@ -96,8 +96,8 @@ const PROMO_COPY = {
     b1: '<strong>Produk Asli ₩5,000</strong> ➔ Bayar hanya <strong class="text-amber-300">₩1,000</strong>!',
     b2: 'Gratis <strong class="text-amber-300">2 Tiket Undian AirPods · iPhone · Barang Mewah</strong>',
     b3: 'Bisa tukar <strong>60% Poin</strong> sebelum kirim <span class="text-amber-300 font-bold">(Tiket tetap aktif!)</span>',
-    kakaoCta: 'Daftar Kakao 3 Detik & Klaim ₩4,000',
-    altCta: 'Daftar dengan Email / Google',
+    ctaHeader: '🎁 Daftar 3 Detik & Dapatkan ₩4,000 Langsung',
+    altCta: 'Email · Google',
     stickyBadge: '🎁 Khusus 300 Orang',
     stickyText: 'Gratis ₩4,000 + 2 Tiket AirPods',
     stickyBtn: 'Klaim',
@@ -109,8 +109,8 @@ const PROMO_COPY = {
     b1: '<strong>Producto ₩5,000</strong> ➔ Paga solo <strong class="text-amber-300">₩1,000</strong>!',
     b2: '<strong class="text-amber-300">2 Boletos Gratis</strong> para AirPods · iPhone · Lujo',
     b3: 'Convierte a <strong>60% Crédito</strong> antes de envío <span class="text-amber-300 font-bold">(¡Conservas tus boletos!)</span>',
-    kakaoCta: 'Registro Kakao 3 seg y Recibe ₩4,000',
-    altCta: 'Registrarse con Email / Google',
+    ctaHeader: '🎁 Regístrate en 3 seg y recibe ₩4,000 al instante',
+    altCta: 'Email · Google',
     stickyBadge: '🎁 Primeros 300',
     stickyText: '₩4,000 Gratis + 2 Boletos AirPods',
     stickyBtn: 'Reclamar',
@@ -122,8 +122,8 @@ const PROMO_COPY = {
     b1: '<strong>Товар ₩5,000</strong> ➔ Всего <strong class="text-amber-300">₩1,000</strong> с бонусом!',
     b2: '<strong class="text-amber-300">2 бесплатных билета</strong> на AirPods · iPhone · Люкс',
     b3: 'Возврат <strong>60% баллами</strong> до отправки <span class="text-amber-300 font-bold">(Билеты сохраняются!)</span>',
-    kakaoCta: 'Вход через Kakao за 3 сек (+₩4,000)',
-    altCta: 'Регистрация через Email / Google',
+    ctaHeader: '🎁 Регистрация за 3 сек = ₩4,000 сразу',
+    altCta: 'Email · Google',
     stickyBadge: '🎁 Первые 300',
     stickyText: '₩4,000 + 2 билета на AirPods',
     stickyBtn: 'Получить',
@@ -645,14 +645,38 @@ export function render() {
                 </div>
               </div>
               ` : `
-              <button type="button" onclick="window.__quickKakaoLogin && window.__quickKakaoLogin('home')" id="hero-kakao-cta" class="w-full sm:w-auto px-6 sm:px-8 py-4 bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-black rounded-2xl shadow-xl shadow-amber-400/25 transition-all active:scale-95 flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer">
-                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-1.19 4.38c-.1.36.31.65.62.44l5.19-3.46c.23.02.46.04.7.04 5.52 0 10-3.58 10-8.15C22 6.58 17.52 3 12 3z"/></svg>
-                <span>${getPromoCopy().kakaoCta}</span>
-              </button>
-              <a href="#profile?redirect=home&mode=signup" id="hero-free-ticket-cta" class="w-full sm:w-auto flex items-center justify-center gap-1.5 px-5 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-2xl border border-white/20 text-xs sm:text-sm font-bold text-white transition-all active:scale-95">
-                <span class="material-symbols-outlined text-amber-300 text-lg">mail</span>
-                <span>${getPromoCopy().altCta}</span>
-              </a>
+              <div class="w-full space-y-2.5">
+                <p class="text-xs sm:text-sm font-black text-amber-300 tracking-tight">${getPromoCopy().ctaHeader}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${getCurrentLanguage() !== 'ko' ? `
+                  <button type="button" onclick="window.__quickLineLogin && window.__quickLineLogin('home')" id="hero-line-cta" class="w-full px-5 py-3.5 bg-[#06C755] hover:bg-[#05B34C] text-white font-black rounded-2xl shadow-xl shadow-emerald-500/30 transition-all active:scale-95 flex items-center justify-center gap-2 text-sm cursor-pointer">
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+                    <span>${t('lineStartBtn')}</span>
+                  </button>
+                  <button type="button" onclick="window.__quickKakaoLogin && window.__quickKakaoLogin('home')" id="hero-kakao-cta" class="w-full px-5 py-3.5 bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-black rounded-2xl shadow-lg shadow-amber-400/20 transition-all active:scale-95 flex items-center justify-center gap-2 text-sm cursor-pointer">
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-1.19 4.38c-.1.36.31.65.62.44l5.19-3.46c.23.02.46.04.7.04 5.52 0 10-3.58 10-8.15C22 6.58 17.52 3 12 3z"/></svg>
+                    <span>${t('kakaoStartBtn')}</span>
+                  </button>
+                  ` : `
+                  <button type="button" onclick="window.__quickKakaoLogin && window.__quickKakaoLogin('home')" id="hero-kakao-cta" class="w-full px-5 py-3.5 bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-black rounded-2xl shadow-xl shadow-amber-400/25 transition-all active:scale-95 flex items-center justify-center gap-2 text-sm cursor-pointer">
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-1.19 4.38c-.1.36.31.65.62.44l5.19-3.46c.23.02.46.04.7.04 5.52 0 10-3.58 10-8.15C22 6.58 17.52 3 12 3z"/></svg>
+                    <span>${t('kakaoStartBtn')}</span>
+                  </button>
+                  <button type="button" onclick="window.__quickLineLogin && window.__quickLineLogin('home')" id="hero-line-cta" class="w-full px-5 py-3.5 bg-[#06C755] hover:bg-[#05B34C] text-white font-black rounded-2xl shadow-lg shadow-emerald-500/25 transition-all active:scale-95 flex items-center justify-center gap-2 text-sm cursor-pointer">
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+                    <span>${t('lineStartBtn')}</span>
+                  </button>
+                  `}
+                  <button type="button" onclick="window.__quickGoogleLogin && window.__quickGoogleLogin('home')" id="hero-google-cta" class="w-full px-5 py-3.5 bg-white hover:bg-slate-100 text-slate-900 font-black rounded-2xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 text-sm cursor-pointer">
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                    <span>${t('continueGoogle')}</span>
+                  </button>
+                  <a href="#profile?redirect=home&mode=signup" id="hero-free-ticket-cta" class="w-full flex items-center justify-center gap-2 px-5 py-3.5 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-2xl border border-white/20 text-sm font-bold text-white transition-all active:scale-95">
+                    <span class="material-symbols-outlined text-amber-300 text-lg">mail</span>
+                    <span>${t('emailSignup')}</span>
+                  </a>
+                </div>
+              </div>
               `}
             </div>
           </div>
@@ -790,10 +814,17 @@ export function render() {
           <p class="text-[10px] font-extrabold text-amber-300 leading-none mb-0.5">${getPromoCopy().stickyBadge}</p>
           <p class="text-xs font-black text-white truncate">${getPromoCopy().stickyText}</p>
         </div>
+        ${getCurrentLanguage() !== 'ko' ? `
+        <button type="button" onclick="window.__quickFacebookLogin && window.__quickFacebookLogin('home')" class="shrink-0 px-3.5 py-2 bg-[#1877F2] hover:bg-[#166FE5] text-white font-black text-xs rounded-xl shadow-md active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="white"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.269h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+          <span>${getPromoCopy().stickyBtn}</span>
+        </button>
+        ` : `
         <button type="button" onclick="window.__quickKakaoLogin && window.__quickKakaoLogin('home')" class="shrink-0 px-3.5 py-2 bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-black text-xs rounded-xl shadow-md active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-1.19 4.38c-.1.36.31.65.62.44l5.19-3.46c.23.02.46.04.7.04 5.52 0 10-3.58 10-8.15C22 6.58 17.52 3 12 3z"/></svg>
           <span>${getPromoCopy().stickyBtn}</span>
         </button>
+        `}
       </div>
     </div>
     ` : ''}

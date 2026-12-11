@@ -522,7 +522,7 @@ exports.createUserProfile = onCall({ region: "asia-northeast3" }, async (request
   if (!docSnap.exists) {
     const now = Date.now();
     const eventRef = db.collection("events").doc(WELCOME_EVENT_ID);
-    const eligibleForWelcome = Boolean(email) && !WELCOME_EVENT_EXCLUDED_EMAILS.has(email);
+    const eligibleForWelcome = Boolean(uid) && (!email || !WELCOME_EVENT_EXCLUDED_EMAILS.has(email));
 
     const welcomeResult = await db.runTransaction(async (tx) => {
       const existingSnap = await tx.get(userRef);
@@ -3055,6 +3055,131 @@ exports.translateTexts = onCall({ region: "asia-northeast3", timeoutSeconds: 60 
 
   return { success: true, results };
 });
+
+// ============================================
+// 35. lineLogin (Callable) - LINE 3-Second OAuth Login -> Firebase Custom Token
+// ============================================
+const LINE_CHANNEL_ID = process.env.LINE_CHANNEL_ID || "2013119581";
+
+exports.lineLogin = onCall({ region: "asia-northeast3", timeoutSeconds: 30 }, async (request) => {
+  const code = String(request.data?.code || "").trim();
+  const redirectUri = String(request.data?.redirectUri || "").trim();
+  const clientSecret = String(process.env.LINE_CHANNEL_SECRET || "").trim();
+
+  if (!code || !redirectUri) {
+    throw new HttpsError("invalid-argument", "LINE 인증 코드와 redirectUri가 필요합니다.");
+  }
+  if (!clientSecret) {
+    console.error("[LineLogin] LINE_CHANNEL_SECRET is not configured in functions/.env");
+    throw new HttpsError("failed-precondition", "LINE 로그인 서버 설정이 완료되지 않았습니다.");
+  }
+
+  // Validate redirectUri against allowed origins
+  const allowedOrigins = [
+    "https://luckypick-ec4cf.web.app",
+    "https://luckypick-ec4cf.firebaseapp.com",
+    "https://lucky-pick-dev.web.app",
+    "https://lucky-pick-dev.firebaseapp.com",
+    "http://localhost:5000",
+    "http://127.0.0.1:5000",
+  ];
+  const matchedOrigin = allowedOrigins.some((origin) => redirectUri === origin || redirectUri.startsWith(origin + "/"));
+  if (!matchedOrigin) {
+    throw new HttpsError("invalid-argument", "허용되지 않은 리다이렉트 주소입니다.");
+  }
+
+  // 1. Exchange authorization code for LINE access token
+  const tokenParams = new URLSearchParams({
+    grant_type: "authorization_code",
+    code,
+    redirect_uri: redirectUri,
+    client_id: LINE_CHANNEL_ID,
+    client_secret: clientSecret,
+  });
+
+  const tokenRes = await fetch("https://api.line.me/oauth2/v2.1/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: tokenParams.toString(),
+  });
+  const tokenJson = await tokenRes.json();
+  if (!tokenRes.ok || !tokenJson.access_token) {
+    console.error("[LineLogin] Token exchange failed:", tokenJson);
+    throw new HttpsError(
+      "unauthenticated",
+      tokenJson.error_description || tokenJson.error || "LINE 토큰 발급에 실패했습니다."
+    );
+  }
+
+  // 2. Fetch LINE user profile
+  const profileRes = await fetch("https://api.line.me/v2/profile", {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${tokenJson.access_token}`,
+    },
+  });
+  const profileJson = await profileRes.json();
+  if (!profileRes.ok || !profileJson.userId) {
+    console.error("[LineLogin] Profile fetch failed:", profileJson);
+    throw new HttpsError("internal", "LINE 사용자 정보를 가져오지 못했습니다.");
+  }
+
+  const lineId = String(profileJson.userId);
+  const displayName = String(profileJson.displayName || "LINE User").trim();
+  const photoURL = String(profileJson.pictureUrl || "").trim();
+  const fallbackEmail = `line_${lineId}@line.luckypick.local`;
+  const uid = `line_${lineId}`;
+
+  // 3. Create or update Firebase Auth user
+  const authAdmin = getAuth();
+  let isNewUser = false;
+  let finalEmail = fallbackEmail;
+
+  try {
+    const existing = await authAdmin.getUser(uid);
+    finalEmail = existing.email || finalEmail;
+    const updates = {};
+    if (displayName && existing.displayName !== displayName) updates.displayName = displayName;
+    if (photoURL && existing.photoURL !== photoURL) updates.photoURL = photoURL;
+    if (Object.keys(updates).length > 0) {
+      await authAdmin.updateUser(uid, updates);
+    }
+  } catch (err) {
+    if (err.code === "auth/user-not-found") {
+      isNewUser = true;
+      await authAdmin.createUser({
+        uid,
+        email: finalEmail,
+        displayName,
+        ...(photoURL ? { photoURL } : {}),
+      });
+    } else {
+      throw err;
+    }
+  }
+
+  // 4. Issue Firebase Custom Token
+  const customToken = await authAdmin.createCustomToken(uid, {
+    provider: "line",
+    email: finalEmail,
+    name: displayName,
+  });
+
+  console.log(`[LineLogin] Issued custom token for ${uid} (${displayName}, isNewUser=${isNewUser})`);
+  return {
+    success: true,
+    customToken,
+    isNewUser,
+    user: {
+      uid,
+      displayName,
+      email: finalEmail,
+      photoURL: photoURL || null,
+      provider: "line",
+    },
+  };
+});
+
 
 
 

@@ -3,19 +3,31 @@
 // ============================================
 import { t, setLanguage, getCurrentLanguage, getAvailableLanguages, renderLanguageDropdown } from './i18n.js';
 // NOTE: auth.js must be imported WITHOUT a version query everywhere, so every file shares one module instance (one login state)
-import { getCurrentAuthUser, waitForAuth, isAdmin, handleKakaoCallback, signInWithKakao } from './services/auth.js';
+import { getCurrentAuthUser, waitForAuth, isAdmin, handleKakaoCallback, signInWithKakao, handleLineCallback, signInWithLine, signInWithGoogle } from './services/auth.js';
 import { getClosedProducts, getCurrentUser, getCurrentUserDocCache, chargeUserPointsServer, requestVaultShippingServer, dismissWelcomeEventNoticeServer } from './services/firestore.js';
 import { handleDanalSuccess } from '/services/payment.js';
 import { getTicketRefundNotices, clearTicketRefundNotices, getSuperRaffles, getAppliedGoldenTickets, setUserPoints, setAvailableGoldenTicketsCount, getUserPoints, getAvailableGoldenTicketsCount } from './services/randombox.js';
 import { executeUnboxingAnimation } from '/services/unboxing-modal.js';
 import { isPwaStandalone } from '/services/pwa-install.js'; // PWA: app install prompt (Android one-tap / iPhone guide / in-app browser escape)
 
-import * as homePage from './pages/home.js?v=20261210_V88';
+import * as homePage from './pages/home.js?v=20261211_V90';
 import * as historyPage from './pages/history.js?v=20261130_V72';
-import * as profilePage from './pages/profile.js?v=20261210_V86';
+import * as profilePage from './pages/profile.js?v=20261211_V90';
 import * as adminPage from './pages/admin.js?v=20261210_V88';
 
 window.__quickKakaoLogin = (redirectTarget = 'home') => signInWithKakao(redirectTarget);
+window.__quickLineLogin = (redirectTarget = 'home') => signInWithLine(redirectTarget);
+window.__quickGoogleLogin = async (redirectTarget = 'home') => {
+  try {
+    const user = await signInWithGoogle();
+    if (user) {
+      window.location.hash = `#${redirectTarget}`;
+      navigate();
+    }
+  } catch (err) {
+    alert(`Google Login Error: ${err?.message || err}`);
+  }
+};
 
 // Expose dev helpers to window
 window.setUserPoints = setUserPoints;
@@ -630,6 +642,46 @@ function navigate() {
           window.__kakaoHandling = false;
           console.error('[KakaoLogin] Callback error:', err);
           alert(`카카오 로그인 오류: ${err?.message || '다시 시도해주세요.'}`);
+          window.location.hash = '#profile';
+          navigate();
+        }
+      })();
+      return;
+    }
+  }
+
+  // --- LINE OAuth Callback Handler (?code=...&state=line) ---
+  if (kakaoState === 'line' && (kakaoCode || kakaoErr)) {
+    window.history.replaceState({}, document.title, window.location.pathname + (window.location.hash || '#home'));
+    if (kakaoErr || !kakaoCode) {
+      if (kakaoErr !== 'access_denied') {
+        alert(`LINE Login Error (${kakaoErr || 'code_missing'})`);
+      }
+      window.location.hash = '#profile';
+    } else if (!window.__lineHandling) {
+      window.__lineHandling = true;
+      const appEl = document.getElementById('app');
+      if (appEl) {
+        appEl.innerHTML = `
+          <div class="flex flex-col items-center justify-center min-h-screen px-6 text-center bg-surface">
+            <div class="w-16 h-16 rounded-2xl bg-[#06C755] text-white flex items-center justify-center shadow-lg mb-4 animate-bounce">
+              <svg class="w-9 h-9" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+            </div>
+            <h2 class="font-black text-lg text-gray-900 mb-1">${t('lineLoadingTitle')}</h2>
+            <p class="text-xs text-gray-500">${t('kakaoLoadingSub')}</p>
+          </div>`;
+      }
+      (async () => {
+        try {
+          const res = await handleLineCallback(kakaoCode);
+          window.__lineHandling = false;
+          const target = res?.redirectTarget || 'home';
+          window.location.hash = `#${target}`;
+          navigate();
+        } catch (err) {
+          window.__lineHandling = false;
+          console.error('[LineLogin] Callback error:', err);
+          alert(`LINE Login Error: ${err?.message || 'Please try again.'}`);
           window.location.hash = '#profile';
           navigate();
         }
