@@ -49,6 +49,10 @@ const PROMO_COPY = {
     stickyBadge: '🎁 선착순 300명 한정',
     stickyText: '가입 즉시 4,000원 + 에어팟 응모권 2장',
     stickyBtn: '3초 받기',
+    loggedIn1000Btn: '🎁 내 4,000원 쓰고 단 1,000원에 구매 (응모권 2장)',
+    loggedInStickyBadge: '🎁 4,000원 지원금 보유 중!',
+    loggedInStickyText: '단 1,000원에 구매하고 에어팟 응모권 2장 받기',
+    loggedInStickyBtn: '1,000원 구매',
   },
   th: {
     badge: 'จำกัด 300 คนแรกเท่านั้น!',
@@ -62,6 +66,10 @@ const PROMO_COPY = {
     stickyBadge: '🎁 จำกัด 300 คนแรก',
     stickyText: 'รับฟรี 4,000 วอน + สิทธิ์ลุ้น AirPods 2 ใบ',
     stickyBtn: 'รับเลย 3 วิ',
+    loggedIn1000Btn: '🎁 ใช้ 4,000 วอน ซื้อแค่ 1,000 วอน (รับตั๋ว 2 ใบ)',
+    loggedInStickyBadge: '🎁 คุณมีเครดิต 4,000 วอน!',
+    loggedInStickyText: 'จ่ายแค่ 1,000 วอน รับตั๋วลุ้น AirPods 2 ใบ',
+    loggedInStickyBtn: 'ซื้อ 1,000 วอน',
   },
   en: {
     badge: 'Limited to First 300 Signups',
@@ -75,6 +83,10 @@ const PROMO_COPY = {
     stickyBadge: '🎁 First 300 Only',
     stickyText: '₩4,000 Free + 2 AirPods Tickets',
     stickyBtn: 'Claim Now',
+    loggedIn1000Btn: '🎁 Use ₩4,000 Credit → Buy for ₩1,000 (2 Tickets)',
+    loggedInStickyBadge: '🎁 ₩4,000 Credit Ready!',
+    loggedInStickyText: 'Pay only ₩1,000 & get 2 AirPods tickets',
+    loggedInStickyBtn: 'Buy ₩1,000',
   },
   vi: {
     badge: 'Giới hạn 300 người đầu tiên',
@@ -611,7 +623,7 @@ function renderApplyTicketModal(raffleId, raffleTitle, userTickets) {
           <div class="p-4 bg-slate-100 rounded-2xl text-xs text-gray-500 mb-5">
             ${t('noTicketsNotice')}
           </div>
-          <button onclick="window.__closeApplyTicketModal(); window.location.hash='#box_lineup'" class="w-full py-3.5 bg-primary text-white font-bold rounded-2xl text-xs shadow-md">
+          <button type="button" onclick="window.__closeApplyTicketModal(); window.__scrollToBoxLineup && window.__scrollToBoxLineup()" class="w-full py-3.5 bg-primary text-white font-bold rounded-2xl text-xs shadow-md cursor-pointer">
             ${t('browseForTicketsBtn')}
           </button>
         `}
@@ -676,11 +688,21 @@ export function render() {
 
             <div class="flex flex-wrap items-center gap-2.5 sm:gap-4">
               ${loggedIn ? `
-              <a href="#box_lineup" class="px-8 py-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black rounded-2xl shadow-xl transition-all active:scale-95 flex items-center gap-2">
+              ${userPts > 0 && userPts < 5000 && userTickets === 0 ? `
+              <button type="button" onclick="window.__quickBuyStarterTier && window.__quickBuyStarterTier()" class="w-full sm:w-auto px-6 py-4 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black rounded-2xl shadow-xl shadow-amber-500/30 transition-all active:scale-95 flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer">
+                <span>${getPromoCopy().loggedIn1000Btn || '🎁 내 4,000원 쓰고 단 1,000원에 구매 (응모권 2장)'}</span>
+              </button>
+              <button type="button" onclick="window.__scrollToBoxLineup && window.__scrollToBoxLineup()" class="px-5 py-3.5 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-bold rounded-2xl border border-white/20 transition-all active:scale-95 flex items-center gap-2 text-xs sm:text-sm cursor-pointer">
+                <span class="material-symbols-outlined text-base text-amber-300">package_2</span>
+                ${t('heroBrowseBtn')}
+              </button>
+              ` : `
+              <button type="button" onclick="window.__scrollToBoxLineup && window.__scrollToBoxLineup()" class="px-8 py-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black rounded-2xl shadow-xl transition-all active:scale-95 flex items-center gap-2 cursor-pointer">
                 <span class="material-symbols-outlined">package_2</span>
                 ${t('heroBrowseBtn')}
-              </a>
-              <div class="flex items-center gap-3 px-4 py-3 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 text-xs">
+              </button>
+              `}
+              <button type="button" onclick="window.__quickBuyStarterTier && window.__quickBuyStarterTier()" class="flex items-center gap-3 px-4 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-2xl border border-white/20 text-xs transition-all active:scale-95 cursor-pointer text-left">
                 <div>
                   <span class="text-gray-300 text-[10px] block">${t('myPointsLabel')}</span>
                   <span class="font-black text-amber-300 text-sm font-mono">₩${userPts.toLocaleString()} P</span>
@@ -690,7 +712,7 @@ export function render() {
                   <span class="text-gray-300 text-[10px] block">${t('myGoldenTicketsLabel')}</span>
                   <span class="font-black text-amber-300 text-sm font-mono">${userTickets}${t('ticketUnit')}</span>
                 </div>
-              </div>
+              </button>
               ` : `
               <div class="w-full space-y-2.5">
                 <p class="text-xs sm:text-sm font-black text-amber-300 tracking-tight">${getPromoCopy().ctaHeader}</p>
@@ -768,7 +790,7 @@ export function render() {
           </div>
 
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 md:gap-3">
-            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 flex flex-col justify-between gap-2">
+            <div onclick="window.__scrollToBoxLineup && window.__scrollToBoxLineup()" class="bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 hover:border-amber-400/60 rounded-2xl p-3.5 flex flex-col justify-between gap-2 cursor-pointer transition-all active:scale-95">
               <div class="flex items-center justify-between">
                 <span class="text-[10px] font-mono font-black text-slate-400">STEP 01</span>
                 <span class="material-symbols-outlined text-blue-400 text-[18px]">shopping_bag</span>
@@ -779,7 +801,7 @@ export function render() {
               </div>
             </div>
 
-            <div class="bg-slate-900/90 border border-emerald-500/30 rounded-2xl p-3.5 flex flex-col justify-between gap-2">
+            <div onclick="window.__scrollToBoxLineup && window.__scrollToBoxLineup()" class="bg-slate-900/90 hover:bg-slate-800/90 border border-emerald-500/30 hover:border-emerald-400 rounded-2xl p-3.5 flex flex-col justify-between gap-2 cursor-pointer transition-all active:scale-95">
               <div class="flex items-center justify-between">
                 <span class="text-[10px] font-mono font-black text-emerald-400">STEP 02</span>
                 <span class="material-symbols-outlined text-emerald-400 text-[18px]">inventory_2</span>
@@ -790,7 +812,7 @@ export function render() {
               </div>
             </div>
 
-            <div class="bg-slate-900/90 border border-emerald-500/30 rounded-2xl p-3.5 flex flex-col justify-between gap-2">
+            <div onclick="window.__scrollToBoxLineup && window.__scrollToBoxLineup()" class="bg-slate-900/90 hover:bg-slate-800/90 border border-emerald-500/30 hover:border-amber-400 rounded-2xl p-3.5 flex flex-col justify-between gap-2 cursor-pointer transition-all active:scale-95">
               <div class="flex items-center justify-between">
                 <span class="text-[10px] font-mono font-black text-emerald-400">STEP 03</span>
                 <span class="material-symbols-outlined text-amber-400 text-[18px]">confirmation_number</span>
@@ -801,7 +823,7 @@ export function render() {
               </div>
             </div>
 
-            <div class="bg-slate-900/90 border border-amber-400/30 rounded-2xl p-3.5 flex flex-col justify-between gap-2">
+            <div onclick="window.__scrollToBoxLineup && window.__scrollToBoxLineup()" class="bg-slate-900/90 hover:bg-slate-800/90 border border-amber-400/30 hover:border-amber-300 rounded-2xl p-3.5 flex flex-col justify-between gap-2 cursor-pointer transition-all active:scale-95">
               <div class="flex items-center justify-between">
                 <span class="text-[10px] font-mono font-black text-amber-300">STEP 04</span>
                 <span class="material-symbols-outlined text-amber-300 text-[18px]">emoji_events</span>
@@ -813,25 +835,25 @@ export function render() {
             </div>
           </div>
 
-          <!-- Instant Visual Breakdown: 60% Store Credit Conversion & Bonus Tickets per Tier -->
+          <!-- Instant Visual Breakdown: 60% Store Credit Conversion & Bonus Tickets per Tier (Clickable!) -->
           <div class="mt-3.5 pt-3.5 border-t border-slate-800/90">
             <div class="flex items-center gap-1.5 text-[11px] font-bold text-emerald-300 mb-2.5">
               <span class="material-symbols-outlined text-[15px]">verified_user</span>
               <span>${t('howCreditExampleTitle')}</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <div class="bg-slate-900/70 border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
+              <button type="button" onclick="window.__quickBuyTierByIndex && window.__quickBuyTierByIndex(0)" class="bg-slate-900/70 hover:bg-slate-800 border border-slate-800 hover:border-amber-400/60 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs cursor-pointer transition-all active:scale-95 text-left">
                 <span class="font-mono font-bold text-slate-200">${t('howCreditEx1')}</span>
                 <span class="font-black text-amber-300 bg-amber-400/15 px-2 py-0.5 rounded-full text-[11px] whitespace-nowrap">${t('howCreditEx1Sub')}</span>
-              </div>
-              <div class="bg-slate-900/70 border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
+              </button>
+              <button type="button" onclick="window.__quickBuyTierByIndex && window.__quickBuyTierByIndex(1)" class="bg-slate-900/70 hover:bg-slate-800 border border-slate-800 hover:border-amber-400/60 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs cursor-pointer transition-all active:scale-95 text-left">
                 <span class="font-mono font-bold text-slate-200">${t('howCreditEx2')}</span>
                 <span class="font-black text-amber-300 bg-amber-400/15 px-2 py-0.5 rounded-full text-[11px] whitespace-nowrap">${t('howCreditEx2Sub')}</span>
-              </div>
-              <div class="bg-slate-900/70 border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
+              </button>
+              <button type="button" onclick="window.__quickBuyTierByIndex && window.__quickBuyTierByIndex(2)" class="bg-slate-900/70 hover:bg-slate-800 border border-slate-800 hover:border-amber-400/60 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs cursor-pointer transition-all active:scale-95 text-left">
                 <span class="font-mono font-bold text-slate-200">${t('howCreditEx3')}</span>
                 <span class="font-black text-amber-300 bg-amber-400/15 px-2 py-0.5 rounded-full text-[11px] whitespace-nowrap">${t('howCreditEx3Sub')}</span>
-              </div>
+              </button>
             </div>
           </div>
         </div>
@@ -884,7 +906,20 @@ export function render() {
         </div>
       </div>
     </div>
-    ` : ''}
+    ` : (userPts > 0 && userPts < 5000 && userTickets === 0 ? `
+    <!-- Sticky Floating 1,000W First-Purchase Bar for Logged-In Welcome Credit Holders -->
+    <div id="sticky-first-buy-cta" class="fixed left-3 right-3 sm:left-1/2 sm:-translate-x-1/2 sm:max-w-lg z-40 bottom-[calc(70px+var(--safe-bottom,env(safe-area-inset-bottom,0px)))] pointer-events-auto">
+      <div class="bg-slate-950/95 backdrop-blur-md border border-amber-400/60 rounded-2xl px-3.5 py-2.5 shadow-2xl shadow-black/40 flex items-center justify-between gap-2.5">
+        <div class="min-w-0 flex-1">
+          <p class="text-[10px] font-extrabold text-amber-300 leading-none mb-0.5 truncate">${getPromoCopy().loggedInStickyBadge || '🎁 4,000원 지원금 보유 중!'}</p>
+          <p class="text-[11px] sm:text-xs font-black text-white truncate">${getPromoCopy().loggedInStickyText || '단 1,000원에 구매하고 에어팟 응모권 2장 받기'}</p>
+        </div>
+        <button type="button" onclick="window.__quickBuyStarterTier && window.__quickBuyStarterTier()" class="shrink-0 px-3.5 py-2 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs rounded-xl shadow-md active:scale-95 transition-all cursor-pointer whitespace-nowrap">
+          ${getPromoCopy().loggedInStickyBtn || '1,000원 구매'}
+        </button>
+      </div>
+    </div>
+    ` : '')}
     <div id="home-modal-container"></div>`;
 
   // Setup Timers
@@ -988,6 +1023,32 @@ export function render() {
     if (modal) modal.remove();
   };
 
+  window.__scrollToBoxLineup = () => {
+    const el = document.getElementById('box_lineup');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  window.__quickBuyTierByIndex = (tierIdx = 0) => {
+    const allBoxes = getRandomBoxTiers();
+    const targetBox = allBoxes[tierIdx] || allBoxes[0];
+    if (!targetBox) {
+      window.__scrollToBoxLineup();
+      return;
+    }
+    const firstItem = (targetBox.items || [])[0];
+    if (firstItem) {
+      openProductPurchaseModal(firstItem.id, targetBox.id);
+    } else {
+      window.__scrollToBoxLineup();
+    }
+  };
+
+  window.__quickBuyStarterTier = () => {
+    window.__quickBuyTierByIndex(0);
+  };
+
   window.__cancelTicket = async (raffleId, ticketId) => {
     if (!requireLogin()) return;
     if (!confirm(t('cancelEntryConfirm'))) return;
@@ -1015,4 +1076,7 @@ export function cleanup() {
   delete window.__cancelTicket;
   delete window.__openProductPurchase;
   delete window.__openTierProductSelect;
+  delete window.__scrollToBoxLineup;
+  delete window.__quickBuyTierByIndex;
+  delete window.__quickBuyStarterTier;
 }

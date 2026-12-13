@@ -10,7 +10,7 @@ import { getTicketRefundNotices, clearTicketRefundNotices, getSuperRaffles, getA
 import { executeUnboxingAnimation } from '/services/unboxing-modal.js';
 import { isPwaStandalone } from '/services/pwa-install.js'; // PWA: app install prompt (Android one-tap / iPhone guide / in-app browser escape)
 
-import * as homePage from './pages/home.js?v=20261211_V92';
+import * as homePage from './pages/home.js?v=20261213_V93';
 import * as historyPage from './pages/history.js?v=20261130_V72';
 import * as profilePage from './pages/profile.js?v=20261211_V90';
 import * as adminPage from './pages/admin.js?v=20261210_V88';
@@ -317,7 +317,7 @@ function renderDrawResultNotification() {
             </div>
             ` : ''}
             <div class="flex flex-col gap-2">
-              <button onclick="window.__dismissWelcomeEventModal('${wKey}'); window.location.hash='#home';" class="w-full py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-black rounded-2xl text-xs shadow-md hover:opacity-95 active:scale-95 transition-all cursor-pointer">
+              <button onclick="window.__dismissWelcomeEventModal('${wKey}'); window.location.hash='#home'; setTimeout(() => window.__scrollToBoxLineup && window.__scrollToBoxLineup(), 180);" class="w-full py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-black rounded-2xl text-xs shadow-md hover:opacity-95 active:scale-95 transition-all cursor-pointer">
                 ${t('welcomeEventEnterBtn')}
               </button>
               <button onclick="window.__dismissWelcomeEventModal('${wKey}')" class="w-full py-2 text-slate-500 hover:text-slate-700 font-bold text-xs cursor-pointer">
