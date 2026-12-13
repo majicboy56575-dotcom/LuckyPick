@@ -631,6 +631,88 @@ function renderApplyTicketModal(raffleId, raffleTitle, userTickets) {
     </div>`;
 }
 
+function getLoggedInBuyCopy(userPts) {
+  const lang = getCurrentLanguage();
+  const basePrice = 5000;
+  const pts = Math.max(0, Math.floor(Number(userPts) || 0));
+
+  if (pts >= basePrice) {
+    if (lang === 'th') {
+      return {
+        heroBtn: '🎁 ใช้พอยต์ซื้อเลยทันที (รับตั๋ว 2 ใบ)',
+        stickyBadge: `🎁 พอยต์คงเหลือ ₩${pts.toLocaleString()} P`,
+        stickyText: 'ซื้อสินค้าของแท้ 5,000 วอน รับตั๋วลุ้น AirPods 2 ใบ',
+        stickyBtn: 'ซื้อเลย',
+      };
+    }
+    if (lang !== 'ko') {
+      return {
+        heroBtn: '🎁 Buy Instantly with Points (2 Tickets)',
+        stickyBadge: `🎁 Balance ₩${pts.toLocaleString()} P`,
+        stickyText: 'Buy ₩5,000 item & get 2 AirPods tickets',
+        stickyBtn: 'Buy Now',
+      };
+    }
+    return {
+      heroBtn: '🎁 보유 포인트로 바로 구매 (응모권 2장)',
+      stickyBadge: `🎁 보유 포인트 ₩${pts.toLocaleString()} P`,
+      stickyText: '5,000원 정품 바로 구매하고 에어팟 응모권 2장 받기',
+      stickyBtn: '바로 구매',
+    };
+  }
+
+  if (pts > 0) {
+    const ptsUsed = Math.min(pts, basePrice - 100);
+    const remain = basePrice - ptsUsed;
+    if (lang === 'th') {
+      return {
+        heroBtn: `🎁 ใช้ ${ptsUsed.toLocaleString()}P จ่ายแค่ ${remain.toLocaleString()} วอน (รับตั๋ว 2 ใบ)`,
+        stickyBadge: `🎁 เครดิตคงเหลือ ${ptsUsed.toLocaleString()} วอน!`,
+        stickyText: `จ่ายแค่ ${remain.toLocaleString()} วอน รับตั๋วลุ้น AirPods 2 ใบ`,
+        stickyBtn: `ซื้อ ${remain.toLocaleString()} วอน`,
+      };
+    }
+    if (lang !== 'ko') {
+      return {
+        heroBtn: `🎁 Use ₩${ptsUsed.toLocaleString()}P → Pay ₩${remain.toLocaleString()} (2 Tickets)`,
+        stickyBadge: `🎁 ₩${ptsUsed.toLocaleString()} Credit Ready!`,
+        stickyText: `Pay only ₩${remain.toLocaleString()} & get 2 AirPods tickets`,
+        stickyBtn: `Buy ₩${remain.toLocaleString()}`,
+      };
+    }
+    return {
+      heroBtn: `🎁 ${ptsUsed.toLocaleString()}P 적용 · 단 ${remain.toLocaleString()}원에 구매 (응모권 2장)`,
+      stickyBadge: `🎁 ${ptsUsed.toLocaleString()}원 지원금 보유 중!`,
+      stickyText: `단 ${remain.toLocaleString()}원에 구매하고 에어팟 응모권 2장 받기`,
+      stickyBtn: `${remain.toLocaleString()}원 구매`,
+    };
+  }
+
+  // 0 P
+  if (lang === 'th') {
+    return {
+      heroBtn: '🎁 ซื้อสินค้าของแท้ 5,000 วอน (รับตั๋ว 2 ใบ)',
+      stickyBadge: '🎁 สินค้าของแท้ + ลุ้น AirPods',
+      stickyText: 'ซื้อ 5,000 วอน รับตั๋วทองลุ้น AirPods 2 ใบฟรี',
+      stickyBtn: 'ซื้อเลย',
+    };
+  }
+  if (lang !== 'ko') {
+    return {
+      heroBtn: '🎁 Buy ₩5,000 Item Now (2 Tickets)',
+      stickyBadge: '🎁 Genuine Item + AirPods Raffle',
+      stickyText: 'Buy ₩5,000 item & get 2 free AirPods tickets',
+      stickyBtn: 'Buy Now',
+    };
+  }
+  return {
+    heroBtn: '🎁 5,000원 정품 바로 구매 (응모권 2장)',
+    stickyBadge: '🎁 정품 구매 + 에어팟 래플',
+    stickyText: '5,000원 정품 구매 시 에어팟 응모권 2장 무료 증정',
+    stickyBtn: '바로 구매',
+  };
+}
+
 export function render() {
   clearTimers();
   checkAndResolveRaffleExpirations();
@@ -687,21 +769,16 @@ export function render() {
             `}
 
             <div class="flex flex-wrap items-center gap-2.5 sm:gap-4">
-              ${loggedIn ? `
-              ${userPts > 0 && userPts < 5000 && userTickets === 0 ? `
+              ${loggedIn ? (() => {
+                const buyCopy = getLoggedInBuyCopy(userPts);
+                return `
               <button type="button" onclick="window.__quickBuyStarterTier && window.__quickBuyStarterTier()" class="w-full sm:w-auto px-6 py-4 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black rounded-2xl shadow-xl shadow-amber-500/30 transition-all active:scale-95 flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer">
-                <span>${getPromoCopy().loggedIn1000Btn || '🎁 내 4,000원 쓰고 단 1,000원에 구매 (응모권 2장)'}</span>
+                <span>${buyCopy.heroBtn}</span>
               </button>
               <button type="button" onclick="window.__scrollToBoxLineup && window.__scrollToBoxLineup()" class="px-5 py-3.5 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-bold rounded-2xl border border-white/20 transition-all active:scale-95 flex items-center gap-2 text-xs sm:text-sm cursor-pointer">
                 <span class="material-symbols-outlined text-base text-amber-300">package_2</span>
                 ${t('heroBrowseBtn')}
               </button>
-              ` : `
-              <button type="button" onclick="window.__scrollToBoxLineup && window.__scrollToBoxLineup()" class="px-8 py-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black rounded-2xl shadow-xl transition-all active:scale-95 flex items-center gap-2 cursor-pointer">
-                <span class="material-symbols-outlined">package_2</span>
-                ${t('heroBrowseBtn')}
-              </button>
-              `}
               <button type="button" onclick="window.__quickBuyStarterTier && window.__quickBuyStarterTier()" class="flex items-center gap-3 px-4 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-2xl border border-white/20 text-xs transition-all active:scale-95 cursor-pointer text-left">
                 <div>
                   <span class="text-gray-300 text-[10px] block">${t('myPointsLabel')}</span>
@@ -713,7 +790,8 @@ export function render() {
                   <span class="font-black text-amber-300 text-sm font-mono">${userTickets}${t('ticketUnit')}</span>
                 </div>
               </button>
-              ` : `
+                `;
+              })() : `
               <div class="w-full space-y-2.5">
                 <p class="text-xs sm:text-sm font-black text-amber-300 tracking-tight">${getPromoCopy().ctaHeader}</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -906,20 +984,23 @@ export function render() {
         </div>
       </div>
     </div>
-    ` : (userPts > 0 && userPts < 5000 && userTickets === 0 ? `
-    <!-- Sticky Floating 1,000W First-Purchase Bar for Logged-In Welcome Credit Holders -->
+    ` : (() => {
+      const buyCopy = getLoggedInBuyCopy(userPts);
+      return `
+    <!-- Unified Sticky Floating Quick-Buy Bar for All Logged-In Users -->
     <div id="sticky-first-buy-cta" class="fixed left-3 right-3 sm:left-1/2 sm:-translate-x-1/2 sm:max-w-lg z-40 bottom-[calc(70px+var(--safe-bottom,env(safe-area-inset-bottom,0px)))] pointer-events-auto">
       <div class="bg-slate-950/95 backdrop-blur-md border border-amber-400/60 rounded-2xl px-3.5 py-2.5 shadow-2xl shadow-black/40 flex items-center justify-between gap-2.5">
         <div class="min-w-0 flex-1">
-          <p class="text-[10px] font-extrabold text-amber-300 leading-none mb-0.5 truncate">${getPromoCopy().loggedInStickyBadge || '🎁 4,000원 지원금 보유 중!'}</p>
-          <p class="text-[11px] sm:text-xs font-black text-white truncate">${getPromoCopy().loggedInStickyText || '단 1,000원에 구매하고 에어팟 응모권 2장 받기'}</p>
+          <p class="text-[10px] font-extrabold text-amber-300 leading-none mb-0.5 truncate">${buyCopy.stickyBadge}</p>
+          <p class="text-[11px] sm:text-xs font-black text-white truncate">${buyCopy.stickyText}</p>
         </div>
         <button type="button" onclick="window.__quickBuyStarterTier && window.__quickBuyStarterTier()" class="shrink-0 px-3.5 py-2 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs rounded-xl shadow-md active:scale-95 transition-all cursor-pointer whitespace-nowrap">
-          ${getPromoCopy().loggedInStickyBtn || '1,000원 구매'}
+          ${buyCopy.stickyBtn}
         </button>
       </div>
     </div>
-    ` : '')}
+      `;
+    })()}
     <div id="home-modal-container"></div>`;
 
   // Setup Timers
