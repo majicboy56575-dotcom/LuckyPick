@@ -39,15 +39,15 @@ const DAY_UNITS = {
 const PROMO_COPY = {
   ko: {
     badge: '선착순 300명 한정 이벤트',
-    h1Line1: '가입 즉시 <span class="text-white">4,000원 지급!</span>',
+    h1Line1: '가입 즉시 <span class="text-white">4,000원 쇼핑 지원금!</span>',
     h1Line2: '1,000원 구매 시 에어팟 응모권 2장!',
     b1: '<strong>5,000원 정품(거치대·텀블러)</strong> ➔ 지원금 적용 <strong class="text-amber-300">단 1,000원</strong> 구매!',
     b2: '구매 즉시 <strong class="text-amber-300">에어팟·아이폰·명품 응모권 2장</strong> 무료 증정',
     b3: '배송 전 단순변심 시 <strong>스토어 적립금(60%) 전환 가능</strong> <span class="text-amber-300 font-bold">(증정된 응모권 그대로 유지!)</span>',
-    ctaHeader: '🎁 3초 간편 가입하고 4,000원 즉시 받기',
+    ctaHeader: '🎁 3초 간편 가입하고 4,000원 쇼핑 지원금 받기',
     altCta: '이메일 · Google',
     stickyBadge: '🎁 선착순 300명 한정',
-    stickyText: '가입 즉시 4,000원 + 에어팟 응모권 2장',
+    stickyText: '4,000원 쇼핑 지원금 + 에어팟 응모권 2장',
     stickyBtn: '3초 받기',
     loggedIn1000Btn: '🎁 내 4,000원 쓰고 단 1,000원에 구매 (응모권 2장)',
     loggedInStickyBadge: '🎁 4,000원 지원금 보유 중!',
