@@ -17,6 +17,7 @@ import {
   checkAndResolveRaffleExpirations
 } from '../services/randombox.js';
 import { openProductPurchaseModal } from '../services/unboxing-modal.js';
+import { isSuperRafflesLoaded } from '../services/firestore.js';
 import { isLoggedIn, requireLogin, getCurrentAuthUser } from '../services/auth.js';
 
 let countdownIntervals = [];
@@ -840,7 +841,12 @@ export function render() {
           <span class="text-xs text-gray-500 hidden sm:block">${t('raffleSectionSub')}</span>
         </div>
 
-        ${raffles.length === 0 ? `
+        ${raffles.length === 0 ? (!isSuperRafflesLoaded() ? `
+          <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-slate-800 rounded-3xl p-8 text-center text-white shadow-xl">
+            <div class="w-10 h-10 border-4 border-amber-400 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+            <h4 class="font-bold text-base text-slate-200">${getCurrentLanguage() === 'th' ? 'กำลังโหลดรายการของรางวัลพิเศษ...' : getCurrentLanguage() !== 'ko' ? 'Loading Special Raffles...' : '스페셜 래플 정보를 불러오는 중...'}</h4>
+          </div>
+        ` : `
           <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-slate-800 rounded-3xl p-8 text-center text-white shadow-xl">
             <span class="material-symbols-outlined text-4xl text-amber-400 mb-2">military_tech</span>
             <h4 class="font-bold text-lg">${t('raffleAllClosedTitle')}</h4>
@@ -849,7 +855,7 @@ export function render() {
               ${t('viewWinnersHistoryBtn')}
             </a>
           </div>
-        ` : `
+        `) : `
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             ${raffles.map((raffle, idx) => renderSuperRaffleCard(raffle, idx)).join('')}
           </div>

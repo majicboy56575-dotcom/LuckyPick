@@ -8,6 +8,7 @@ import { firebaseConfig, isFirebaseConfigured, isLocalDev } from '../firebase-co
 import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
 import {
   getFirestore,
+  initializeFirestore,
   collection,
   doc,
   getDoc,
@@ -50,13 +51,18 @@ let shippingCache = [];
 let usersCache = [];
 let currentUserDocCache = null;
 let superRafflesCache = [];
+let superRafflesLoaded = false;
 let raffleEntriesCache = {};
 let boxCatalogCache = null;
 
 if (isFirebaseConfigured()) {
   try {
     const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-    db = getFirestore(app);
+    try {
+      db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
+    } catch (initErr) {
+      db = getFirestore(app);
+    }
     functions = getFunctions(app, 'asia-northeast3');
 
     // Log active environment
@@ -99,20 +105,35 @@ if (isFirebaseConfigured()) {
     );
 
     // ==========================================
-    // Real-time Listener: Super Raffles
+    // Real-time Listener: Super Raffles (+ instant HTTPS getDocs fallback for mobile LTE)
     // ==========================================
+    const applySuperRaffles = (raffles) => {
+      superRafflesCache = raffles;
+      superRafflesLoaded = true;
+      window.dispatchEvent(new CustomEvent('superRafflesChanged', { detail: raffles }));
+      window.dispatchEvent(new CustomEvent('firestoreDataChanged'));
+      const curAuth = getCurrentAuthUser();
+      if (curAuth?.uid && raffles.length > 0) {
+        fetchMyRaffleEntries(curAuth.uid);
+      }
+    };
+
+    getDocs(collection(db, 'super_raffles'))
+      .then((snapshot) => {
+        if (!superRafflesLoaded || superRafflesCache.length === 0) {
+          const raffles = [];
+          snapshot.forEach((d) => raffles.push({ id: d.id, ...d.data() }));
+          applySuperRaffles(raffles);
+        }
+      })
+      .catch((err) => console.warn('[Firestore] super_raffles initial getDocs warning:', err?.message));
+
     onSnapshot(
       collection(db, 'super_raffles'),
       (snapshot) => {
         const raffles = [];
         snapshot.forEach((doc) => raffles.push({ id: doc.id, ...doc.data() }));
-        superRafflesCache = raffles;
-        window.dispatchEvent(new CustomEvent('superRafflesChanged', { detail: raffles }));
-        window.dispatchEvent(new CustomEvent('firestoreDataChanged'));
-        const curAuth = getCurrentAuthUser();
-        if (curAuth?.uid && raffles.length > 0) {
-          fetchMyRaffleEntries(curAuth.uid);
-        }
+        applySuperRaffles(raffles);
       },
       (error) => {
         console.warn('[Firestore] super_raffles listener error:', error.message);
@@ -165,27 +186,41 @@ if (isFirebaseConfigured()) {
         }
       }
 
-      // Listen to logged-in user's personal document
+      // Listen to logged-in user's personal document (+ instant HTTPS getDoc fallback for mobile LTE)
       if (user?.uid) {
+        const applyUserSnap = (snap) => {
+          if (snap.exists()) {
+            currentUserDocCache = { id: snap.id, ...snap.data() };
+            const isStandaloneApp = Boolean(
+              (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+              window.navigator.standalone === true
+            );
+            const needsPwaSync = !currentUserDocCache.pwaInstalled || !currentUserDocCache.welcomeEventNotice;
+            if (isStandaloneApp && needsPwaSync && !window.__pwaInstallRecorded) {
+              window.__pwaInstallRecorded = true;
+              markPwaInstalledServer().catch(() => {});
+            }
+            window.dispatchEvent(new CustomEvent('userDataChanged', { detail: currentUserDocCache }));
+            window.dispatchEvent(new CustomEvent('firestoreDataChanged'));
+          }
+        };
+
+        // Immediate one-shot HTTPS fetch so mobile LTE/in-app browsers never stay stuck at 0P
+        getDoc(doc(db, 'users', user.uid))
+          .then((snap) => {
+            if (!currentUserDocCache || currentUserDocCache.id !== user.uid) {
+              applyUserSnap(snap);
+            }
+          })
+          .catch((err) => console.warn('[Firestore] User initial getDoc warning:', err?.message));
+
         if (userDocUnsub) userDocUnsub();
         userDocUnsub = onSnapshot(
           doc(db, 'users', user.uid),
           (snap) => {
             if (snap.exists()) {
-              currentUserDocCache = { id: snap.id, ...snap.data() };
-              console.log('[Firestore] User doc loaded successfully:', currentUserDocCache);
-              // Record PWA standalone install & claim First-200 app-install welcome ticket once
-              const isStandaloneApp = Boolean(
-                (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
-                window.navigator.standalone === true
-              );
-              const needsPwaSync = !currentUserDocCache.pwaInstalled || !currentUserDocCache.welcomeEventNotice;
-              if (isStandaloneApp && needsPwaSync && !window.__pwaInstallRecorded) {
-                window.__pwaInstallRecorded = true;
-                markPwaInstalledServer().catch(() => {});
-              }
-              window.dispatchEvent(new CustomEvent('userDataChanged', { detail: currentUserDocCache }));
-              window.dispatchEvent(new CustomEvent('firestoreDataChanged'));
+              console.log('[Firestore] User doc loaded successfully:', snap.id);
+              applyUserSnap(snap);
             } else {
               console.warn('[Firestore] User doc does not exist in DB for UID:', user.uid);
             }
@@ -262,6 +297,10 @@ if (isFirebaseConfigured()) {
 // ============================================
 function getCurrentUserDocCache() {
   return currentUserDocCache;
+}
+
+function isSuperRafflesLoaded() {
+  return superRafflesLoaded;
 }
 
 async function saveUserDocData(data) {
@@ -866,6 +905,27 @@ async function forceDrawRaffleServer(raffleId) {
   return result.data;
 }
 
+async function createBankTransferOrderServer(payload) {
+  if (!functions) throw new Error('Firebase Functions not initialized');
+  const callable = httpsCallable(functions, 'createBankTransferOrder');
+  const result = await callable(payload);
+  return result.data;
+}
+
+async function verifyBankTransferOrderServer(orderId) {
+  if (!functions) throw new Error('Firebase Functions not initialized');
+  const callable = httpsCallable(functions, 'verifyBankTransferOrder');
+  const result = await callable({ orderId });
+  if (result?.data?.matched) {
+    if (currentUserDocCache) {
+      if (typeof result.data.newPoints === 'number') currentUserDocCache.points = result.data.newPoints;
+      if (typeof result.data.newTickets === 'number') currentUserDocCache.goldenTickets = result.data.newTickets;
+    }
+    window.dispatchEvent(new CustomEvent('firestoreDataChanged'));
+  }
+  return result.data;
+}
+
 async function chargeUserPointsServer(points, method = 'toss', paymentKey = '') {
   if (!functions) throw new Error('Firebase Functions not initialized');
   const callable = httpsCallable(functions, 'chargeUserPoints');
@@ -1109,6 +1169,7 @@ export {
   getCurrentUserDocCache,
   saveUserDocData,
   getSuperRafflesCache,
+  isSuperRafflesLoaded,
   getRaffleEntriesCache,
   fetchRaffleEntries,
   fetchMyRaffleEntries,
@@ -1144,4 +1205,6 @@ export {
   markPwaInstalledServer,
   grantWelcomeEventRetroactiveServer,
   translateTextsServer,
+  createBankTransferOrderServer,
+  verifyBankTransferOrderServer,
 };

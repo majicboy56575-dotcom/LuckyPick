@@ -10,7 +10,7 @@ import { getTicketRefundNotices, clearTicketRefundNotices, getSuperRaffles, getA
 import { executeUnboxingAnimation } from '/services/unboxing-modal.js';
 import { isPwaStandalone } from '/services/pwa-install.js'; // PWA: app install prompt (Android one-tap / iPhone guide / in-app browser escape)
 
-import * as homePage from './pages/home.js?v=20261213_V95';
+import * as homePage from './pages/home.js?v=20261214_V97';
 import * as historyPage from './pages/history.js?v=20261130_V72';
 import * as profilePage from './pages/profile.js?v=20261211_V90';
 import * as adminPage from './pages/admin.js?v=20261210_V88';
@@ -1087,9 +1087,11 @@ document.addEventListener('click', (e) => {
 
 // --- Debounced Router for Background Data Syncs ---
 let backgroundSyncTimer = null;
-function debouncedNavigate() {
-  // If any modal or active animation is open, defer background re-rendering so the modal is never wiped out
-  if (
+let pendingBackgroundRefresh = false;
+let modalCloseWatcher = null;
+
+function isAnyModalOpen() {
+  return Boolean(
     document.querySelector('.modal-backdrop') ||
     document.getElementById('unboxing-stage-modal') ||
     document.getElementById('transparency-modal') ||
@@ -1098,10 +1100,30 @@ function debouncedNavigate() {
     document.getElementById('direct-pay-modal') ||
     document.getElementById('welcome-event-modal') ||
     document.getElementById('refund-notice-modal') ||
+    document.getElementById('bank-transfer-modal') ||
     document.querySelector('[id^="draw-result-modal-"]')
-  ) {
+  );
+}
+
+function debouncedNavigate() {
+  // If any modal or active animation is open, defer re-rendering and replay automatically once closed
+  if (isAnyModalOpen()) {
+    pendingBackgroundRefresh = true;
+    if (!modalCloseWatcher) {
+      modalCloseWatcher = setInterval(() => {
+        if (!isAnyModalOpen()) {
+          clearInterval(modalCloseWatcher);
+          modalCloseWatcher = null;
+          if (pendingBackgroundRefresh) {
+            pendingBackgroundRefresh = false;
+            navigate();
+          }
+        }
+      }, 300);
+    }
     return;
   }
+  pendingBackgroundRefresh = false;
   if (backgroundSyncTimer) clearTimeout(backgroundSyncTimer);
   backgroundSyncTimer = setTimeout(() => {
     navigate();

@@ -16,10 +16,14 @@ import {
   purchaseProductServer,
   convertVaultItemToPointsServer
 } from './randombox.js';
-import { saveUserDocData } from './firestore.js';
+import { saveUserDocData, createBankTransferOrderServer, verifyBankTransferOrderServer } from './firestore.js';
 import { requestDanalCardPayment, requestDanalPhonePayment } from './payment.js';
 import { getCurrentAuthUser, requireLogin } from './auth.js';
-import { t, translateProductName } from '../i18n.js';
+import { isLocalDev } from '../firebase-config.js';
+import { t, getCurrentLanguage, translateProductName } from '../i18n.js';
+
+// Keep Bank Transfer hidden on production until Popbill production switch is approved
+const ENABLE_BANK_TRANSFER = isLocalDev();
 
 function locTierName(tier) {
   const key = `tier_${tier?.id}_name`;
@@ -166,16 +170,35 @@ export function openProductPurchaseModal(itemId, tierId) {
             ` : currentPts > 0 ? (() => {
               const ptsToUse = Math.min(currentPts, Math.max(0, price - 100));
               const cardRemainder = Math.max(100, price - ptsToUse);
+              const lang = getCurrentLanguage();
+              const bankHybridLabel =
+                lang === 'th'
+                  ? `โอนเงินธนาคาร ₩${cardRemainder.toLocaleString()} (ใช้พอยต์ ${ptsToUse.toLocaleString()}P)`
+                  : lang !== 'ko'
+                  ? `Bank Transfer ₩${cardRemainder.toLocaleString()} (Use ${ptsToUse.toLocaleString()}P)`
+                  : `${ptsToUse.toLocaleString()}P 적용 · ${cardRemainder.toLocaleString()}원 계좌이체 (무통장입금)`;
               return `
                 <button onclick="window.__processDirectPayment('${tier.id}', ${cardRemainder}, 'danal_card', '${item.id}', ${ptsToUse})" class="w-full py-3 sm:py-3.5 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black rounded-2xl shadow-lg shadow-amber-500/20 active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs sm:text-sm">
                   <span class="material-symbols-outlined text-lg sm:text-xl">credit_card</span>
                   <span>${t('payHybridCardBtn', { pts: ptsToUse.toLocaleString(), card: cardRemainder.toLocaleString() })}</span>
                 </button>
+                ${ENABLE_BANK_TRANSFER ? `
+                <button onclick="window.__openBankTransferCheckout('${tier.id}', '${item.id}', ${ptsToUse})" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-2xl shadow-md active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs sm:text-sm">
+                  <span class="material-symbols-outlined text-base sm:text-lg">account_balance</span>
+                  <span>${bankHybridLabel}</span>
+                </button>
+                ` : ''}
               `;
             })() : `
               <div class="p-2.5 bg-red-50 border border-red-200 rounded-xl text-[11px] text-red-700 text-left">
                 ${t('insufficientPointsNotice')}
               </div>
+              ${ENABLE_BANK_TRANSFER ? `
+              <button onclick="window.__openBankTransferCheckout('${tier.id}', '${item.id}', 0)" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-2xl shadow-md active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs sm:text-sm">
+                <span class="material-symbols-outlined text-base sm:text-lg">account_balance</span>
+                <span>${getCurrentLanguage() === 'th' ? `โอนเงินธนาคาร ₩${price.toLocaleString()}` : getCurrentLanguage() !== 'ko' ? `Bank Transfer ₩${price.toLocaleString()}` : `₩${price.toLocaleString()} 계좌이체 (무통장입금)`}</span>
+              </button>
+              ` : ''}
             `}
 
             <button onclick="window.__processDirectPayment('${tier.id}', ${price}, 'danal_card', '${item.id}', 0)" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-2xl shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 text-xs cursor-pointer">
@@ -462,6 +485,200 @@ window.__openVaultItemShipping = (vaultId) => {
 
 window.__switchModalProduct = (itemId, tierId) => {
   openProductPurchaseModal(itemId, tierId);
+};
+
+// ============================================
+// Popbill Automatic Bank Transfer Modal
+// ============================================
+let bankTransferAutoTimer = null;
+
+function stopBankTransferTimer() {
+  if (bankTransferAutoTimer) {
+    clearInterval(bankTransferAutoTimer);
+    bankTransferAutoTimer = null;
+  }
+}
+
+window.__closeBankTransferModal = () => {
+  stopBankTransferTimer();
+  const modal = document.getElementById('bank-transfer-modal');
+  if (modal) modal.remove();
+};
+
+window.__copyBankText = (text, label = '') => {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(String(text)).then(() => {
+      const toast = document.getElementById('bank-copy-toast');
+      if (toast) {
+        toast.textContent = `✅ ${label || text} 복사 완료!`;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 1800);
+      }
+    }).catch(() => {});
+  }
+};
+
+window.__verifyBankTransfer = async (orderId, isAuto = false) => {
+  const btn = document.getElementById('bank-verify-btn');
+  const statusEl = document.getElementById('bank-verify-status');
+  if (!isAuto && btn) {
+    btn.disabled = true;
+    btn.innerHTML = `<span class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span><span>입금 내역 확인 중... (최대 10초)</span>`;
+  }
+  try {
+    const res = await verifyBankTransferOrderServer(orderId);
+    if (res && res.matched) {
+      window.__closeBankTransferModal();
+      const item = res.item || { title: '구매 상품', name: '구매 상품', retailPrice: 5000, imageUrl: 'assets/products/phonestand_metal.jpg' };
+      const earned = res.earnedTickets || 2;
+      const totalTickets = res.newTickets ?? getAvailableGoldenTicketsCount();
+      showPurchaseSuccessModal(item, earned, totalTickets, res.newPoints);
+      return;
+    }
+    if (!isAuto && statusEl) {
+      statusEl.textContent = res?.message || '아직 입금이 확인되지 않았습니다. 입금 후 10~30초 뒤 다시 눌러주세요.';
+      statusEl.className = 'text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-center';
+    }
+  } catch (err) {
+    if (!isAuto && statusEl) {
+      statusEl.textContent = err?.message || '입금 확인 중 오류가 발생했습니다.';
+      statusEl.className = 'text-[11px] font-bold text-red-700 bg-red-50 border border-red-200 rounded-xl p-2.5 text-center';
+    }
+  } finally {
+    if (!isAuto && btn) {
+      btn.disabled = false;
+      btn.innerHTML = `<span class="material-symbols-outlined text-lg">check_circle</span><span>입금 완료 확인하기</span>`;
+    }
+  }
+};
+
+window.__openBankTransferCheckout = async (tierId, itemId, pointsToUse = 0) => {
+  if (!requireLogin()) return;
+  const confirmModal = document.getElementById('purchase-confirm-modal');
+  if (confirmModal) confirmModal.remove();
+
+  // Show loading shell immediately
+  const existing = document.getElementById('bank-transfer-modal');
+  if (existing) existing.remove();
+  document.body.insertAdjacentHTML('beforeend', `
+    <div class="fixed inset-0 z-[110] flex items-center justify-center p-4 modal-backdrop" id="bank-transfer-modal">
+      <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-8 text-center">
+        <div class="w-10 h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+        <p class="font-bold text-sm text-gray-800">입금 전용 계좌 정보를 준비하고 있습니다...</p>
+      </div>
+    </div>
+  `);
+
+  try {
+    const order = await createBankTransferOrderServer({
+      orderType: 'product',
+      tierId,
+      itemId,
+      pointsToUse: Number(pointsToUse) || 0,
+    });
+
+    const lang = getCurrentLanguage();
+    const isTh = lang === 'th';
+    const isEn = lang !== 'ko' && lang !== 'th';
+    const titleTxt = isTh ? 'โอนเงินธนาคาร (ตรวจสอบอัตโนมัติ)' : isEn ? 'Bank Transfer (Auto-Confirm)' : '계좌이체 (자동 입금확인)';
+    const subTxt = isTh ? 'โอนเงินตามข้อมูลด้านล่างแล้วกดยืนยัน' : isEn ? 'Transfer the exact amount with the code below' : '아래 계좌로 입금하시면 자동으로 상품+응모권이 지급됩니다';
+    const codeWarnTxt = isTh
+      ? '⚠️ กรุณาระบุรหัสนี้ในช่องชื่อผู้โอน (Memo/Sender) เพื่อยืนยันอัตโนมัติ!'
+      : isEn
+      ? '⚠️ Please enter this exact code as the Sender Name / Memo!'
+      : '⚠️ 보내는 분(입금자명)에 아래 코드를 꼭 적어주셔야 자동 확인됩니다!';
+
+    const modalEl = document.getElementById('bank-transfer-modal');
+    if (!modalEl) return;
+    modalEl.innerHTML = `
+      <div class="bg-white w-full max-w-md max-h-[92dvh] rounded-3xl shadow-2xl overflow-hidden flex flex-col animate-in zoom-in-95">
+        <div class="px-5 py-4 bg-gradient-to-r from-emerald-600 to-teal-700 text-white flex justify-between items-center shrink-0">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-black bg-white/20 px-2 py-0.5 rounded-full">POPBILL AUTO</span>
+              ${order.isTest ? '<span class="text-[10px] font-black bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full">TEST MODE</span>' : ''}
+            </div>
+            <h3 class="text-base font-black mt-1">${titleTxt}</h3>
+            <p class="text-[11px] text-emerald-100">${subTxt}</p>
+          </div>
+          <button onclick="window.__closeBankTransferModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer">
+            <span class="material-symbols-outlined text-lg">close</span>
+          </button>
+        </div>
+
+        <div class="p-5 space-y-3.5 overflow-y-auto flex-1">
+          <div id="bank-copy-toast" class="hidden text-center text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl py-1.5"></div>
+
+          <!-- Bank Account Card -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5 text-xs">
+            <div class="flex justify-between items-center">
+              <span class="text-gray-500 font-semibold">은행 / 예금주</span>
+              <span class="font-black text-gray-900">${order.bank.bankName} · ${order.bank.accountHolder}</span>
+            </div>
+            <div class="flex justify-between items-center gap-2 pt-2 border-t border-slate-200">
+              <div>
+                <span class="text-[10px] text-gray-400 block">입금 계좌번호</span>
+                <span class="font-mono font-black text-base text-gray-900">${order.bank.accountNumber}</span>
+              </div>
+              <button type="button" onclick="window.__copyBankText('${order.bank.accountNumberRaw}', '계좌번호')" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-[11px] cursor-pointer active:scale-95">
+                복사
+              </button>
+            </div>
+            <div class="flex justify-between items-center gap-2 pt-2 border-t border-slate-200">
+              <div>
+                <span class="text-[10px] text-gray-400 block">정확한 입금액 ${order.pointsToUse > 0 ? `(${order.pointsToUse.toLocaleString()}P 할인 적용)` : ''}</span>
+                <span class="font-mono font-black text-lg text-emerald-700">₩${Number(order.amount).toLocaleString()}원</span>
+              </div>
+              <button type="button" onclick="window.__copyBankText('${order.amount}', '입금액')" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold rounded-xl text-[11px] cursor-pointer active:scale-95">
+                복사
+              </button>
+            </div>
+          </div>
+
+          <!-- Depositor Name Code (CRITICAL FOR AUTO MATCH) -->
+          <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-3.5 space-y-2">
+            <p class="text-[11px] font-extrabold text-amber-950 leading-snug">${codeWarnTxt}</p>
+            <div class="flex items-center justify-between bg-white border border-amber-300 rounded-xl px-3.5 py-2.5">
+              <div>
+                <span class="text-[10px] text-amber-700 font-bold block">입금자명 코드</span>
+                <span class="font-mono font-black text-xl text-slate-900 tracking-wider">${order.depositorCode}</span>
+              </div>
+              <button type="button" onclick="window.__copyBankText('${order.depositorCode}', '입금자명 코드')" class="px-3.5 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs cursor-pointer active:scale-95">
+                코드 복사
+              </button>
+            </div>
+          </div>
+
+          <div id="bank-verify-status" class="text-[11px] text-gray-500 text-center">
+            입금 완료 후 아래 버튼을 누르시면 즉시 확인됩니다 (15초마다 자동 확인 중)
+          </div>
+        </div>
+
+        <div class="px-5 py-3.5 bg-white border-t border-slate-100 shrink-0 space-y-2">
+          <button id="bank-verify-btn" type="button" onclick="window.__verifyBankTransfer('${order.orderId}', false)" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black rounded-2xl shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2 text-sm cursor-pointer">
+            <span class="material-symbols-outlined text-lg">check_circle</span>
+            <span>입금 완료 확인하기</span>
+          </button>
+          <button type="button" onclick="window.__closeBankTransferModal()" class="w-full py-2 text-xs font-bold text-gray-400 hover:text-gray-600 cursor-pointer">
+            닫기 (입금 후 나중에 자동 지급됩니다)
+          </button>
+        </div>
+      </div>
+    `;
+
+    // Start gentle 15-second auto-polling while modal is open
+    stopBankTransferTimer();
+    bankTransferAutoTimer = setInterval(() => {
+      if (!document.getElementById('bank-transfer-modal')) {
+        stopBankTransferTimer();
+        return;
+      }
+      window.__verifyBankTransfer(order.orderId, true);
+    }, 15000);
+  } catch (err) {
+    window.__closeBankTransferModal();
+    alert(`계좌이체 주문 생성 오류: ${err?.message || err}`);
+  }
 };
 
 // Legacy compatibility export for app.js and router

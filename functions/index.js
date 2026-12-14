@@ -81,7 +81,7 @@ function maskEmail(email) {
 // ============================================
 // 1. addProduct (Callable) - Admin Only
 // ============================================
-exports.addProduct = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.addProduct = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   // Auth check
   if (!request.auth) {
     throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
@@ -145,7 +145,7 @@ exports.addProduct = onCall({ region: "asia-northeast3" }, async (request) => {
 // ============================================
 // 2. addParticipation (Callable) - Authenticated Users
 // ============================================
-exports.addParticipation = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.addParticipation = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   if (!request.auth) {
     throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
   }
@@ -212,7 +212,7 @@ exports.addParticipation = onCall({ region: "asia-northeast3" }, async (request)
 // ============================================
 // 3. submitShippingInfo (Callable) - Authenticated Winners
 // ============================================
-exports.submitShippingInfo = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.submitShippingInfo = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   if (!request.auth) {
     throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
   }
@@ -263,7 +263,7 @@ exports.submitShippingInfo = onCall({ region: "asia-northeast3" }, async (reques
 // ============================================
 // 4. updateShippingStatus (Callable) - Admin Only
 // ============================================
-exports.updateShippingStatus = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.updateShippingStatus = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   const isDev = process.env.FUNCTIONS_EMULATOR === "true";
   if (!isDev) {
     if (!request.auth) {
@@ -506,7 +506,7 @@ const WELCOME_EVENT_EXCLUDED_EMAILS = new Set([
   "tester@luckypick.kr",
 ]);
 
-exports.createUserProfile = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.createUserProfile = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   if (!request.auth) {
     throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
   }
@@ -674,7 +674,7 @@ async function refundPayPalCapture(captureId, amount = null, note = "LuckyPick �
 // ============================================
 // 7. createPayPalOrder (Callable) - Authenticated Users
 // ============================================
-exports.createPayPalOrder = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.createPayPalOrder = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   if (!request.auth) {
     throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
   }
@@ -720,7 +720,7 @@ exports.createPayPalOrder = onCall({ region: "asia-northeast3" }, async (request
 // ============================================
 // 8. capturePayPalOrder (Callable) - Authenticated Users
 // ============================================
-exports.capturePayPalOrder = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.capturePayPalOrder = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   if (!request.auth) {
     throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
   }
@@ -1488,7 +1488,7 @@ exports.danalCardReturn = onRequest(
 // ============================================
 // 10. deleteProduct (Callable) - Admin Only
 // ============================================
-exports.deleteProduct = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.deleteProduct = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   if (!request.auth) {
     throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
   }
@@ -1517,7 +1517,7 @@ exports.deleteProduct = onCall({ region: "asia-northeast3" }, async (request) =>
 // ============================================
 // 11. updateUserStatus (Callable) - Admin Only
 // ============================================
-exports.updateUserStatus = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.updateUserStatus = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   if (!request.auth) {
     throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
   }
@@ -1546,7 +1546,7 @@ exports.updateUserStatus = onCall({ region: "asia-northeast3" }, async (request)
 // 12. forceCloseProduct (Callable) - Admin Only
 //     Immediately executes draw & closes the product
 // ============================================
-exports.forceCloseProduct = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.forceCloseProduct = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   if (!request.auth) {
     throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
   }
@@ -1668,7 +1668,7 @@ const SERVER_DEFAULT_BOXES = [
 // ============================================
 // 14. purchaseProduct (Callable) - Fixed Price Product Purchase (Zero Probability)
 // ============================================
-exports.purchaseProduct = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.purchaseProduct = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   if (!request.auth) {
     throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
   }
@@ -1811,7 +1811,7 @@ exports.openLuckyBox = exports.purchaseProduct;
 // ============================================
 // 15. convertVaultItemToPoints (Callable) - Server 60% Refund
 // ============================================
-exports.convertVaultItemToPoints = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.convertVaultItemToPoints = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   if (!request.auth) {
     throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
   }
@@ -1871,7 +1871,7 @@ exports.convertVaultItemToPoints = onCall({ region: "asia-northeast3" }, async (
 // ============================================
 // 16. applyGoldenRaffle (Callable) - Server Ticket Deduction & Queueing (Multi-Ticket Support)
 // ============================================
-exports.applyGoldenRaffle = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.applyGoldenRaffle = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   if (!request.auth) {
     throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
   }
@@ -1973,7 +1973,7 @@ exports.applyGoldenRaffle = onCall({ region: "asia-northeast3" }, async (request
 // ============================================
 // 16-1. cancelGoldenRaffle (Callable) - Server Ticket Cancellation & FIFO Shift
 // ============================================
-exports.cancelGoldenRaffle = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.cancelGoldenRaffle = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   if (!request.auth) {
     throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
   }
@@ -2068,7 +2068,7 @@ exports.cancelGoldenRaffle = onCall({ region: "asia-northeast3" }, async (reques
 // ============================================
 // 16-2. forceDrawRaffle (Callable) - Atomic Lock, Crypto RNG, BulkWriter Auto-Refund
 // ============================================
-exports.forceDrawRaffle = onCall({ region: "asia-northeast3", timeoutSeconds: 300, memory: "512MiB" }, async (request) => {
+exports.forceDrawRaffle = onCall({ region: "asia-northeast3", invoker: "public", timeoutSeconds: 300, memory: "512MiB" }, async (request) => {
   assertAdmin(request, "관리자만 추첨을 진행할 수 있습니다.");
 
   const { raffleId } = request.data || {};
@@ -2235,7 +2235,7 @@ exports.forceDrawRaffle = onCall({ region: "asia-northeast3", timeoutSeconds: 30
 // ============================================
 // 16-3. chargeUserPoints (Callable) - User Point Top-Up
 // ============================================
-exports.chargeUserPoints = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.chargeUserPoints = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   if (!request.auth) {
     throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
   }
@@ -2319,7 +2319,7 @@ exports.chargeUserPoints = onCall({ region: "asia-northeast3" }, async (request)
 // ============================================
 // 17. requestVaultShipping (Callable) - Server Shipping & Fee
 // ============================================
-exports.requestVaultShipping = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.requestVaultShipping = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   if (!request.auth) {
     throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
   }
@@ -2427,7 +2427,7 @@ exports.requestVaultShipping = onCall({ region: "asia-northeast3" }, async (requ
 // ============================================
 // 18. grantUserBalance (Callable) - Admin Only Balance Grant
 // ============================================
-exports.grantUserBalance = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.grantUserBalance = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   const isDev = process.env.FUNCTIONS_EMULATOR === "true";
   if (!isDev) {
     if (!request.auth) {
@@ -2466,7 +2466,7 @@ exports.grantUserBalance = onCall({ region: "asia-northeast3" }, async (request)
 // ============================================
 // 19. syncBoxCatalog (Callable) - Admin Only Sync Version 3.0 Box Catalog
 // ============================================
-exports.syncBoxCatalog = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.syncBoxCatalog = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   assertAdmin(request, "관리자만 기본 상품 카탈로그를 동기화할 수 있습니다.");
   const catRef = db.collection("box_catalogs").doc("default");
   const catalogPayload = {
@@ -2482,7 +2482,7 @@ exports.syncBoxCatalog = onCall({ region: "asia-northeast3" }, async (request) =
 // ============================================
 // 20. saveBoxCatalogAdmin (Callable) - Save Box Tiers from Admin
 // ============================================
-exports.saveBoxCatalogAdmin = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.saveBoxCatalogAdmin = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   assertAdmin(request, "관리자만 박스 카탈로그를 수정할 수 있습니다.");
 
   const { tiers } = request.data;
@@ -2504,7 +2504,7 @@ exports.saveBoxCatalogAdmin = onCall({ region: "asia-northeast3" }, async (reque
 // ============================================
 // 21. saveSuperRaffleAdmin (Callable) - Save/Create Super Raffle from Admin
 // ============================================
-exports.saveSuperRaffleAdmin = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.saveSuperRaffleAdmin = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   const isDev = process.env.FUNCTIONS_EMULATOR === "true";
   if (!isDev) {
     if (!request.auth) {
@@ -2534,7 +2534,7 @@ exports.saveSuperRaffleAdmin = onCall({ region: "asia-northeast3" }, async (requ
 // ============================================
 // 22. deleteSuperRaffleAdmin (Callable) - Delete Super Raffle from Admin
 // ============================================
-exports.deleteSuperRaffleAdmin = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.deleteSuperRaffleAdmin = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   const isDev = process.env.FUNCTIONS_EMULATOR === "true";
   if (!isDev) {
     if (!request.auth) {
@@ -2559,7 +2559,7 @@ exports.deleteSuperRaffleAdmin = onCall({ region: "asia-northeast3" }, async (re
 // ============================================
 // 23. deleteShippingAdmin (Callable) - Delete Shipping Request from Admin
 // ============================================
-exports.deleteShippingAdmin = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.deleteShippingAdmin = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   const isDev = process.env.FUNCTIONS_EMULATOR === "true";
   if (!isDev) {
     if (!request.auth) {
@@ -2584,7 +2584,7 @@ exports.deleteShippingAdmin = onCall({ region: "asia-northeast3" }, async (reque
 // ============================================
 // 25. cleanDuplicateVaultItems (Callable) - Clean Duplicate Special Raffle Vault Items
 // ============================================
-exports.cleanDuplicateVaultItems = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.cleanDuplicateVaultItems = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   if (!request.auth) throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
   const uid = request.auth.uid;
   const userRef = db.collection("users").doc(uid);
@@ -2617,7 +2617,7 @@ exports.cleanDuplicateVaultItems = onCall({ region: "asia-northeast3" }, async (
 // ============================================
 // 26. deleteVaultItem (Callable) - Authenticated User Deletes Own Vault Item
 // ============================================
-exports.deleteVaultItem = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.deleteVaultItem = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   if (!request.auth) throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
   const uid = request.auth.uid;
   const { vaultId } = request.data || {};
@@ -2641,7 +2641,7 @@ exports.deleteVaultItem = onCall({ region: "asia-northeast3" }, async (request) 
 // ============================================
 // 27. clearTicketRefundNotices (Callable) - Clear User Refund Notices
 // ============================================
-exports.clearTicketRefundNotices = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.clearTicketRefundNotices = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   if (!request.auth) throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
   const uid = request.auth.uid;
   await db.collection("users").doc(uid).set({
@@ -2654,7 +2654,7 @@ exports.clearTicketRefundNotices = onCall({ region: "asia-northeast3" }, async (
 // ============================================
 // 28. getAdminDashboardCounts (Callable) - Scalable Aggregation Counts for 1M+ Users
 // ============================================
-exports.getAdminDashboardCounts = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.getAdminDashboardCounts = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   assertAdmin(request, "관리자만 통계를 조회할 수 있습니다.");
   const [usersCountSnap, pendingShipSnap, rafflesCountSnap] = await Promise.all([
     db.collection("users").count().get(),
@@ -2672,7 +2672,7 @@ exports.getAdminDashboardCounts = onCall({ region: "asia-northeast3" }, async (r
 // ============================================
 // 29. getAdminMembers (Callable) - Paginated / Email-Searchable Admin Member Directory
 // ============================================
-exports.getAdminMembers = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.getAdminMembers = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   assertAdmin(request, "관리자만 회원 목록을 조회할 수 있습니다.");
   const { limitCount = 50, searchEmail = "", startAfterUid = "" } = request.data || {};
   const pageSize = Math.min(200, Math.max(1, parseInt(limitCount, 10) || 50));
@@ -2715,7 +2715,7 @@ exports.getAdminMembers = onCall({ region: "asia-northeast3" }, async (request) 
 // ============================================
 // 30. dismissWelcomeEventNotice (Callable) - Mark Welcome 200 Notice Read
 // ============================================
-exports.dismissWelcomeEventNotice = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.dismissWelcomeEventNotice = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   if (!request.auth) throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
   const uid = request.auth.uid;
   await db.collection("users").doc(uid).set({
@@ -2728,7 +2728,7 @@ exports.dismissWelcomeEventNotice = onCall({ region: "asia-northeast3" }, async 
 // ============================================
 // 31. markPwaInstalled (Callable) - Record PWA Standalone Install & Auto-Grant First-200 Welcome Ticket
 // ============================================
-exports.markPwaInstalled = onCall({ region: "asia-northeast3" }, async (request) => {
+exports.markPwaInstalled = onCall({ region: "asia-northeast3", invoker: "public" }, async (request) => {
   if (!request.auth) throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
   const uid = request.auth.uid;
   const email = (request.auth.token.email || "").trim().toLowerCase();
@@ -2804,7 +2804,7 @@ exports.markPwaInstalled = onCall({ region: "asia-northeast3" }, async (request)
 // ============================================
 // 32. grantWelcomeEventRetroactive (Callable) - Admin 1-Click Retroactive Grant for Existing Real Signups
 // ============================================
-exports.grantWelcomeEventRetroactive = onCall({ region: "asia-northeast3", timeoutSeconds: 120 }, async (request) => {
+exports.grantWelcomeEventRetroactive = onCall({ region: "asia-northeast3", invoker: "public", timeoutSeconds: 120 }, async (request) => {
   assertAdmin(request, "관리자만 선착순 300명 이벤트 소급 지급을 실행할 수 있습니다.");
   const eventRef = db.collection("events").doc(WELCOME_EVENT_ID);
   const usersSnap = await db.collection("users").orderBy("createdAt", "asc").limit(350).get();
@@ -2882,7 +2882,7 @@ const ALLOWED_KAKAO_REDIRECTS = new Set([
   "http://127.0.0.1:5000",
 ]);
 
-exports.kakaoLogin = onCall({ region: "asia-northeast3", timeoutSeconds: 30 }, async (request) => {
+exports.kakaoLogin = onCall({ region: "asia-northeast3", invoker: "public", timeoutSeconds: 30 }, async (request) => {
   const code = String(request.data?.code || "").trim();
   const rawRedirect = String(request.data?.redirectUri || "").trim().replace(/\/+$/, "");
 
@@ -3032,7 +3032,7 @@ async function translateSingleText(text, targetLang) {
   }
 }
 
-exports.translateTexts = onCall({ region: "asia-northeast3", timeoutSeconds: 60 }, async (request) => {
+exports.translateTexts = onCall({ region: "asia-northeast3", invoker: "public", timeoutSeconds: 60 }, async (request) => {
   assertAdmin(request, "관리자만 자동 번역을 실행할 수 있습니다.");
   const texts = Array.isArray(request.data?.texts) ? request.data.texts.slice(0, 40) : [];
   if (texts.length === 0) {
@@ -3061,7 +3061,7 @@ exports.translateTexts = onCall({ region: "asia-northeast3", timeoutSeconds: 60 
 // ============================================
 const LINE_CHANNEL_ID = process.env.LINE_CHANNEL_ID || "2013119581";
 
-exports.lineLogin = onCall({ region: "asia-northeast3", timeoutSeconds: 30 }, async (request) => {
+exports.lineLogin = onCall({ region: "asia-northeast3", invoker: "public", timeoutSeconds: 30 }, async (request) => {
   const code = String(request.data?.code || "").trim();
   const redirectUri = String(request.data?.redirectUri || "").trim();
   const clientSecret = String(process.env.LINE_CHANNEL_SECRET || "").trim();
@@ -3179,6 +3179,344 @@ exports.lineLogin = onCall({ region: "asia-northeast3", timeoutSeconds: 30 }, as
     },
   };
 });
+
+// ============================================
+// 36. Popbill EasyFinBank Automatic Bank Transfer
+// createBankTransferOrder, verifyBankTransferOrder, pollPendingBankTransfers
+// ============================================
+const {
+  getPopbillBankConfig,
+  fetchRecentIncomingDeposits,
+  normalizeMatchText,
+} = require("./popbill-bank");
+
+function generateDepositorCode() {
+  const digits = String(Math.floor(1000 + Math.random() * 9000));
+  return `LP${digits}`;
+}
+
+async function resolveProductForBankOrder(tierId, itemId) {
+  const catDoc = await db.collection("box_catalogs").doc("default").get();
+  const tiers = (catDoc.exists && Array.isArray(catDoc.data().tiers)) ? catDoc.data().tiers : SERVER_DEFAULT_BOXES;
+
+  let targetTier = tiers.find((t) => t.id === tierId);
+  let selectedItem = null;
+  if (targetTier) {
+    selectedItem = (targetTier.items || []).find((it) => it.id === itemId);
+  } else {
+    for (const t of tiers) {
+      const it = (t.items || []).find((item) => item.id === itemId);
+      if (it) {
+        targetTier = t;
+        selectedItem = it;
+        break;
+      }
+    }
+  }
+  if (!targetTier) targetTier = tiers[0] || SERVER_DEFAULT_BOXES[0];
+  if (!selectedItem) {
+    selectedItem = (targetTier.items && targetTier.items[0]) || {
+      id: itemId || "item_default",
+      name: "정가 구매 상품",
+      retailPrice: targetTier.price || 5000,
+      image: "assets/products/phonestand_metal.jpg",
+    };
+  }
+  const itemPrice = Number(selectedItem.retailPrice || targetTier.price || 5000);
+  const earnedTickets = Number(targetTier.goldenTickets) || (itemPrice >= 20000 ? 11 : itemPrice >= 10000 ? 5 : 2);
+  return { targetTier, selectedItem, itemPrice, earnedTickets };
+}
+
+async function fulfillBankTransferOrderTx(orderId, matchedTx) {
+  const orderRef = db.collection("bankTransferOrders").doc(orderId);
+  const tidDocId = `popbill_${matchedTx.tid}`;
+  const tidRef = db.collection("usedBankTids").doc(tidDocId);
+
+  return db.runTransaction(async (tx) => {
+    const orderSnap = await tx.get(orderRef);
+    if (!orderSnap.exists) {
+      throw new HttpsError("not-found", "입금 주문을 찾을 수 없습니다.");
+    }
+    const order = orderSnap.data();
+    if (order.status === "completed") {
+      return { alreadyCompleted: true, order };
+    }
+    if (order.status !== "pending") {
+      throw new HttpsError("failed-precondition", "이미 취소되거나 만료된 주문입니다.");
+    }
+
+    // Lock the Popbill transaction ID so the same deposit can NEVER be credited twice
+    const tidSnap = await tx.get(tidRef);
+    if (tidSnap.exists) {
+      return { tidAlreadyUsed: true };
+    }
+
+    const userRef = db.collection("users").doc(order.uid);
+    const userSnap = await tx.get(userRef);
+    const userData = userSnap.exists ? userSnap.data() : { points: 0, goldenTickets: 0, vault: [] };
+    const currentPoints = Number(userData.points) || 0;
+    const currentTickets = Number(userData.goldenTickets) || 0;
+    const now = Date.now();
+
+    tx.set(tidRef, {
+      tid: matchedTx.tid,
+      orderId,
+      uid: order.uid,
+      amount: matchedTx.amount,
+      remarksRaw: matchedTx.remarksRaw,
+      trdt: matchedTx.trdt,
+      usedAt: now,
+    });
+
+    if (order.orderType === "charge") {
+      const newPoints = currentPoints + Number(order.amount);
+      tx.set(userRef, { points: newPoints, updatedAt: now }, { merge: true });
+      tx.update(orderRef, {
+        status: "completed",
+        matchedTid: matchedTx.tid,
+        matchedRemarks: matchedTx.remarksRaw,
+        completedAt: now,
+      });
+      return {
+        matched: true,
+        orderType: "charge",
+        chargedAmount: Number(order.amount),
+        newPoints,
+      };
+    }
+
+    // Product purchase (optional hybrid pointsToUse + bank transfer amount)
+    const pointsToUse = Math.min(currentPoints, Math.max(0, Math.floor(Number(order.pointsToUse) || 0)));
+    const newPoints = Math.max(0, currentPoints - pointsToUse);
+    const earnedTickets = Number(order.earnedTickets) || 2;
+    const newTickets = currentTickets + earnedTickets;
+
+    const purchasedItem = {
+      id: "vault_" + now + "_" + crypto.randomUUID().slice(0, 6),
+      tierId: order.tierId,
+      tierName: order.tierName || "",
+      itemId: order.itemId,
+      title: order.itemName || "정가 구매 상품",
+      name: order.itemName || "정가 구매 상품",
+      imageUrl: order.itemImage || "assets/products/phonestand_metal.jpg",
+      retailPrice: Number(order.itemPrice) || Number(order.amount),
+      wholesalePrice: Math.round((Number(order.itemPrice) || Number(order.amount)) * 0.4),
+      grade: "NORMAL",
+      refundPoints: Math.round((Number(order.itemPrice) || Number(order.amount)) * 0.6),
+      status: "in_vault",
+      wonAt: now,
+      purchasedAt: now,
+      orderType: "fixed_price",
+      paymentKey: tidDocId,
+    };
+
+    const existingVault = Array.isArray(userData.vault) ? userData.vault : [];
+    tx.set(userRef, {
+      points: newPoints,
+      goldenTickets: newTickets,
+      vault: [purchasedItem, ...existingVault],
+      updatedAt: now,
+    }, { merge: true });
+
+    tx.update(orderRef, {
+      status: "completed",
+      matchedTid: matchedTx.tid,
+      matchedRemarks: matchedTx.remarksRaw,
+      purchasedVaultId: purchasedItem.id,
+      completedAt: now,
+    });
+
+    return {
+      matched: true,
+      orderType: "product",
+      item: purchasedItem,
+      earnedTickets,
+      newPoints,
+      newTickets,
+    };
+  });
+}
+
+exports.createBankTransferOrder = onCall({ region: "asia-northeast3", invoker: "public", timeoutSeconds: 30 }, async (request) => {
+  if (!request.auth) {
+    throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
+  }
+  const uid = request.auth.uid;
+  const orderType = request.data?.orderType === "charge" ? "charge" : "product";
+  const cfg = getPopbillBankConfig();
+  const now = Date.now();
+  const expiresAt = now + 30 * 60 * 1000; // 30 minutes
+  const orderId = `BT_${now}_${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
+  const depositorCode = generateDepositorCode();
+
+  let orderDoc = {
+    orderId,
+    uid,
+    orderType,
+    depositorCode,
+    status: "pending",
+    createdAt: now,
+    expiresAt,
+    isTest: cfg.isTest,
+  };
+
+  if (orderType === "charge") {
+    const amount = Math.floor(Number(request.data?.amount) || 0);
+    if (amount < 1000 || amount > 1000000) {
+      throw new HttpsError("invalid-argument", "충전 금액은 1,000원 ~ 1,000,000원 사이여야 합니다.");
+    }
+    orderDoc.amount = amount;
+    orderDoc.itemName = `럭키픽 포인트 ${amount.toLocaleString()}P 충전`;
+  } else {
+    const tierId = String(request.data?.tierId || "box_basic");
+    const itemId = String(request.data?.itemId || "");
+    const requestedPts = Math.max(0, Math.floor(Number(request.data?.pointsToUse) || 0));
+
+    const userSnap = await db.collection("users").doc(uid).get();
+    const currentPts = userSnap.exists ? (Number(userSnap.data().points) || 0) : 0;
+    const { targetTier, selectedItem, itemPrice, earnedTickets } = await resolveProductForBankOrder(tierId, itemId);
+
+    const pointsToUse = Math.min(currentPts, requestedPts, Math.max(0, itemPrice - 100));
+    const transferAmount = Math.max(100, itemPrice - pointsToUse);
+
+    orderDoc = {
+      ...orderDoc,
+      amount: transferAmount,
+      pointsToUse,
+      itemPrice,
+      earnedTickets,
+      tierId: targetTier.id,
+      tierName: targetTier.name || "",
+      itemId: selectedItem.id,
+      itemName: selectedItem.name || "정가 구매 상품",
+      itemImage: selectedItem.image || "assets/products/phonestand_metal.jpg",
+    };
+  }
+
+  await db.collection("bankTransferOrders").doc(orderId).set(orderDoc);
+  console.log(`[BankTransfer] Created order ${orderId} for ${uid}: ₩${orderDoc.amount} (${depositorCode})`);
+
+  return {
+    success: true,
+    orderId,
+    orderType,
+    amount: orderDoc.amount,
+    pointsToUse: orderDoc.pointsToUse || 0,
+    itemName: orderDoc.itemName,
+    earnedTickets: orderDoc.earnedTickets || 0,
+    depositorCode,
+    expiresAt,
+    bank: {
+      bankName: cfg.bankName,
+      accountNumber: cfg.accountDisplay,
+      accountNumberRaw: cfg.accountNumber,
+      accountHolder: cfg.accountHolder,
+    },
+    isTest: cfg.isTest,
+  };
+});
+
+exports.verifyBankTransferOrder = onCall({ region: "asia-northeast3", invoker: "public", timeoutSeconds: 45 }, async (request) => {
+  if (!request.auth) {
+    throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
+  }
+  const uid = request.auth.uid;
+  const orderId = String(request.data?.orderId || "").trim();
+  if (!orderId) {
+    throw new HttpsError("invalid-argument", "주문번호(orderId)가 필요합니다.");
+  }
+
+  const orderSnap = await db.collection("bankTransferOrders").doc(orderId).get();
+  if (!orderSnap.exists) {
+    throw new HttpsError("not-found", "입금 주문을 찾을 수 없습니다.");
+  }
+  const order = orderSnap.data();
+  if (order.uid !== uid) {
+    throw new HttpsError("permission-denied", "본인의 주문만 확인할 수 있습니다.");
+  }
+  if (order.status === "completed") {
+    return { success: true, matched: true, alreadyCompleted: true, orderType: order.orderType, earnedTickets: order.earnedTickets || 0 };
+  }
+  if (order.expiresAt && Date.now() > order.expiresAt) {
+    await orderSnap.ref.update({ status: "expired" });
+    throw new HttpsError("deadline-exceeded", "입금 대기 시간(30분)이 만료되었습니다. 새로 주문해 주세요.");
+  }
+
+  let deposits;
+  try {
+    deposits = await fetchRecentIncomingDeposits({ daysBack: 1 });
+  } catch (err) {
+    console.error("[BankTransfer] Popbill fetch failed:", err.message);
+    throw new HttpsError("unavailable", err.message || "은행 입금 내역 조회 중 일시 오류가 발생했습니다.");
+  }
+
+  const targetCode = normalizeMatchText(order.depositorCode);
+  const targetAmount = Number(order.amount);
+
+  for (const tx of deposits) {
+    if (tx.amount === targetAmount && tx.remarksNorm.includes(targetCode)) {
+      const res = await fulfillBankTransferOrderTx(orderId, tx);
+      if (res.tidAlreadyUsed) continue;
+      console.log(`[BankTransfer] Matched order ${orderId} with Popbill TID ${tx.tid} (₩${tx.amount})`);
+      return { success: true, ...res };
+    }
+  }
+
+  return {
+    success: true,
+    matched: false,
+    checkedCount: deposits.length,
+    message: "아직 입금 내역이 확인되지 않았습니다. 입금 후 10~30초 뒤 다시 눌러주세요.",
+  };
+});
+
+exports.pollPendingBankTransfers = onSchedule(
+  { schedule: "every 2 minutes", region: "asia-northeast3", timeoutSeconds: 60 },
+  async () => {
+    const now = Date.now();
+    const pendingSnap = await db
+      .collection("bankTransferOrders")
+      .where("status", "==", "pending")
+      .limit(30)
+      .get();
+
+    if (pendingSnap.empty) return;
+
+    const activeOrders = [];
+    for (const docSnap of pendingSnap.docs) {
+      const data = docSnap.data();
+      if (data.expiresAt && now > data.expiresAt) {
+        await docSnap.ref.update({ status: "expired" });
+      } else {
+        activeOrders.push({ id: docSnap.id, ...data });
+      }
+    }
+    if (activeOrders.length === 0) return;
+
+    let deposits = [];
+    try {
+      deposits = await fetchRecentIncomingDeposits({ daysBack: 1 });
+    } catch (err) {
+      console.warn("[BankTransfer Scheduler] Popbill fetch skipped:", err.message);
+      return;
+    }
+
+    for (const order of activeOrders) {
+      const targetCode = normalizeMatchText(order.depositorCode);
+      const targetAmount = Number(order.amount);
+      for (const tx of deposits) {
+        if (tx.amount === targetAmount && tx.remarksNorm.includes(targetCode)) {
+          const res = await fulfillBankTransferOrderTx(order.id, tx);
+          if (!res.tidAlreadyUsed) {
+            console.log(`[BankTransfer Scheduler] Auto-fulfilled ${order.id} (TID ${tx.tid})`);
+            break;
+          }
+        }
+      }
+    }
+  }
+);
+
 
 
 
