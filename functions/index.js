@@ -515,6 +515,24 @@ exports.createUserProfile = onCall({ region: "asia-northeast3", invoker: "public
   const displayName = request.auth.token.name || email.split("@")[0] || "사용자";
   const provider = request.auth.token.provider || request.auth.token.firebase?.sign_in_provider || "email";
 
+  // Sanitize optional UTM / ad attribution info sent from client
+  const rawUtm = request.data && typeof request.data.utm === "object" ? request.data.utm : null;
+  let signupUtm = null;
+  if (rawUtm) {
+    const cleanStr = (v, max = 64) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+    const candidate = {
+      source: cleanStr(rawUtm.source, 40),
+      medium: cleanStr(rawUtm.medium, 40),
+      campaign: cleanStr(rawUtm.campaign, 64),
+      content: cleanStr(rawUtm.content, 64),
+      lang: cleanStr(rawUtm.lang, 16),
+      referrer: cleanStr(rawUtm.referrer, 120),
+    };
+    if (candidate.source || candidate.campaign || candidate.medium || candidate.lang || candidate.referrer) {
+      signupUtm = candidate;
+    }
+  }
+
   const userRef = db.collection("users").doc(uid);
   const docSnap = await userRef.get();
   const isAdmin = email === ADMIN_EMAIL;
@@ -569,6 +587,9 @@ exports.createUserProfile = onCall({ region: "asia-northeast3", invoker: "public
         ticketRefundNotices: [],
         createdAt: now,
       };
+      if (signupUtm) {
+        newUserDoc.signupUtm = signupUtm;
+      }
       if (granted) {
         newUserDoc.welcomeEventNotice = {
           eventId: WELCOME_EVENT_ID,
@@ -598,6 +619,10 @@ exports.createUserProfile = onCall({ region: "asia-northeast3", invoker: "public
     if (!Array.isArray(data.vault)) updates.vault = [];
     if (!Array.isArray(data.shippingRequests)) updates.shippingRequests = [];
     if (!Array.isArray(data.ticketRefundNotices)) updates.ticketRefundNotices = [];
+    // Backfill signupUtm once if created recently (e.g. OAuth custom-token login race) and not yet recorded
+    if (!data.signupUtm && signupUtm && data.createdAt && (Date.now() - Number(data.createdAt)) < 5 * 60 * 1000) {
+      updates.signupUtm = signupUtm;
+    }
     if (Object.keys(updates).length > 0) {
       await userRef.update(updates);
     }

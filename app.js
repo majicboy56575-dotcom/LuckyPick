@@ -13,7 +13,35 @@ import { isPwaStandalone } from '/services/pwa-install.js'; // PWA: app install 
 import * as homePage from './pages/home.js?v=20261214_V97';
 import * as historyPage from './pages/history.js?v=20261130_V72';
 import * as profilePage from './pages/profile.js?v=20261211_V90';
-import * as adminPage from './pages/admin.js?v=20261210_V88';
+import * as adminPage from './pages/admin.js?v=20261215_V98';
+
+// --- Capture UTM / Ad Attribution Params on Landing (survives OAuth redirects) ---
+(function captureSignupUtm() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const utmSource = (params.get('utm_source') || '').trim();
+    const utmMedium = (params.get('utm_medium') || '').trim();
+    const utmCampaign = (params.get('utm_campaign') || '').trim();
+    const utmContent = (params.get('utm_content') || '').trim();
+    const lang = (params.get('lang') || '').trim();
+    const hasFbclid = Boolean(params.get('fbclid'));
+
+    if (utmSource || utmMedium || utmCampaign || utmContent || hasFbclid || lang) {
+      const existingRaw = localStorage.getItem('lp_signup_utm');
+      const existing = existingRaw ? JSON.parse(existingRaw) : {};
+      const next = {
+        source: utmSource || (hasFbclid ? 'meta' : existing.source || ''),
+        medium: utmMedium || existing.medium || '',
+        campaign: utmCampaign || existing.campaign || '',
+        content: utmContent || existing.content || '',
+        lang: lang || existing.lang || '',
+        referrer: existing.referrer || (document.referrer && !document.referrer.startsWith(window.location.origin) ? document.referrer.slice(0, 120) : ''),
+        capturedAt: Date.now(),
+      };
+      localStorage.setItem('lp_signup_utm', JSON.stringify(next));
+    }
+  } catch (e) {}
+})();
 
 window.__quickKakaoLogin = (redirectTarget = 'home') => signInWithKakao(redirectTarget);
 window.__quickLineLogin = (redirectTarget = 'home') => signInWithLine(redirectTarget);

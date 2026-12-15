@@ -609,6 +609,7 @@ function getMembers() {
       vaultCount: vault.length,
       pwaInstalled: Boolean(u.pwaInstalled),
       welcomeRank: u.welcomeEventNotice?.rank || null,
+      signupUtm: u.signupUtm || null,
       status: u.status || 'ACTIVE',
       role: isAdmin ? 'admin' : 'user',
       colors: isAdmin ? 'from-amber-500 to-amber-600' : 'from-primary to-primary-container',
@@ -739,8 +740,13 @@ function getMockParticipants() {
 async function createUserProfile() {
   if (!functions) return;
   try {
+    let utm = null;
+    try {
+      const raw = localStorage.getItem('lp_signup_utm');
+      if (raw) utm = JSON.parse(raw);
+    } catch (e) {}
     const callable = httpsCallable(functions, 'createUserProfile');
-    await callable();
+    await callable(utm ? { utm } : {});
   } catch (e) {
     console.warn('[Firestore] Failed to sync user profile:', e);
   }

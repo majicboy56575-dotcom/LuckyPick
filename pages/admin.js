@@ -566,8 +566,42 @@ function renderUsersTab() {
               </tr>
             </thead>
             <tbody id="admin-members-tbody" class="divide-y divide-slate-100 text-xs">
-              ${members.map((m) => `
-                <tr class="hover:bg-slate-50/70 transition-colors member-row" data-search="${(m.name + ' ' + m.email + ' ' + m.uid).toLowerCase()}">
+              ${members.map((m) => {
+                const utm = m.signupUtm || null;
+                let utmBadgeHtml = '';
+                let utmSearchText = '';
+                if (utm) {
+                  const camp = String(utm.campaign || '').toLowerCase();
+                  const src = String(utm.source || '').toLowerCase();
+                  const lang = String(utm.lang || '').toLowerCase();
+                  let label = '';
+                  let cls = 'bg-sky-50 text-sky-800 border-sky-200';
+                  if (camp === 'vi' || camp.includes('viet') || (src && lang === 'vi')) {
+                    label = '🇻🇳 메타(베트남)';
+                    cls = 'bg-rose-50 text-rose-700 border-rose-200';
+                    utmSearchText = 'vi vietnam 베트남 meta 메타';
+                  } else if (camp === 'th' || camp.includes('thai') || (src && lang === 'th')) {
+                    label = '🇹🇭 메타(태국)';
+                    cls = 'bg-violet-50 text-violet-700 border-violet-200';
+                    utmSearchText = 'th thai 태국 meta 메타';
+                  } else if (camp === 'kr' || camp === 'ko' || camp.includes('kor') || (src && lang === 'ko')) {
+                    label = '🇰🇷 메타(한국)';
+                    cls = 'bg-blue-50 text-blue-700 border-blue-200';
+                    utmSearchText = 'kr ko korea 한국 meta 메타';
+                  } else if (utm.source || utm.campaign) {
+                    label = `📣 ${[utm.source, utm.campaign].filter(Boolean).join('/')}`;
+                    utmSearchText = `${utm.source || ''} ${utm.campaign || ''}`;
+                  } else if (utm.lang) {
+                    label = `🌐 ${utm.lang.toUpperCase()}`;
+                    utmSearchText = utm.lang;
+                  }
+                  if (label) {
+                    const tip = [utm.source && `source=${utm.source}`, utm.medium && `medium=${utm.medium}`, utm.campaign && `campaign=${utm.campaign}`, utm.content && `content=${utm.content}`, utm.lang && `lang=${utm.lang}`].filter(Boolean).join(' | ');
+                    utmBadgeHtml = `<span class="text-[9px] font-black ${cls} border px-1.5 py-0.5 rounded-full" title="${tip}">${label}</span>`;
+                  }
+                }
+                return `
+                <tr class="hover:bg-slate-50/70 transition-colors member-row" data-search="${(m.name + ' ' + m.email + ' ' + m.uid + ' ' + utmSearchText).toLowerCase()}">
                   <!-- User Info -->
                   <td class="py-4 px-5">
                     <div class="flex items-center gap-3">
@@ -580,6 +614,7 @@ function renderUsersTab() {
                           ${m.role === 'admin' ? '<span class="text-[9px] font-black bg-amber-400 text-slate-950 px-1.5 py-0.2 rounded font-mono">ADMIN</span>' : ''}
                           ${m.pwaInstalled ? '<span class="text-[9px] font-black bg-emerald-100 text-emerald-800 border border-emerald-200 px-1.5 py-0.5 rounded-full">📱 앱 설치</span>' : ''}
                           ${m.welcomeRank ? `<span class="text-[9px] font-black bg-amber-100 text-amber-800 border border-amber-200 px-1.5 py-0.5 rounded-full">🎁 #${m.welcomeRank}</span>` : ''}
+                          ${utmBadgeHtml}
                         </div>
                         <p class="text-xs text-gray-500 font-mono truncate">${m.email}</p>
                         <p class="text-[10px] text-gray-400 font-mono">UID: ${m.uid}</p>
@@ -630,7 +665,7 @@ function renderUsersTab() {
                     </div>
                   </td>
                 </tr>
-              `).join('')}
+              `; }).join('')}
             </tbody>
           </table>
         </div>
