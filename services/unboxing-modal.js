@@ -485,6 +485,12 @@ export function openProductPurchaseModal(itemId, tierId) {
                 <span class="material-symbols-outlined text-lg sm:text-xl">shopping_cart_checkout</span>
                 <span>${t('payWithPointsBtn', { price: price.toLocaleString() })}</span>
               </button>
+              ${ENABLE_BANK_TRANSFER ? `
+              <button onclick="window.__openBankTransferCheckout('${tier.id}', '${item.id}', 0)" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-2xl shadow-md active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs sm:text-sm">
+                <span class="material-symbols-outlined text-base sm:text-lg">account_balance</span>
+                <span>${btT('fullBtn', { price: price.toLocaleString() })}</span>
+              </button>
+              ` : ''}
             ` : currentPts > 0 ? (() => {
               const ptsToUse = Math.min(currentPts, Math.max(0, price - 100));
               const cardRemainder = Math.max(100, price - ptsToUse);
@@ -558,6 +564,25 @@ export function openDirectPaymentModal(tierId, amount, itemId = null) {
           </div>
 
           <div class="space-y-2.5">
+            ${ENABLE_BANK_TRANSFER ? `
+            <!-- 0. Popbill Auto Bank Transfer -->
+            <button onclick="window.__closeDirectPayModal(); window.__openBankTransferCheckout('${tierId}', '${itemId || ''}', 0)" class="w-full p-4 bg-gradient-to-r from-emerald-50 to-teal-50 hover:from-emerald-100 hover:to-teal-100 border-2 border-emerald-300 rounded-2xl flex items-center justify-between transition-all text-left group shadow-xs cursor-pointer">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white flex items-center justify-center font-bold shadow-sm">
+                  <span class="material-symbols-outlined text-xl">account_balance</span>
+                </span>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <h4 class="font-black text-sm text-emerald-950">${btT('shipOptTitle')}</h4>
+                    <span class="text-[9px] font-black bg-emerald-600 text-white px-1.5 py-0.5 rounded-full">${btT('shipOptBadge')}</span>
+                  </div>
+                  <p class="text-[11px] text-emerald-700">${btT('shipOptSub')}</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-emerald-600">chevron_right</span>
+            </button>
+            ` : ''}
+
             <!-- 1. Credit Card (Danal) -->
             <button onclick="window.__processDirectPayment('${tierId}', ${amount}, 'danal_card', '${itemId || ''}')" class="w-full p-4 bg-gradient-to-r from-blue-50/80 to-indigo-50/80 hover:from-blue-100 hover:to-indigo-100 border border-blue-200/90 rounded-2xl flex items-center justify-between transition-all text-left group shadow-xs">
               <div class="flex items-center gap-3">
