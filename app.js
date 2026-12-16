@@ -12,8 +12,8 @@ import { isPwaStandalone } from '/services/pwa-install.js'; // PWA: app install 
 
 import * as homePage from './pages/home.js?v=20261214_V97';
 import * as historyPage from './pages/history.js?v=20261130_V72';
-import * as profilePage from './pages/profile.js?v=20261211_V90';
-import * as adminPage from './pages/admin.js?v=20261215_V98';
+import * as profilePage from './pages/profile.js?v=20261216_V103';
+import * as adminPage from './pages/admin.js?v=20261216_V99';
 
 // --- Capture UTM / Ad Attribution Params on Landing (survives OAuth redirects) ---
 (function captureSignupUtm() {

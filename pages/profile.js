@@ -16,7 +16,7 @@ import {
   cancelGoldenTicketApplication,
   deleteVaultItem
 } from '../services/randombox.js';
-import '../services/unboxing-modal.js';
+import { isBankTransferEnabled, openGenericBankTransferModal, btT } from '../services/unboxing-modal.js';
 import { requestDanalCardPayment, requestDanalPhonePayment } from '../services/payment.js';
 
 let activeProfileTab = 'vault'; // 'vault' | 'tickets' | 'charge'
@@ -232,14 +232,23 @@ function renderSingleShippingModal(vaultItemId, itemTitle, itemImage, itemPrice)
                 <span class="font-black text-amber-900 font-mono text-sm">₩${taxAmount.toLocaleString()}원</span>
               </div>
             </div>
+            ${isBankTransferEnabled() ? `
+            <button type="button" onclick="window.__openTaxBankTransfer('${vaultItemId}')" class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black rounded-xl text-xs shadow-md flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer">
+              <span class="material-symbols-outlined text-base">account_balance</span>
+              <span>${btT('taxBtn', { amt: taxAmount.toLocaleString() })}</span>
+            </button>
+            <p class="text-[10px] text-amber-800 text-center">
+              ${btT('taxHelper')}
+            </p>
+            ` : `
             <div class="p-3 bg-white rounded-xl border border-amber-200 text-xs space-y-1">
               <div class="flex justify-between items-center font-bold">
                 <span class="text-gray-700">입금 은행</span>
-                <span class="text-amber-900 font-extrabold">카카오뱅크 3333-05-0344911</span>
+                <span class="text-amber-900 font-extrabold">KB국민은행 466802-04-089465</span>
               </div>
               <div class="flex justify-between items-center text-[11px] text-gray-600">
                 <span>예금주</span>
-                <span class="font-bold text-gray-900">럭키픽 (이재영)</span>
+                <span class="font-bold text-gray-900">이재영 (럭키픽)</span>
               </div>
             </div>
             <div>
@@ -247,6 +256,7 @@ function renderSingleShippingModal(vaultItemId, itemTitle, itemImage, itemPrice)
               <input type="text" id="s-ship-deposit-name" class="w-full bg-white border border-amber-300 rounded-xl px-3 py-2 outline-none focus:border-amber-600 text-xs font-bold" placeholder="송금하신 분의 성명을 입력하세요 (예: 홍길동)">
               <p id="s-ship-deposit-err" class="text-[10px] text-red-500 font-bold mt-1 hidden">입금자명을 입력해주세요.</p>
             </div>
+            `}
           </div>
 
           <!-- Tax Authority ID Card Attachment -->
@@ -362,10 +372,27 @@ function renderSingleShippingModal(vaultItemId, itemTitle, itemImage, itemPrice)
                 </span>
               </label>
 
+              ${isBankTransferEnabled() ? `
+              <!-- Option 1.5: Bank Transfer (Popbill Auto-Confirm) -->
+              <label class="flex items-center justify-between p-3 border-2 border-emerald-300 bg-emerald-50/50 hover:bg-emerald-50 rounded-2xl cursor-pointer transition-all">
+                <div class="flex items-center gap-3">
+                  <input type="radio" name="ship-pay-method" value="bank_transfer" ${!canPayWithPoints ? 'checked' : ''} class="w-4 h-4 text-emerald-600 focus:ring-emerald-600">
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-black text-emerald-950">${btT('shipOptTitle')}</span>
+                      <span class="text-[9px] font-black bg-emerald-600 text-white px-1.5 py-0.5 rounded-full">${btT('shipOptBadge')}</span>
+                    </div>
+                    <p class="text-[11px] text-emerald-700">${btT('shipOptSub')}</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-emerald-600 text-base">account_balance</span>
+              </label>
+              ` : ''}
+
               <!-- Option 2: Danal Card -->
               <label class="flex items-center justify-between p-3 border-2 border-slate-200 hover:border-slate-300 rounded-2xl cursor-pointer transition-all bg-white">
                 <div class="flex items-center gap-3">
-                  <input type="radio" name="ship-pay-method" value="danal_card" ${!canPayWithPoints ? 'checked' : ''} class="w-4 h-4 text-primary focus:ring-primary">
+                  <input type="radio" name="ship-pay-method" value="danal_card" ${(!canPayWithPoints && !isBankTransferEnabled()) ? 'checked' : ''} class="w-4 h-4 text-primary focus:ring-primary">
                   <div>
                     <span class="font-bold text-gray-900">${t('creditCardPayTitle')}</span>
                     <p class="text-[11px] text-gray-500">${t('creditCardPaySub')}</p>
@@ -449,6 +476,25 @@ function renderPointsPaymentModal(points, amount) {
           </div>
 
           <div class="space-y-2.5">
+            ${isBankTransferEnabled() ? `
+            <!-- 0. Popbill Auto Bank Transfer -->
+            <button onclick="window.__executeChargePayment(${points}, ${amount}, 'bank_transfer')" class="w-full p-4 bg-gradient-to-r from-emerald-50 to-teal-50 hover:from-emerald-100 hover:to-teal-100 border-2 border-emerald-300 rounded-2xl flex items-center justify-between transition-colors text-left group cursor-pointer">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">
+                  <span class="material-symbols-outlined text-xl">account_balance</span>
+                </span>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <h4 class="font-black text-sm text-emerald-950">${btT('chargeOptTitle')}</h4>
+                    <span class="text-[9px] font-black bg-emerald-600 text-white px-1.5 py-0.5 rounded-full">${btT('chargeOptBadge')}</span>
+                  </div>
+                  <p class="text-[11px] text-emerald-700">${btT('chargeOptSub')}</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-emerald-600">chevron_right</span>
+            </button>
+            ` : ''}
+
             <!-- 1. Danal Card -->
             <button onclick="window.__executeChargePayment(${points}, ${amount}, 'danal_card')" class="w-full p-4 bg-gradient-to-r from-blue-50/80 to-indigo-50/80 hover:from-blue-100 hover:to-indigo-100 border border-blue-200/90 rounded-2xl flex items-center justify-between transition-colors text-left group">
               <div class="flex items-center gap-3">
@@ -576,6 +622,11 @@ function renderVaultTab(vault) {
                   <p class="text-[11px] text-amber-800 leading-snug">
                     ${item.taxDepositName || item.shippingData?.name || ''} (22% ₩${(item.taxAmount || Math.round(item.retailPrice * 0.22)).toLocaleString()})
                   </p>
+                  ${isBankTransferEnabled() ? `
+                  <button type="button" onclick="window.__openTaxBankTransfer('${item.id}')" class="w-full mt-1 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-lg text-[11px] flex items-center justify-center gap-1 cursor-pointer transition-colors">
+                    <span class="material-symbols-outlined text-sm">account_balance</span>
+                    <span>${btT('taxBtnShort')}</span>
+                  </button>` : ''}
                 </div>
               ` : isTaxVerified ? `
                 <div class="p-3 bg-emerald-50 rounded-xl text-xs text-emerald-950 border border-emerald-300 space-y-1.5 shadow-2xs">
@@ -721,14 +772,20 @@ function renderChargeTab() {
 
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
         ${pointsPackages.map(pkg => `
-          <div class="border-2 border-slate-200 hover:border-primary rounded-2xl p-5 cursor-pointer transition-all hover:shadow-md flex flex-col justify-between group" onclick="window.__openChargePayModal(${pkg.pts + pkg.bonus}, ${pkg.price})">
+          <div class="border-2 ${pkg.bonus > 0 ? 'border-emerald-200 hover:border-emerald-500' : 'border-slate-200 hover:border-primary'} rounded-2xl p-5 cursor-pointer transition-all hover:shadow-md flex flex-col justify-between group" onclick="window.__openChargePayModal(${pkg.pts + pkg.bonus}, ${pkg.price})">
             <div>
-              <span class="text-[10px] font-extrabold bg-primary/10 text-primary px-2.5 py-0.5 rounded-full">${pkg.tag}</span>
-              <h4 class="font-black text-2xl text-gray-900 mt-3 font-mono">₩${(pkg.pts + pkg.bonus).toLocaleString()} P</h4>
-              <p class="text-xs text-gray-500 mt-1">${t('paidAmountLabel')}: <strong>₩${pkg.price.toLocaleString()}${t('wonUnit')}</strong></p>
+              <span class="text-[11px] font-extrabold ${pkg.bonus > 0 ? 'bg-amber-100 text-amber-800 border border-amber-300' : 'bg-primary/10 text-primary'} px-2.5 py-0.5 rounded-full">${pkg.tag}</span>
+              <div class="mt-3">
+                <span class="text-[11px] font-bold text-gray-500 block">${t('paidAmountLabel')}</span>
+                <h4 class="font-black text-2xl text-slate-900 font-mono">₩${pkg.price.toLocaleString()}${t('wonUnit')}</h4>
+              </div>
+              <div class="mt-2.5 px-3 py-2 rounded-xl ${pkg.bonus > 0 ? 'bg-emerald-50 border border-emerald-200 text-emerald-800' : 'bg-slate-50 border border-slate-200 text-slate-700'} flex items-center justify-between">
+                <span class="text-[11px] font-bold">${btT('creditPtsLabel')}</span>
+                <span class="font-black text-sm font-mono">+${(pkg.pts + pkg.bonus).toLocaleString()} P</span>
+              </div>
             </div>
-            <button class="w-full mt-4 py-2.5 bg-slate-900 group-hover:bg-primary text-white font-bold rounded-xl text-xs transition-colors shadow-xs">
-              ${t('chargeBtn')}
+            <button class="w-full mt-4 py-2.5 bg-slate-900 group-hover:bg-primary text-white font-black rounded-xl text-xs transition-colors shadow-xs">
+              ₩${pkg.price.toLocaleString()}${t('wonUnit')} ${t('chargeBtn')}
             </button>
           </div>
         `).join('')}
@@ -1151,7 +1208,7 @@ export function render() {
     let firstMissingElem = null;
 
     if (isSpecialGift) {
-      if (!depositName) {
+      if (!isBankTransferEnabled() && payMethod !== 'bank_transfer' && !depositName) {
         missingFields.push('실제 입금자 성명');
         if (depositNameInput) {
           depositNameInput.classList.add('border-red-500', 'bg-red-50/60', 'ring-2', 'ring-red-300');
@@ -1219,6 +1276,7 @@ export function render() {
     const fee = isRemote ? 6000 : 3000;
     const methodNames = {
       points: '보유 포인트 차감',
+      bank_transfer: '계좌이체 (자동입금확인)',
       danal_card: '신용·체크카드 결제',
       danal_phone: '휴대폰 소액결제'
     };
@@ -1238,6 +1296,17 @@ export function render() {
       idCardImage: idCardData,
       taxAmount
     };
+
+    // 0. Popbill Auto Bank Transfer (Shipping Fee Only — 22% Tax has its own dedicated button above)
+    if (payMethod === 'bank_transfer') {
+      await openGenericBankTransferModal({
+        orderType: 'shipping',
+        vaultId,
+        includeTax: false,
+        shippingData: shippingPayload,
+      });
+      return;
+    }
 
     // 1. Danal Card or Phone Payment Integration
     if (payMethod === 'danal_card' || payMethod === 'danal_phone') {
@@ -1294,7 +1363,7 @@ export function render() {
       await requestVaultShippingServer(vaultId, shippingPayload);
 
       if (isSpecialGift) {
-        alert(`🎉 [스페셜 사은품 배송비 ₩${fee.toLocaleString()}원 결제 & 서류 접수 완료]\n\n배송비 결제가 정상 처리되었습니다.\n제세공과금(₩${taxAmount.toLocaleString()}원) 입금 확인 및 신분증 서류 검토 후 즉시 안전하게 발송됩니다!\n\n• 배송비 결제: ₩${fee.toLocaleString()}원 (${methodNames[payMethod] || '포인트'})\n• 세무 입금자: ${depositName}\n• 제세공과금 입금계좌: 카카오뱅크 3333-05-0344911 (럭키픽 이재영)\n• 수령인: ${name} (${phone})\n• 배송지: ${addr} ${detail}`);
+        alert(`🎉 [스페셜 사은품 배송비 ₩${fee.toLocaleString()}원 결제 & 서류 접수 완료]\n\n배송비 결제가 정상 처리되었습니다.\n제세공과금(₩${taxAmount.toLocaleString()}원) 입금 확인 및 신분증 서류 검토 후 즉시 안전하게 발송됩니다!\n\n• 배송비 결제: ₩${fee.toLocaleString()}원 (${methodNames[payMethod] || '포인트'})\n• 세무 입금자: ${depositName}\n• 제세공과금 입금계좌: KB국민은행 466802-04-089465 (이재영)\n• 수령인: ${name} (${phone})\n• 배송지: ${addr} ${detail}`);
       } else {
         alert(`🎉 [배송비 ₩${fee.toLocaleString()}원 ${methodNames[payMethod]} 결제 완료]\n실물 상품 배송 요청이 성공적으로 접수되었습니다!\n\n• 수령인: ${name} (${phone})\n• 배송지: ${addr} ${detail}`);
       }
@@ -1323,9 +1392,23 @@ export function render() {
     if (modal) modal.remove();
   };
 
+  window.__openTaxBankTransfer = async (vaultId) => {
+    await openGenericBankTransferModal({
+      orderType: 'tax',
+      vaultId,
+    });
+  };
+
   window.__executeChargePayment = async (points, amount, method) => {
     try {
       window.__closeChargePayModal();
+      if (method === 'bank_transfer') {
+        await openGenericBankTransferModal({
+          orderType: 'charge',
+          amount: Number(amount),
+        });
+        return;
+      }
       const itemName = `포인트 ${points.toLocaleString()}P 충전`;
       const productId = `points_${points}_${amount}`;
 

@@ -3294,7 +3294,8 @@ async function fulfillBankTransferOrderTx(orderId, matchedTx) {
     });
 
     if (order.orderType === "charge") {
-      const newPoints = currentPoints + Number(order.amount);
+      const creditPoints = Number(order.chargePoints) || Number(order.amount);
+      const newPoints = currentPoints + creditPoints;
       tx.set(userRef, { points: newPoints, updatedAt: now }, { merge: true });
       tx.update(orderRef, {
         status: "completed",
@@ -3306,7 +3307,131 @@ async function fulfillBankTransferOrderTx(orderId, matchedTx) {
         matched: true,
         orderType: "charge",
         chargedAmount: Number(order.amount),
+        creditedPoints: creditPoints,
         newPoints,
+      };
+    }
+
+    if (order.orderType === "shipping") {
+      const existingVault = Array.isArray(userData.vault) ? [...userData.vault] : [];
+      const vIdx = existingVault.findIndex((v) => String(v.id) === String(order.vaultId));
+      if (vIdx === -1) {
+        throw new HttpsError("not-found", "해당 보관함 상품을 찾을 수 없습니다.");
+      }
+      const vItem = { ...existingVault[vIdx] };
+      const sData = order.shippingData || {};
+      const fee = Number(order.fee) || 3000;
+      const isSpecialGift = Boolean(order.isSpecialGift);
+      const taxAmount = Number(order.taxAmount) || 0;
+      const includeTax = Boolean(order.includeTax);
+      const taxStatus = isSpecialGift ? (includeTax ? "verified" : "pending") : "none";
+      const taxDepositName = includeTax
+        ? `${order.depositorCode} (팝빌 자동확인)`
+        : (sData.depositName || sData.name || userData.displayName || "");
+
+      vItem.status = "shipping_requested";
+      vItem.isSpecialGift = isSpecialGift;
+      vItem.taxAmount = taxAmount;
+      vItem.taxStatus = taxStatus;
+      vItem.taxDepositName = taxDepositName;
+      vItem.taxDepositAutoVerified = includeTax;
+      vItem.taxIdCardImage = sData.idCardImage || "";
+      vItem.shippingData = {
+        ...sData,
+        fee,
+        payMethod: "bank_transfer",
+        payMethodName: includeTax ? "계좌이체 (배송비+제세공과금 자동확인)" : "계좌이체 (자동확인)",
+        paymentKey: tidDocId,
+      };
+      existingVault[vIdx] = vItem;
+
+      tx.set(userRef, { vault: existingVault, updatedAt: now }, { merge: true });
+
+      const shippingId = "ship_" + now + "_" + crypto.randomUUID().slice(0, 8);
+      const shippingRecord = {
+        shippingId,
+        productId: vItem.id || order.vaultId,
+        productTitle: vItem.title || vItem.name || order.itemName || "보관함 상품",
+        retailPrice: Number(vItem.retailPrice) || 0,
+        imageUrl: vItem.imageUrl || "",
+        winnerUid: order.uid,
+        winnerName: sData.name || sData.recipientName || userData.displayName || "회원",
+        recipientName: sData.name || sData.recipientName || "",
+        recipientPhone: sData.phone || sData.recipientPhone || "",
+        shippingAddress: (sData.address || "") + (sData.detail ? " " + sData.detail : ""),
+        zipCode: sData.zipCode || "",
+        shippingMemo: sData.memo || "",
+        shippingFee: fee,
+        shippingPayMethod: "bank_transfer",
+        shippingPayTid: matchedTx.tid,
+        isSpecialGift,
+        taxAmount,
+        taxStatus,
+        taxDepositName,
+        taxDepositAutoVerified: includeTax,
+        taxIdCardImage: sData.idCardImage || "",
+        status: "pending",
+        submittedAt: now,
+      };
+      tx.set(db.collection("shipping_infos").doc(shippingId), shippingRecord);
+      tx.update(orderRef, {
+        status: "completed",
+        matchedTid: matchedTx.tid,
+        matchedRemarks: matchedTx.remarksRaw,
+        shippingId,
+        completedAt: now,
+      });
+
+      return {
+        matched: true,
+        orderType: "shipping",
+        shippingId,
+        itemTitle: shippingRecord.productTitle,
+        fee,
+        taxAmount,
+        includeTax,
+        newPoints: currentPoints,
+      };
+    }
+
+    if (order.orderType === "tax") {
+      const existingVault = Array.isArray(userData.vault) ? [...userData.vault] : [];
+      const vIdx = existingVault.findIndex((v) => String(v.id) === String(order.vaultId));
+      if (vIdx !== -1) {
+        existingVault[vIdx] = {
+          ...existingVault[vIdx],
+          taxStatus: "verified",
+          taxDepositName: `${order.depositorCode} (팝빌 자동확인)`,
+          taxDepositAutoVerified: true,
+          taxDepositMatchedTid: matchedTx.tid,
+        };
+        tx.set(userRef, { vault: existingVault, updatedAt: now }, { merge: true });
+      }
+      if (order.shippingId) {
+        const sRef = db.collection("shipping_infos").doc(String(order.shippingId));
+        const sSnap = await tx.get(sRef);
+        if (sSnap.exists) {
+          tx.update(sRef, {
+            taxStatus: "verified",
+            taxDepositName: `${order.depositorCode} (팝빌 자동확인)`,
+            taxDepositAutoVerified: true,
+            taxDepositMatchedTid: matchedTx.tid,
+            updatedAt: now,
+          });
+        }
+      }
+      tx.update(orderRef, {
+        status: "completed",
+        matchedTid: matchedTx.tid,
+        matchedRemarks: matchedTx.remarksRaw,
+        completedAt: now,
+      });
+      return {
+        matched: true,
+        orderType: "tax",
+        vaultId: order.vaultId,
+        itemTitle: order.itemName || "스페셜 사은품",
+        taxAmount: Number(order.amount),
       };
     }
 
@@ -3367,7 +3492,8 @@ exports.createBankTransferOrder = onCall({ region: "asia-northeast3", invoker: "
     throw new HttpsError("unauthenticated", "로그인이 필요합니다.");
   }
   const uid = request.auth.uid;
-  const orderType = request.data?.orderType === "charge" ? "charge" : "product";
+  const rawType = String(request.data?.orderType || "product");
+  const orderType = ["charge", "shipping", "tax", "product"].includes(rawType) ? rawType : "product";
   const cfg = getPopbillBankConfig();
   const now = Date.now();
   const expiresAt = now + 30 * 60 * 1000; // 30 minutes
@@ -3390,8 +3516,78 @@ exports.createBankTransferOrder = onCall({ region: "asia-northeast3", invoker: "
     if (amount < 1000 || amount > 1000000) {
       throw new HttpsError("invalid-argument", "충전 금액은 1,000원 ~ 1,000,000원 사이여야 합니다.");
     }
+    const BONUS_TIERS = { 30000: 32000, 50000: 55000, 100000: 115000 };
+    const creditPoints = BONUS_TIERS[amount] || amount;
     orderDoc.amount = amount;
-    orderDoc.itemName = `럭키픽 포인트 ${amount.toLocaleString()}P 충전`;
+    orderDoc.chargePoints = creditPoints;
+    orderDoc.itemName = `럭키픽 포인트 ${creditPoints.toLocaleString()}P 충전`;
+  } else if (orderType === "shipping") {
+    const vaultId = String(request.data?.vaultId || "").trim();
+    const shippingData = request.data?.shippingData || {};
+    if (!vaultId || !shippingData.name || !shippingData.phone || !shippingData.address) {
+      throw new HttpsError("invalid-argument", "배송지 필수 정보가 누락되었습니다.");
+    }
+    const userSnap = await db.collection("users").doc(uid).get();
+    if (!userSnap.exists) throw new HttpsError("not-found", "회원 정보를 찾을 수 없습니다.");
+    const vault = Array.isArray(userSnap.data().vault) ? userSnap.data().vault : [];
+    const item = vault.find((v) => String(v.id) === vaultId);
+    if (!item) throw new HttpsError("not-found", "해당 보관함 상품을 찾을 수 없습니다.");
+    if (item.status === "shipping_requested" || item.status === "shipped") {
+      throw new HttpsError("failed-precondition", "이미 배송 신청된 상품입니다.");
+    }
+    if (item.status === "converted_to_points") {
+      throw new HttpsError("failed-precondition", "이미 포인트로 전환된 상품입니다.");
+    }
+
+    const isRemote = Boolean(shippingData.isRemote);
+    const fee = isRemote ? 6000 : 3000;
+    const isSpecialGift = (Number(item.retailPrice) > 50000) || Boolean(item.isSpecialGift);
+    const taxAmount = isSpecialGift ? Math.round(Number(item.retailPrice) * 0.22) : 0;
+    const includeTax = isSpecialGift && request.data?.includeTax !== false;
+    const totalTransfer = fee + (includeTax ? taxAmount : 0);
+
+    orderDoc = {
+      ...orderDoc,
+      vaultId,
+      shippingData,
+      fee,
+      isSpecialGift,
+      taxAmount,
+      includeTax,
+      amount: totalTransfer,
+      itemName: includeTax
+        ? `[${item.title || item.name || "스페셜 사은품"}] 배송비 + 제세공과금(22%)`
+        : `[${item.title || item.name || "보관함 상품"}] 택배 배송비`,
+    };
+  } else if (orderType === "tax") {
+    const vaultId = String(request.data?.vaultId || "").trim();
+    if (!vaultId) throw new HttpsError("invalid-argument", "상품 ID가 필요합니다.");
+    const userSnap = await db.collection("users").doc(uid).get();
+    if (!userSnap.exists) throw new HttpsError("not-found", "회원 정보를 찾을 수 없습니다.");
+    const vault = Array.isArray(userSnap.data().vault) ? userSnap.data().vault : [];
+    const item = vault.find((v) => String(v.id) === vaultId);
+    if (!item) throw new HttpsError("not-found", "해당 보관함 상품을 찾을 수 없습니다.");
+    const taxAmount = Math.round(Number(item.retailPrice || 0) * 0.22);
+    if (taxAmount <= 0) throw new HttpsError("failed-precondition", "제세공과금 대상 상품이 아닙니다.");
+
+    // Find matching shipping_infos doc if already submitted
+    let matchedShippingId = "";
+    const shipQ = await db.collection("shipping_infos")
+      .where("winnerUid", "==", uid)
+      .where("productId", "==", item.id || vaultId)
+      .limit(1)
+      .get();
+    if (!shipQ.empty) matchedShippingId = shipQ.docs[0].id;
+
+    orderDoc = {
+      ...orderDoc,
+      vaultId,
+      shippingId: matchedShippingId,
+      isSpecialGift: true,
+      taxAmount,
+      amount: taxAmount,
+      itemName: `[${item.title || item.name || "스페셜 사은품"}] 제세공과금(22%)`,
+    };
   } else {
     const tierId = String(request.data?.tierId || "box_basic");
     const itemId = String(request.data?.itemId || "");

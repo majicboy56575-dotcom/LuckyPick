@@ -388,7 +388,7 @@ function renderShippingTab() {
                       <span>[5만 원 초과 스페셜 사은품] 제세공과금 22% 입금 및 국세청 신분증 서류</span>
                     </div>
                     <span class="text-[11px] font-black px-2.5 py-0.5 rounded-full ${taxStatus === 'verified' ? 'bg-emerald-100 text-emerald-900 border border-emerald-300' : 'bg-amber-200 text-amber-950 border border-amber-400 animate-pulse'}">
-                      ${taxStatus === 'verified' ? '✓ 관리자 서류·입금 승인 완료' : '⏳ 카카오뱅크 입금 및 신분증 대조 필요'}
+                      ${taxStatus === 'verified' ? (req.taxDepositAutoVerified ? '✓ 팝빌 제세공과금 자동입금 확인 완료' : '✓ 관리자 서류·입금 승인 완료') : '⏳ KB국민은행 입금 및 신분증 대조 필요'}
                     </span>
                   </div>
 
@@ -396,7 +396,7 @@ function renderShippingTab() {
                     <div class="bg-white p-3 rounded-xl border border-amber-200">
                       <span class="text-[10px] text-gray-500 font-bold block">제세공과금 (22%)</span>
                       <span class="text-amber-700 font-black text-sm">₩${taxAmount.toLocaleString()}원</span>
-                      <span class="text-[9px] text-gray-400 block mt-0.5 font-sans">카카오뱅크 3333-05-0344911</span>
+                      <span class="text-[9px] text-gray-400 block mt-0.5 font-sans">KB국민은행 466802-04-089465</span>
                     </div>
                     <div class="bg-white p-3 rounded-xl border border-amber-200">
                       <span class="text-[10px] text-gray-500 font-bold block">유저 입력 입금자 성명</span>
@@ -419,7 +419,7 @@ function renderShippingTab() {
 
                   <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-amber-200/60">
                     <p class="text-[11px] text-amber-900/90 leading-tight">
-                      ※ 카카오뱅크 통장 입금 및 신분증 사본의 성명이 일치하는지 확인 후 승인 버튼을 눌러주세요.
+                      ※ KB국민은행(466802-04-089465) 통장 입금 및 신분증 사본을 확인 후 승인 버튼을 눌러주세요.
                     </p>
                     ${taxStatus !== 'verified' ? `
                       <button type="button" onclick="window.__verifyShippingTax('${req.shippingId}')" class="px-4 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black rounded-xl text-xs shadow-md flex items-center gap-1.5 active:scale-95 cursor-pointer">
@@ -1824,7 +1824,7 @@ export function render() {
   };
 
   window.__verifyShippingTax = async (shippingId) => {
-    if (!confirm('카카오뱅크 제세공과금(22%) 입금 및 국세청 신분증 사본 대조가 완료되었습니까?\n\n승인 시 고객 보관함의 상태가 [제세공과금 승인 완료]로 전환되며 출고 준비가 진행됩니다.')) return;
+    if (!confirm('KB국민은행(466802-04-089465) 제세공과금(22%) 입금 및 국세청 신분증 사본 대조가 완료되었습니까?\n\n승인 시 고객 보관함의 상태가 [제세공과금 승인 완료]로 전환되며 출고 준비가 진행됩니다.')) return;
     try {
       await updateShippingRequestStatus(shippingId, 'shipping_requested', null, null, 'verified');
       alert('✓ 제세공과금 입금 및 신분증 서류 승인이 완료되었습니다!\n이제 운송장을 등록하여 상품을 출고하실 수 있습니다.');

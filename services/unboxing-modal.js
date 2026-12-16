@@ -22,8 +22,326 @@ import { getCurrentAuthUser, requireLogin } from './auth.js';
 import { isLocalDev } from '../firebase-config.js';
 import { t, getCurrentLanguage, translateProductName } from '../i18n.js';
 
-// Keep Bank Transfer hidden on production until Popbill production switch is approved
-const ENABLE_BANK_TRANSFER = isLocalDev();
+// Popbill production EasyFinBank approved & live across all payment flows
+const ENABLE_BANK_TRANSFER = true;
+
+export function isBankTransferEnabled() {
+  return ENABLE_BANK_TRANSFER;
+}
+
+const BT_I18N = {
+  ko: {
+    hybridBtn: '{pts}P 적용 · {card}원 계좌이체 (무통장입금)',
+    fullBtn: '₩{price} 계좌이체 (무통장입금)',
+    preparing: '입금 전용 계좌 정보를 준비하고 있습니다...',
+    titleProduct: '계좌이체 (자동 입금확인)',
+    subProduct: '아래 계좌로 입금하시면 자동으로 상품+응모권이 지급됩니다',
+    titleCharge: '포인트 충전 계좌이체 (자동확인)',
+    subCharge: '아래 계좌로 입금하시면 포인트가 자동 충전됩니다',
+    titleShipping: '배송비 계좌이체 (자동확인)',
+    subShipping: '배송비를 입금하시면 자동으로 배송 접수가 완료됩니다',
+    titleTax: '제세공과금(22%) 계좌이체 (자동확인)',
+    subTax: '제세공과금(22%)을 입금하시면 자동으로 승인 처리됩니다',
+    codeWarn: '⚠️ 보내는 분(입금자명)에 아래 코드를 꼭 적어주셔야 자동 확인됩니다!',
+    itemLabel: '결제 항목',
+    bankHolder: '은행 / 예금주',
+    acctNum: '입금 계좌번호',
+    exactAmt: '정확한 입금액',
+    ptsDiscount: '({pts}P 할인 적용)',
+    copy: '복사',
+    copied: '✅ {label} 복사 완료!',
+    codeLabel: '입금자명 코드',
+    copyCode: '코드 복사',
+    statusHint: '입금 완료 후 아래 버튼을 누르시면 즉시 확인됩니다 (15초마다 자동 확인 중)',
+    checking: '입금 내역 확인 중... (최대 10초)',
+    notFoundYet: '아직 입금이 확인되지 않았습니다. 입금 후 10~30초 뒤 다시 눌러주세요.',
+    verifyErr: '입금 확인 중 오류가 발생했습니다.',
+    verifyBtn: '입금 완료 확인하기',
+    closeLater: '닫기 (입금 후 자동으로 처리됩니다)',
+    orderErr: '계좌이체 주문 생성 오류: {msg}',
+    shipOptTitle: '계좌이체 (무통장 자동입금확인)',
+    shipOptBadge: '수수료 0원',
+    shipOptSub: 'KB국민은행 송금 시 실시간 자동 입금확인',
+    chargeOptTitle: '계좌이체 (무통장 자동입금)',
+    chargeOptBadge: '추천',
+    chargeOptSub: 'KB국민은행 송금 · 실시간 자동 충전',
+    taxBtn: '제세공과금 ₩{amt}원 계좌이체하기 (자동확인)',
+    taxBtnShort: '제세공과금 22% 계좌이체 자동확인하기',
+    taxHelper: '위 버튼으로 제세공과금을 이체하신 뒤, 아래에서 배송비 결제 및 배송 접수를 진행하세요.',
+    creditPtsLabel: '적립 포인트',
+    alertChargeOk: '🎉 [계좌이체 포인트 충전 완료]\n₩{added}P 가 즉시 충전되었습니다!\n현재 잔액: ₩{newPts}P',
+    alertShipOk: '🎉 [배송비 계좌이체 자동확인 완료]\n\n• 상품: {title}\n• 결제 배송비: ₩{fee}원\n\n입금이 자동 확인되어 배송 요청이 정상 접수되었습니다!',
+    alertTaxOk: '🎉 [제세공과금(22%) 계좌이체 자동확인 완료]\n\n• 상품: {title}\n• 납부 세액: ₩{tax}원\n\n제세공과금 입금이 자동 승인되었습니다. 곧 안전하게 발송됩니다!',
+  },
+  en: {
+    hybridBtn: 'Bank Transfer ₩{card} (Use {pts}P)',
+    fullBtn: 'Bank Transfer ₩{price} (Auto-Confirm)',
+    preparing: 'Preparing dedicated bank transfer details...',
+    titleProduct: 'Bank Transfer (Auto-Confirm)',
+    subProduct: 'Transfer below to receive your item + raffle tickets automatically',
+    titleCharge: 'Point Recharge Transfer (Auto)',
+    subCharge: 'Points will be credited automatically once transferred',
+    titleShipping: 'Shipping Fee Transfer (Auto)',
+    subShipping: 'Shipping request completes automatically once transferred',
+    titleTax: 'Prize Tax (22%) Transfer (Auto)',
+    subTax: '22% prize tax will be approved automatically once transferred',
+    codeWarn: '⚠️ Enter this exact code as the Sender Name / Memo for instant auto-confirm!',
+    itemLabel: 'Item',
+    bankHolder: 'Bank / Holder',
+    acctNum: 'Account Number',
+    exactAmt: 'Exact Amount',
+    ptsDiscount: '({pts}P applied)',
+    copy: 'Copy',
+    copied: '✅ {label} copied!',
+    codeLabel: 'Sender Code',
+    copyCode: 'Copy Code',
+    statusHint: 'Tap below after transferring (auto-checking every 15s)',
+    checking: 'Checking deposit... (up to 10s)',
+    notFoundYet: 'Deposit not detected yet. Please retry 10–30 seconds after sending.',
+    verifyErr: 'Error verifying deposit.',
+    verifyBtn: 'Confirm My Transfer',
+    closeLater: 'Close (auto-processes after deposit)',
+    orderErr: 'Bank transfer order error: {msg}',
+    shipOptTitle: 'Bank Transfer (Auto-Confirm)',
+    shipOptBadge: '0% Fee',
+    shipOptSub: 'KB Kookmin Bank · Real-time auto confirmation',
+    chargeOptTitle: 'Bank Transfer (Auto-Confirm)',
+    chargeOptBadge: 'Recommended',
+    chargeOptSub: 'KB Kookmin Bank · Instant auto recharge',
+    taxBtn: 'Transfer 22% Tax ₩{amt} (Auto-Confirm)',
+    taxBtnShort: 'Transfer 22% Tax (Auto-Confirm)',
+    taxHelper: 'Transfer the 22% tax above, then select a shipping fee method below.',
+    creditPtsLabel: 'Points Credited',
+    alertChargeOk: '🎉 [Bank Transfer Recharge Complete]\n+₩{added}P has been credited!\nBalance: ₩{newPts}P',
+    alertShipOk: '🎉 [Shipping Fee Confirmed]\n\n• Item: {title}\n• Fee: ₩{fee}\n\nYour shipping request has been submitted!',
+    alertTaxOk: '🎉 [22% Prize Tax Confirmed]\n\n• Item: {title}\n• Tax Paid: ₩{tax}\n\nYour prize tax is approved and shipment is being prepared!',
+  },
+  vi: {
+    hybridBtn: 'Chuyển khoản ₩{card} (Dùng {pts}P)',
+    fullBtn: 'Chuyển khoản ₩{price} (Tự động xác nhận)',
+    preparing: 'Đang chuẩn bị thông tin tài khoản chuyển khoản...',
+    titleProduct: 'Chuyển khoản ngân hàng (Tự động)',
+    subProduct: 'Chuyển khoản bên dưới để nhận sản phẩm + vé bốc thăm tự động',
+    titleCharge: 'Nạp điểm qua chuyển khoản (Tự động)',
+    subCharge: 'Điểm sẽ được cộng tự động ngay sau khi chuyển khoản',
+    titleShipping: 'Chuyển khoản phí vận chuyển (Tự động)',
+    subShipping: 'Yêu cầu giao hàng sẽ hoàn tất tự động sau khi chuyển khoản',
+    titleTax: 'Chuyển khoản thuế giải thưởng 22% (Tự động)',
+    subTax: 'Thuế 22% sẽ được xác nhận tự động ngay sau khi chuyển khoản',
+    codeWarn: '⚠️ Bắt buộc ghi đúng mã dưới đây vào tên người gửi (Nội dung) để xác nhận tự động!',
+    itemLabel: 'Mục thanh toán',
+    bankHolder: 'Ngân hàng / Chủ TK',
+    acctNum: 'Số tài khoản',
+    exactAmt: 'Số tiền chính xác',
+    ptsDiscount: '(Đã giảm {pts}P)',
+    copy: 'Sao chép',
+    copied: '✅ Đã sao chép {label}!',
+    codeLabel: 'Mã người gửi',
+    copyCode: 'Chép mã',
+    statusHint: 'Sau khi chuyển khoản, bấm nút dưới để xác nhận ngay (tự kiểm tra mỗi 15 giây)',
+    checking: 'Đang kiểm tra giao dịch... (tối đa 10 giây)',
+    notFoundYet: 'Chưa thấy giao dịch. Vui lòng thử lại sau 10–30 giây.',
+    verifyErr: 'Lỗi khi kiểm tra giao dịch.',
+    verifyBtn: 'Xác nhận đã chuyển khoản',
+    closeLater: 'Đóng (hệ thống tự xử lý sau khi nhận tiền)',
+    orderErr: 'Lỗi tạo đơn chuyển khoản: {msg}',
+    shipOptTitle: 'Chuyển khoản ngân hàng (Tự động)',
+    shipOptBadge: 'Phí 0₩',
+    shipOptSub: 'KB Kookmin Bank · Xác nhận tự động tức thì',
+    chargeOptTitle: 'Chuyển khoản ngân hàng (Tự động)',
+    chargeOptBadge: 'Khuyên dùng',
+    chargeOptSub: 'KB Kookmin Bank · Nạp điểm tự động tức thì',
+    taxBtn: 'Chuyển khoản thuế 22% ₩{amt} (Tự động)',
+    taxBtnShort: 'Chuyển khoản thuế 22% (Tự động)',
+    taxHelper: 'Chuyển thuế 22% bằng nút trên, sau đó chọn cách thanh toán phí ship bên dưới.',
+    creditPtsLabel: 'Điểm nhận được',
+    alertChargeOk: '🎉 [Nạp điểm thành công]\nĐã cộng +₩{added}P!\nSố dư hiện tại: ₩{newPts}P',
+    alertShipOk: '🎉 [Đã xác nhận phí vận chuyển]\n\n• Sản phẩm: {title}\n• Phí ship: ₩{fee}\n\nYêu cầu giao hàng đã được tiếp nhận!',
+    alertTaxOk: '🎉 [Đã xác nhận thuế 22%]\n\n• Sản phẩm: {title}\n• Thuế đã nộp: ₩{tax}\n\nThuế đã được duyệt tự động, sản phẩm sẽ sớm được gửi đi!',
+  },
+  th: {
+    hybridBtn: 'โอนเงินธนาคาร ₩{card} (ใช้พอยต์ {pts}P)',
+    fullBtn: 'โอนเงินธนาคาร ₩{price} (ยืนยันอัตโนมัติ)',
+    preparing: 'กำลังเตรียมข้อมูลบัญชีโอนเงิน...',
+    titleProduct: 'โอนเงินธนาคาร (ตรวจสอบอัตโนมัติ)',
+    subProduct: 'โอนเงินตามข้อมูลด้านล่างเพื่อรับสินค้า + ตั๋วลุ้นรางวัลอัตโนมัติ',
+    titleCharge: 'โอนเงินเติมพอยต์ (อัตโนมัติ)',
+    subCharge: 'พอยต์จะเข้าบัญชีอัตโนมัติทันทีหลังโอนเงิน',
+    titleShipping: 'โอนค่าจัดส่ง (อัตโนมัติ)',
+    subShipping: 'ระบบจะยืนยันคำขอจัดส่งอัตโนมัติทันทีหลังโอนเงิน',
+    titleTax: 'โอนภาษีรางวัล 22% (อัตโนมัติ)',
+    subTax: 'ระบบจะอนุมัติภาษี 22% อัตโนมัติทันทีหลังโอนเงิน',
+    codeWarn: '⚠️ กรุณาระบุรหัสนี้ในช่องชื่อผู้โอน (Memo/Sender) เพื่อยืนยันอัตโนมัติ!',
+    itemLabel: 'รายการชำระเงิน',
+    bankHolder: 'ธนาคาร / ชื่อบัญชี',
+    acctNum: 'เลขที่บัญชี',
+    exactAmt: 'ยอดโอนที่ถูกต้อง',
+    ptsDiscount: '(ใช้ส่วนลด {pts}P)',
+    copy: 'คัดลอก',
+    copied: '✅ คัดลอก {label} แล้ว!',
+    codeLabel: 'รหัสผู้โอน',
+    copyCode: 'คัดลอกรหัส',
+    statusHint: 'หลังโอนเงิน กดปุ่มด้านล่างเพื่อยืนยันทันที (ตรวจสอบอัตโนมัติทุก 15 วิ)',
+    checking: 'กำลังตรวจสอบยอดโอน... (สูงสุด 10 วิ)',
+    notFoundYet: 'ยังไม่พบยอดโอน กรุณากดลองใหม่อีกครั้งใน 10–30 วินาที',
+    verifyErr: 'เกิดข้อผิดพลาดในการตรวจสอบยอดโอน',
+    verifyBtn: 'ยืนยันการโอนเงิน',
+    closeLater: 'ปิด (ระบบจะดำเนินการอัตโนมัติหลังรับยอด)',
+    orderErr: 'สร้างคำสั่งโอนเงินไม่สำเร็จ: {msg}',
+    shipOptTitle: 'โอนเงินธนาคาร (ยืนยันอัตโนมัติ)',
+    shipOptBadge: 'ฟรีค่าธรรมเนียม',
+    shipOptSub: 'KB Kookmin Bank · ตรวจสอบยอดอัตโนมัติทันที',
+    chargeOptTitle: 'โอนเงินธนาคาร (ยืนยันอัตโนมัติ)',
+    chargeOptBadge: 'แนะนำ',
+    chargeOptSub: 'KB Kookmin Bank · เติมพอยต์อัตโนมัติทันที',
+    taxBtn: 'โอนภาษี 22% ₩{amt} (ยืนยันอัตโนมัติ)',
+    taxBtnShort: 'โอนภาษี 22% (ยืนยันอัตโนมัติ)',
+    taxHelper: 'โอนภาษี 22% ด้วยปุ่มด้านบน แล้วเลือกวิธีชำระค่าจัดส่งด้านล่าง',
+    creditPtsLabel: 'พอยต์ที่ได้รับ',
+    alertChargeOk: '🎉 [เติมพอยต์สำเร็จ]\nได้รับ +₩{added}P แล้ว!\nยอดคงเหลือ: ₩{newPts}P',
+    alertShipOk: '🎉 [ยืนยันค่าจัดส่งสำเร็จ]\n\n• สินค้า: {title}\n• ค่าจัดส่ง: ₩{fee}\n\nรับคำขอจัดส่งเรียบร้อยแล้ว!',
+    alertTaxOk: '🎉 [ยืนยันภาษี 22% สำเร็จ]\n\n• สินค้า: {title}\n• ยอดภาษี: ₩{tax}\n\nอนุมัติภาษีอัตโนมัติแล้ว กำลังเตรียมจัดส่ง!',
+  },
+  es: {
+    hybridBtn: 'Transferencia ₩{card} (Usar {pts}P)',
+    fullBtn: 'Transferencia ₩{price} (Auto)',
+    preparing: 'Preparando datos de transferencia bancaria...',
+    titleProduct: 'Transferencia Bancaria (Automática)',
+    subProduct: 'Transfiere abajo para recibir tu producto + boletos automáticamente',
+    titleCharge: 'Recarga por Transferencia (Automática)',
+    subCharge: 'Los puntos se acreditarán automáticamente al transferir',
+    titleShipping: 'Envío por Transferencia (Automática)',
+    subShipping: 'El envío se confirmará automáticamente al transferir',
+    titleTax: 'Impuesto 22% por Transferencia (Automática)',
+    subTax: 'El impuesto del 22% se aprobará automáticamente al transferir',
+    codeWarn: '⚠️ ¡Escribe este código exacto como Nombre del Remitente para confirmación automática!',
+    itemLabel: 'Concepto',
+    bankHolder: 'Banco / Titular',
+    acctNum: 'Número de cuenta',
+    exactAmt: 'Monto exacto',
+    ptsDiscount: '({pts}P aplicados)',
+    copy: 'Copiar',
+    copied: '✅ ¡{label} copiado!',
+    codeLabel: 'Código remitente',
+    copyCode: 'Copiar código',
+    statusHint: 'Pulsa abajo tras transferir (verificación automática cada 15s)',
+    checking: 'Verificando depósito... (máx. 10s)',
+    notFoundYet: 'Aún no se detecta el depósito. Reintenta en 10–30 segundos.',
+    verifyErr: 'Error al verificar el depósito.',
+    verifyBtn: 'Confirmar mi transferencia',
+    closeLater: 'Cerrar (se procesa automáticamente)',
+    orderErr: 'Error de transferencia: {msg}',
+    shipOptTitle: 'Transferencia Bancaria (Auto)',
+    shipOptBadge: 'Sin comisión',
+    shipOptSub: 'KB Kookmin Bank · Confirmación automática en vivo',
+    chargeOptTitle: 'Transferencia Bancaria (Auto)',
+    chargeOptBadge: 'Recomendado',
+    chargeOptSub: 'KB Kookmin Bank · Recarga automática al instante',
+    taxBtn: 'Transferir impuesto 22% ₩{amt} (Auto)',
+    taxBtnShort: 'Transferir impuesto 22% (Auto)',
+    taxHelper: 'Transfiere el impuesto arriba y luego elige cómo pagar el envío abajo.',
+    creditPtsLabel: 'Puntos acreditados',
+    alertChargeOk: '🎉 [Recarga completada]\n¡Se acreditaron +₩{added}P!\nSaldo: ₩{newPts}P',
+    alertShipOk: '🎉 [Envío confirmado]\n\n• Producto: {title}\n• Envío: ₩{fee}\n\n¡Solicitud de envío registrada!',
+    alertTaxOk: '🎉 [Impuesto 22% confirmado]\n\n• Producto: {title}\n• Impuesto: ₩{tax}\n\n¡Aprobado automáticamente! Preparando envío.',
+  },
+  ru: {
+    hybridBtn: 'Перевод ₩{card} (Списать {pts}P)',
+    fullBtn: 'Банковский перевод ₩{price} (Авто)',
+    preparing: 'Подготовка реквизитов для перевода...',
+    titleProduct: 'Банковский перевод (Автоподтверждение)',
+    subProduct: 'Переведите сумму ниже — товар и билеты начислятся автоматически',
+    titleCharge: 'Пополнение переводом (Авто)',
+    subCharge: 'Баллы зачислятся автоматически после перевода',
+    titleShipping: 'Оплата доставки переводом (Авто)',
+    subShipping: 'Заявка на доставку оформится автоматически после перевода',
+    titleTax: 'Налог 22% переводом (Авто)',
+    subTax: 'Налог 22% подтвердится автоматически после перевода',
+    codeWarn: '⚠️ Обязательно укажите этот код в поле имени отправителя для автоподтверждения!',
+    itemLabel: 'Оплата',
+    bankHolder: 'Банк / Получатель',
+    acctNum: 'Номер счета',
+    exactAmt: 'Точная сумма',
+    ptsDiscount: '(Скидка {pts}P)',
+    copy: 'Копировать',
+    copied: '✅ {label} скопировано!',
+    codeLabel: 'Код отправителя',
+    copyCode: 'Копировать код',
+    statusHint: 'Нажмите ниже после перевода (автопроверка каждые 15 сек)',
+    checking: 'Проверка перевода... (до 10 сек)',
+    notFoundYet: 'Перевод ещё не найден. Повторите через 10–30 секунд.',
+    verifyErr: 'Ошибка проверки перевода.',
+    verifyBtn: 'Подтвердить перевод',
+    closeLater: 'Закрыть (обработается автоматически)',
+    orderErr: 'Ошибка создания перевода: {msg}',
+    shipOptTitle: 'Банковский перевод (Авто)',
+    shipOptBadge: 'Комиссия 0%',
+    shipOptSub: 'KB Kookmin Bank · Мгновенная автопроверка',
+    chargeOptTitle: 'Банковский перевод (Авто)',
+    chargeOptBadge: 'Рекомендуем',
+    chargeOptSub: 'KB Kookmin Bank · Автоматическое зачисление',
+    taxBtn: 'Оплатить налог 22% ₩{amt} (Авто)',
+    taxBtnShort: 'Оплатить налог 22% (Авто)',
+    taxHelper: 'Оплатите налог кнопкой выше, затем выберите оплату доставки ниже.',
+    creditPtsLabel: 'Будет начислено',
+    alertChargeOk: '🎉 [Пополнение выполнено]\nНачислено +₩{added}P!\nБаланс: ₩{newPts}P',
+    alertShipOk: '🎉 [Доставка оплачена]\n\n• Товар: {title}\n• Доставка: ₩{fee}\n\nЗаявка на доставку принята!',
+    alertTaxOk: '🎉 [Налог 22% подтверждён]\n\n• Товар: {title}\n• Налог: ₩{tax}\n\nНалог одобрен автоматически, готовим отправку!',
+  },
+  id: {
+    hybridBtn: 'Transfer Bank ₩{card} (Pakai {pts}P)',
+    fullBtn: 'Transfer Bank ₩{price} (Otomatis)',
+    preparing: 'Menyiapkan detail rekening transfer...',
+    titleProduct: 'Transfer Bank (Konfirmasi Otomatis)',
+    subProduct: 'Transfer di bawah untuk menerima produk + tiket otomatis',
+    titleCharge: 'Isi Poin Transfer Bank (Otomatis)',
+    subCharge: 'Poin akan masuk otomatis setelah transfer',
+    titleShipping: 'Transfer Ongkir (Otomatis)',
+    subShipping: 'Permintaan pengiriman diproses otomatis setelah transfer',
+    titleTax: 'Transfer Pajak 22% (Otomatis)',
+    subTax: 'Pajak hadiah 22% disetujui otomatis setelah transfer',
+    codeWarn: '⚠️ Wajib masukkan kode ini pada Nama Pengirim/Catatan untuk konfirmasi otomatis!',
+    itemLabel: 'Item',
+    bankHolder: 'Bank / Pemilik',
+    acctNum: 'Nomor Rekening',
+    exactAmt: 'Jumlah Tepat',
+    ptsDiscount: '(Potongan {pts}P)',
+    copy: 'Salin',
+    copied: '✅ {label} disalin!',
+    codeLabel: 'Kode Pengirim',
+    copyCode: 'Salin Kode',
+    statusHint: 'Klik tombol di bawah setelah transfer (cek otomatis tiap 15 dtk)',
+    checking: 'Memeriksa transfer... (maks 10 dtk)',
+    notFoundYet: 'Transfer belum terdeteksi. Coba lagi 10–30 detik kemudian.',
+    verifyErr: 'Gagal memeriksa transfer.',
+    verifyBtn: 'Konfirmasi Transfer Saya',
+    closeLater: 'Tutup (diproses otomatis setelah masuk)',
+    orderErr: 'Gagal membuat pesanan transfer: {msg}',
+    shipOptTitle: 'Transfer Bank (Otomatis)',
+    shipOptBadge: 'Biaya 0₩',
+    shipOptSub: 'KB Kookmin Bank · Konfirmasi otomatis real-time',
+    chargeOptTitle: 'Transfer Bank (Otomatis)',
+    chargeOptBadge: 'Disarankan',
+    chargeOptSub: 'KB Kookmin Bank · Isi poin otomatis seketika',
+    taxBtn: 'Transfer Pajak 22% ₩{amt} (Otomatis)',
+    taxBtnShort: 'Transfer Pajak 22% (Otomatis)',
+    taxHelper: 'Transfer pajak 22% di atas, lalu pilih metode pembayaran ongkir di bawah.',
+    creditPtsLabel: 'Poin Diterima',
+    alertChargeOk: '🎉 [Isi Poin Berhasil]\n+₩{added}P telah ditambahkan!\nSaldo: ₩{newPts}P',
+    alertShipOk: '🎉 [Ongkir Terkonfirmasi]\n\n• Produk: {title}\n• Ongkir: ₩{fee}\n\nPermintaan pengiriman berhasil diproses!',
+    alertTaxOk: '🎉 [Pajak 22% Terkonfirmasi]\n\n• Produk: {title}\n• Pajak: ₩{tax}\n\nDisetujui otomatis! Pengiriman sedang disiapkan.',
+  },
+};
+
+export function btT(key, vars = {}) {
+  const lang = getCurrentLanguage();
+  const dict = BT_I18N[lang] || BT_I18N.en;
+  let str = dict[key] || BT_I18N.en[key] || BT_I18N.ko[key] || key;
+  Object.keys(vars).forEach((k) => {
+    str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), String(vars[k]));
+  });
+  return str;
+}
 
 function locTierName(tier) {
   const key = `tier_${tier?.id}_name`;
@@ -170,13 +488,7 @@ export function openProductPurchaseModal(itemId, tierId) {
             ` : currentPts > 0 ? (() => {
               const ptsToUse = Math.min(currentPts, Math.max(0, price - 100));
               const cardRemainder = Math.max(100, price - ptsToUse);
-              const lang = getCurrentLanguage();
-              const bankHybridLabel =
-                lang === 'th'
-                  ? `โอนเงินธนาคาร ₩${cardRemainder.toLocaleString()} (ใช้พอยต์ ${ptsToUse.toLocaleString()}P)`
-                  : lang !== 'ko'
-                  ? `Bank Transfer ₩${cardRemainder.toLocaleString()} (Use ${ptsToUse.toLocaleString()}P)`
-                  : `${ptsToUse.toLocaleString()}P 적용 · ${cardRemainder.toLocaleString()}원 계좌이체 (무통장입금)`;
+              const bankHybridLabel = btT('hybridBtn', { pts: ptsToUse.toLocaleString(), card: cardRemainder.toLocaleString() });
               return `
                 <button onclick="window.__processDirectPayment('${tier.id}', ${cardRemainder}, 'danal_card', '${item.id}', ${ptsToUse})" class="w-full py-3 sm:py-3.5 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black rounded-2xl shadow-lg shadow-amber-500/20 active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs sm:text-sm">
                   <span class="material-symbols-outlined text-lg sm:text-xl">credit_card</span>
@@ -196,7 +508,7 @@ export function openProductPurchaseModal(itemId, tierId) {
               ${ENABLE_BANK_TRANSFER ? `
               <button onclick="window.__openBankTransferCheckout('${tier.id}', '${item.id}', 0)" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-2xl shadow-md active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs sm:text-sm">
                 <span class="material-symbols-outlined text-base sm:text-lg">account_balance</span>
-                <span>${getCurrentLanguage() === 'th' ? `โอนเงินธนาคาร ₩${price.toLocaleString()}` : getCurrentLanguage() !== 'ko' ? `Bank Transfer ₩${price.toLocaleString()}` : `₩${price.toLocaleString()} 계좌이체 (무통장입금)`}</span>
+                <span>${btT('fullBtn', { price: price.toLocaleString() })}</span>
               </button>
               ` : ''}
             `}
@@ -492,6 +804,8 @@ window.__switchModalProduct = (itemId, tierId) => {
 // ============================================
 let bankTransferAutoTimer = null;
 
+let bankTransferOnSuccess = null;
+
 function stopBankTransferTimer() {
   if (bankTransferAutoTimer) {
     clearInterval(bankTransferAutoTimer);
@@ -501,6 +815,7 @@ function stopBankTransferTimer() {
 
 window.__closeBankTransferModal = () => {
   stopBankTransferTimer();
+  bankTransferOnSuccess = null;
   const modal = document.getElementById('bank-transfer-modal');
   if (modal) modal.remove();
 };
@@ -510,7 +825,7 @@ window.__copyBankText = (text, label = '') => {
     navigator.clipboard.writeText(String(text)).then(() => {
       const toast = document.getElementById('bank-copy-toast');
       if (toast) {
-        toast.textContent = `✅ ${label || text} 복사 완료!`;
+        toast.textContent = btT('copied', { label: label || text });
         toast.classList.remove('hidden');
         setTimeout(() => toast.classList.add('hidden'), 1800);
       }
@@ -523,12 +838,41 @@ window.__verifyBankTransfer = async (orderId, isAuto = false) => {
   const statusEl = document.getElementById('bank-verify-status');
   if (!isAuto && btn) {
     btn.disabled = true;
-    btn.innerHTML = `<span class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span><span>입금 내역 확인 중... (최대 10초)</span>`;
+    btn.innerHTML = `<span class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span><span>${btT('checking')}</span>`;
   }
   try {
     const res = await verifyBankTransferOrderServer(orderId);
     if (res && res.matched) {
+      const cb = bankTransferOnSuccess;
       window.__closeBankTransferModal();
+      if (typeof cb === 'function') {
+        cb(res);
+        return;
+      }
+      if (res.orderType === 'charge') {
+        const added = Number(res.creditedPoints || res.chargedAmount || 0);
+        const newPts = Number(res.newPoints || 0);
+        alert(btT('alertChargeOk', { added: added.toLocaleString(), newPts: newPts.toLocaleString() }));
+        window.dispatchEvent(new CustomEvent('firestoreDataChanged'));
+        if (window.__switchProfileTab) window.__switchProfileTab('vault');
+        const ptsHeader = document.querySelector('#profile-points-display, .font-black.text-2xl.text-amber-300');
+        if (ptsHeader) ptsHeader.textContent = `₩${newPts.toLocaleString()} P`;
+        return;
+      }
+      if (res.orderType === 'shipping') {
+        const feeTxt = Number(res.fee || 3000).toLocaleString();
+        alert(btT('alertShipOk', { title: res.itemTitle || 'Item', fee: feeTxt }));
+        if (window.__closeSingleShipModal) window.__closeSingleShipModal();
+        window.dispatchEvent(new CustomEvent('firestoreDataChanged'));
+        if (window.__switchProfileTab) window.__switchProfileTab('vault');
+        return;
+      }
+      if (res.orderType === 'tax') {
+        alert(btT('alertTaxOk', { title: res.itemTitle || 'Special Gift', tax: Number(res.taxAmount || 0).toLocaleString() }));
+        window.dispatchEvent(new CustomEvent('firestoreDataChanged'));
+        if (window.__switchProfileTab) window.__switchProfileTab('vault');
+        return;
+      }
       const item = res.item || { title: '구매 상품', name: '구매 상품', retailPrice: 5000, imageUrl: 'assets/products/phonestand_metal.jpg' };
       const earned = res.earnedTickets || 2;
       const totalTickets = res.newTickets ?? getAvailableGoldenTicketsCount();
@@ -536,23 +880,23 @@ window.__verifyBankTransfer = async (orderId, isAuto = false) => {
       return;
     }
     if (!isAuto && statusEl) {
-      statusEl.textContent = res?.message || '아직 입금이 확인되지 않았습니다. 입금 후 10~30초 뒤 다시 눌러주세요.';
+      statusEl.textContent = res?.message || btT('notFoundYet');
       statusEl.className = 'text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-center';
     }
   } catch (err) {
     if (!isAuto && statusEl) {
-      statusEl.textContent = err?.message || '입금 확인 중 오류가 발생했습니다.';
+      statusEl.textContent = err?.message || btT('verifyErr');
       statusEl.className = 'text-[11px] font-bold text-red-700 bg-red-50 border border-red-200 rounded-xl p-2.5 text-center';
     }
   } finally {
     if (!isAuto && btn) {
       btn.disabled = false;
-      btn.innerHTML = `<span class="material-symbols-outlined text-lg">check_circle</span><span>입금 완료 확인하기</span>`;
+      btn.innerHTML = `<span class="material-symbols-outlined text-lg">check_circle</span><span>${btT('verifyBtn')}</span>`;
     }
   }
 };
 
-window.__openBankTransferCheckout = async (tierId, itemId, pointsToUse = 0) => {
+export async function openGenericBankTransferModal(payload, options = {}) {
   if (!requireLogin()) return;
   const confirmModal = document.getElementById('purchase-confirm-modal');
   if (confirmModal) confirmModal.remove();
@@ -561,32 +905,35 @@ window.__openBankTransferCheckout = async (tierId, itemId, pointsToUse = 0) => {
   const existing = document.getElementById('bank-transfer-modal');
   if (existing) existing.remove();
   document.body.insertAdjacentHTML('beforeend', `
-    <div class="fixed inset-0 z-[110] flex items-center justify-center p-4 modal-backdrop" id="bank-transfer-modal">
+    <div class="fixed inset-0 z-[120] flex items-center justify-center p-4 modal-backdrop" id="bank-transfer-modal">
       <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-8 text-center">
         <div class="w-10 h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-        <p class="font-bold text-sm text-gray-800">입금 전용 계좌 정보를 준비하고 있습니다...</p>
+        <p class="font-bold text-sm text-gray-800">${btT('preparing')}</p>
       </div>
     </div>
   `);
 
   try {
-    const order = await createBankTransferOrderServer({
-      orderType: 'product',
-      tierId,
-      itemId,
-      pointsToUse: Number(pointsToUse) || 0,
-    });
+    bankTransferOnSuccess = typeof options.onSuccess === 'function' ? options.onSuccess : null;
+    const order = await createBankTransferOrderServer(payload);
 
-    const lang = getCurrentLanguage();
-    const isTh = lang === 'th';
-    const isEn = lang !== 'ko' && lang !== 'th';
-    const titleTxt = isTh ? 'โอนเงินธนาคาร (ตรวจสอบอัตโนมัติ)' : isEn ? 'Bank Transfer (Auto-Confirm)' : '계좌이체 (자동 입금확인)';
-    const subTxt = isTh ? 'โอนเงินตามข้อมูลด้านล่างแล้วกดยืนยัน' : isEn ? 'Transfer the exact amount with the code below' : '아래 계좌로 입금하시면 자동으로 상품+응모권이 지급됩니다';
-    const codeWarnTxt = isTh
-      ? '⚠️ กรุณาระบุรหัสนี้ในช่องชื่อผู้โอน (Memo/Sender) เพื่อยืนยันอัตโนมัติ!'
-      : isEn
-      ? '⚠️ Please enter this exact code as the Sender Name / Memo!'
-      : '⚠️ 보내는 분(입금자명)에 아래 코드를 꼭 적어주셔야 자동 확인됩니다!';
+    const titleTxt = options.title || (
+      order.orderType === 'charge' ? btT('titleCharge')
+      : order.orderType === 'shipping' ? btT('titleShipping')
+      : order.orderType === 'tax' ? btT('titleTax')
+      : btT('titleProduct')
+    );
+    const subTxt = options.subtitle || (
+      order.orderType === 'charge' ? btT('subCharge')
+      : order.orderType === 'shipping' ? btT('subShipping')
+      : order.orderType === 'tax' ? btT('subTax')
+      : btT('subProduct')
+    );
+    const codeWarnTxt = btT('codeWarn');
+
+    const amountLabel = order.pointsToUse > 0
+      ? `${btT('exactAmt')} ${btT('ptsDiscount', { pts: order.pointsToUse.toLocaleString() })}`
+      : btT('exactAmt');
 
     const modalEl = document.getElementById('bank-transfer-modal');
     if (!modalEl) return;
@@ -609,28 +956,35 @@ window.__openBankTransferCheckout = async (tierId, itemId, pointsToUse = 0) => {
         <div class="p-5 space-y-3.5 overflow-y-auto flex-1">
           <div id="bank-copy-toast" class="hidden text-center text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl py-1.5"></div>
 
+          ${order.itemName ? `
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl px-3.5 py-2.5 text-xs flex items-center justify-between gap-2">
+            <span class="text-emerald-800 font-bold shrink-0">${btT('itemLabel')}</span>
+            <span class="font-black text-emerald-950 truncate">${order.itemName}</span>
+          </div>
+          ` : ''}
+
           <!-- Bank Account Card -->
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5 text-xs">
             <div class="flex justify-between items-center">
-              <span class="text-gray-500 font-semibold">은행 / 예금주</span>
+              <span class="text-gray-500 font-semibold">${btT('bankHolder')}</span>
               <span class="font-black text-gray-900">${order.bank.bankName} · ${order.bank.accountHolder}</span>
             </div>
             <div class="flex justify-between items-center gap-2 pt-2 border-t border-slate-200">
               <div>
-                <span class="text-[10px] text-gray-400 block">입금 계좌번호</span>
+                <span class="text-[10px] text-gray-400 block">${btT('acctNum')}</span>
                 <span class="font-mono font-black text-base text-gray-900">${order.bank.accountNumber}</span>
               </div>
-              <button type="button" onclick="window.__copyBankText('${order.bank.accountNumberRaw}', '계좌번호')" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-[11px] cursor-pointer active:scale-95">
-                복사
+              <button type="button" onclick="window.__copyBankText('${order.bank.accountNumberRaw}', '${btT('acctNum')}')" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-[11px] cursor-pointer active:scale-95">
+                ${btT('copy')}
               </button>
             </div>
             <div class="flex justify-between items-center gap-2 pt-2 border-t border-slate-200">
               <div>
-                <span class="text-[10px] text-gray-400 block">정확한 입금액 ${order.pointsToUse > 0 ? `(${order.pointsToUse.toLocaleString()}P 할인 적용)` : ''}</span>
-                <span class="font-mono font-black text-lg text-emerald-700">₩${Number(order.amount).toLocaleString()}원</span>
+                <span class="text-[10px] text-gray-400 block">${amountLabel}</span>
+                <span class="font-mono font-black text-lg text-emerald-700">₩${Number(order.amount).toLocaleString()}${t('wonUnit')}</span>
               </div>
-              <button type="button" onclick="window.__copyBankText('${order.amount}', '입금액')" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold rounded-xl text-[11px] cursor-pointer active:scale-95">
-                복사
+              <button type="button" onclick="window.__copyBankText('${order.amount}', '${btT('exactAmt')}')" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold rounded-xl text-[11px] cursor-pointer active:scale-95">
+                ${btT('copy')}
               </button>
             </div>
           </div>
@@ -640,27 +994,27 @@ window.__openBankTransferCheckout = async (tierId, itemId, pointsToUse = 0) => {
             <p class="text-[11px] font-extrabold text-amber-950 leading-snug">${codeWarnTxt}</p>
             <div class="flex items-center justify-between bg-white border border-amber-300 rounded-xl px-3.5 py-2.5">
               <div>
-                <span class="text-[10px] text-amber-700 font-bold block">입금자명 코드</span>
+                <span class="text-[10px] text-amber-700 font-bold block">${btT('codeLabel')}</span>
                 <span class="font-mono font-black text-xl text-slate-900 tracking-wider">${order.depositorCode}</span>
               </div>
-              <button type="button" onclick="window.__copyBankText('${order.depositorCode}', '입금자명 코드')" class="px-3.5 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs cursor-pointer active:scale-95">
-                코드 복사
+              <button type="button" onclick="window.__copyBankText('${order.depositorCode}', '${btT('codeLabel')}')" class="px-3.5 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs cursor-pointer active:scale-95">
+                ${btT('copyCode')}
               </button>
             </div>
           </div>
 
           <div id="bank-verify-status" class="text-[11px] text-gray-500 text-center">
-            입금 완료 후 아래 버튼을 누르시면 즉시 확인됩니다 (15초마다 자동 확인 중)
+            ${btT('statusHint')}
           </div>
         </div>
 
         <div class="px-5 py-3.5 bg-white border-t border-slate-100 shrink-0 space-y-2">
           <button id="bank-verify-btn" type="button" onclick="window.__verifyBankTransfer('${order.orderId}', false)" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black rounded-2xl shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2 text-sm cursor-pointer">
             <span class="material-symbols-outlined text-lg">check_circle</span>
-            <span>입금 완료 확인하기</span>
+            <span>${btT('verifyBtn')}</span>
           </button>
           <button type="button" onclick="window.__closeBankTransferModal()" class="w-full py-2 text-xs font-bold text-gray-400 hover:text-gray-600 cursor-pointer">
-            닫기 (입금 후 나중에 자동 지급됩니다)
+            ${btT('closeLater')}
           </button>
         </div>
       </div>
@@ -677,8 +1031,19 @@ window.__openBankTransferCheckout = async (tierId, itemId, pointsToUse = 0) => {
     }, 15000);
   } catch (err) {
     window.__closeBankTransferModal();
-    alert(`계좌이체 주문 생성 오류: ${err?.message || err}`);
+    alert(btT('orderErr', { msg: err?.message || err }));
   }
+}
+
+window.__openGenericBankTransferModal = openGenericBankTransferModal;
+
+window.__openBankTransferCheckout = async (tierId, itemId, pointsToUse = 0) => {
+  return openGenericBankTransferModal({
+    orderType: 'product',
+    tierId,
+    itemId,
+    pointsToUse: Number(pointsToUse) || 0,
+  });
 };
 
 // Legacy compatibility export for app.js and router
