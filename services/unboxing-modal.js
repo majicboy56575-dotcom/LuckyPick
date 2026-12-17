@@ -393,14 +393,14 @@ export function openProductPurchaseModal(itemId, tierId) {
 
   const modalHtml = `
     <div class="fixed inset-0 z-[90] flex items-center justify-center p-2.5 sm:p-4 modal-backdrop" id="purchase-confirm-modal" onclick="if(event.target===this)window.__closePurchaseModal()">
-      <div class="bg-white w-full max-w-md max-h-[92dvh] rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in-95 flex flex-col">
+      <div class="bg-white w-full max-w-md max-h-[90dvh] rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 flex flex-col">
         <!-- Header (Fixed) -->
-        <div class="px-4 py-3 sm:p-5 bg-gradient-to-r ${tier.color || 'from-slate-900 to-indigo-950'} text-white flex justify-between items-center shrink-0">
+        <div class="px-4 py-2.5 sm:py-3 bg-gradient-to-r ${tier.color || 'from-slate-900 to-indigo-950'} text-white flex justify-between items-center shrink-0">
           <div>
-            <span class="text-[10px] font-black bg-white/20 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+            <span class="text-[9px] font-black bg-white/20 px-2 py-0.5 rounded-full uppercase tracking-wider">
               ${t('purchaseHeaderBadge')}
             </span>
-            <h3 class="text-base sm:text-lg font-black mt-0.5 sm:mt-1">${t('purchaseHeaderTitle')}</h3>
+            <h3 class="text-sm sm:text-base font-black mt-0.5">${t('purchaseHeaderTitle')}</h3>
           </div>
           <button onclick="window.__closePurchaseModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer">
             <span class="material-symbols-outlined text-lg">close</span>
@@ -408,20 +408,20 @@ export function openProductPurchaseModal(itemId, tierId) {
         </div>
 
         <!-- Scrollable Body (Auto-fits any mobile screen) -->
-        <div class="px-4 py-3 sm:p-5 space-y-3 sm:space-y-4 overflow-y-auto flex-1 min-h-0 overscroll-contain custom-scrollbar">
+        <div class="px-3.5 py-3 sm:p-4 space-y-2.5 overflow-y-auto flex-1 min-h-0 overscroll-contain custom-scrollbar">
           <!-- 3 Products Selector -->
-          <div class="space-y-1.5">
-            <div class="flex justify-between items-center text-xs">
+          <div class="space-y-1">
+            <div class="flex justify-between items-center text-[11px]">
               <span class="font-bold text-gray-700">${t('selectProductLabel')}</span>
               <span class="text-[10px] text-primary font-bold">${t('fixedPriceGuarantee')}</span>
             </div>
-            <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
+            <div class="grid grid-cols-3 gap-1.5">
               ${(tier.items || []).map(it => {
                 const isSelected = it.id === item.id;
                 const itName = locItemName(it);
                 return `
-                  <button type="button" onclick="window.__switchModalProduct('${it.id}', '${tier.id}')" class="p-1.5 sm:p-2 rounded-2xl border text-left flex flex-col items-center gap-1 transition-all cursor-pointer ${isSelected ? 'bg-primary/5 border-primary ring-2 ring-primary/20 text-gray-900 font-extrabold shadow-xs' : 'bg-white border-slate-200 text-gray-500 hover:bg-slate-50'}">
-                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-slate-50 p-1 flex items-center justify-center overflow-hidden border border-slate-100">
+                  <button type="button" onclick="window.__switchModalProduct('${it.id}', '${tier.id}')" class="p-1.5 rounded-xl border text-left flex flex-col items-center gap-0.5 transition-all cursor-pointer ${isSelected ? 'bg-primary/5 border-primary ring-2 ring-primary/20 text-gray-900 font-extrabold shadow-xs' : 'bg-white border-slate-200 text-gray-500 hover:bg-slate-50'}">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-slate-50 p-1 flex items-center justify-center overflow-hidden border border-slate-100">
                       <img src="${it.image || 'assets/products/phonestand_metal.jpg'}" alt="${itName}" onerror="this.onerror=null; this.src='assets/products/phonestand_metal.jpg';" class="w-full h-full object-contain">
                     </div>
                     <span class="text-[10px] text-center line-clamp-1 w-full leading-tight">${itName}</span>
@@ -433,39 +433,39 @@ export function openProductPurchaseModal(itemId, tierId) {
           </div>
 
           <!-- Product Preview Card -->
-          <div class="flex items-center gap-3 p-3 sm:p-3.5 bg-slate-50 border border-slate-200/80 rounded-2xl">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-white border border-slate-200 p-1 flex-shrink-0 flex items-center justify-center overflow-hidden shadow-xs">
+          <div class="flex items-center gap-2.5 p-2.5 bg-slate-50 border border-slate-200/80 rounded-xl">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-white border border-slate-200 p-1 flex-shrink-0 flex items-center justify-center overflow-hidden shadow-xs">
               <img src="${item.image || 'assets/products/phonestand_metal.jpg'}" alt="${locItemName(item)}" onerror="this.onerror=null; this.src='assets/products/phonestand_metal.jpg';" class="w-full h-full object-contain">
             </div>
             <div class="flex-grow min-w-0">
-              <span class="text-[10px] font-extrabold text-primary bg-primary/10 px-2 py-0.5 rounded">${locTierName(tier)} ${t('selectedTierSuffix')}</span>
-              <h4 class="font-extrabold text-xs sm:text-sm text-gray-900 mt-0.5 line-clamp-2 leading-snug">${locItemName(item)}</h4>
+              <span class="text-[9px] font-extrabold text-primary bg-primary/10 px-1.5 py-0.5 rounded">${locTierName(tier)} ${t('selectedTierSuffix')}</span>
+              <h4 class="font-extrabold text-xs sm:text-sm text-gray-900 mt-0.5 line-clamp-1 leading-snug">${locItemName(item)}</h4>
               <div class="flex items-baseline gap-1 mt-0.5">
-                <span class="text-[11px] text-gray-400 font-bold">${t('retail')}:</span>
-                <span class="text-sm sm:text-base font-black text-gray-900 font-mono">₩${price.toLocaleString()}${t('wonUnit')}</span>
+                <span class="text-[10px] text-gray-400 font-bold">${t('retail')}:</span>
+                <span class="text-sm font-black text-gray-900 font-mono">₩${price.toLocaleString()}${t('wonUnit')}</span>
               </div>
             </div>
           </div>
 
           <!-- Bonus Golden Ticket Promotion Box -->
-          <div class="p-2.5 sm:p-3 bg-gradient-to-r from-amber-500/10 via-yellow-500/10 to-amber-500/10 border border-amber-300 rounded-2xl flex items-center justify-between text-xs">
+          <div class="px-2.5 py-2 bg-gradient-to-r from-amber-500/10 via-yellow-500/10 to-amber-500/10 border border-amber-300 rounded-xl flex items-center justify-between text-xs">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 text-slate-950 flex items-center justify-center font-black shadow-xs shrink-0">
+              <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-500 to-amber-600 text-slate-950 flex items-center justify-center font-black shadow-xs shrink-0 text-xs">
                 🎫
               </span>
               <div class="min-w-0">
-                <p class="font-bold text-amber-950 text-[11px] sm:text-xs leading-tight">${t('bonusTicketTitle')}</p>
-                <p class="text-[10px] sm:text-[11px] text-amber-800 leading-tight mt-0.5">${t('bonusTicketDesc', { n: earnedTickets })}</p>
+                <p class="font-bold text-amber-950 text-[11px] leading-tight">${t('bonusTicketTitle')}</p>
+                <p class="text-[10px] text-amber-800 leading-tight mt-0.5 truncate">${t('bonusTicketDesc', { n: earnedTickets })}</p>
               </div>
             </div>
-            <span class="text-xs sm:text-sm font-black text-amber-600 font-mono shrink-0 ml-2">+${earnedTickets}${t('ticketUnit')}</span>
+            <span class="text-xs font-black text-amber-600 font-mono shrink-0 ml-2">+${earnedTickets}${t('ticketUnit')}</span>
           </div>
 
           <!-- Payment Summary -->
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 sm:p-3.5 text-[11px] sm:text-xs space-y-1.5">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-[11px] space-y-1">
             <div class="flex justify-between items-center">
               <span class="text-gray-500">${t('orderAmountLabel')}</span>
-              <span class="font-black text-gray-900 text-xs sm:text-sm font-mono">₩${price.toLocaleString()}${t('wonUnit')}</span>
+              <span class="font-black text-gray-900 text-xs font-mono">₩${price.toLocaleString()}${t('wonUnit')}</span>
             </div>
             <div class="flex justify-between items-center gap-2">
               <span class="text-gray-500 shrink-0">${t('deliveryStorageLabel')}</span>
@@ -475,7 +475,7 @@ export function openProductPurchaseModal(itemId, tierId) {
               <span class="text-gray-500 shrink-0">${t('preShipReturnLabel')}</span>
               <span class="font-semibold text-slate-600 text-right">${t('preShipReturnValue')}</span>
             </div>
-            <div class="flex justify-between items-center border-t border-slate-200 pt-1.5">
+            <div class="flex justify-between items-center border-t border-slate-200 pt-1">
               <span class="text-gray-500">${t('myPointsLabel')}</span>
               <span class="font-bold ${hasEnoughPoints ? 'text-gray-900' : 'text-red-500'} font-mono">
                 ₩${currentPts.toLocaleString()} P ${!hasEnoughPoints ? t('insufficientTag') : ''}
@@ -485,16 +485,16 @@ export function openProductPurchaseModal(itemId, tierId) {
         </div>
 
         <!-- Sticky Bottom Payment Actions (Always visible on every mobile screen) -->
-        <div class="px-4 py-3 sm:px-5 sm:py-3.5 bg-white border-t border-slate-100 shrink-0 space-y-2">
-          <div class="space-y-2">
+        <div class="px-3.5 py-2.5 sm:px-4 sm:py-3 bg-white border-t border-slate-100 shrink-0 space-y-1.5">
+          <div class="space-y-1.5">
             ${hasEnoughPoints ? `
-              <button onclick="window.__executePurchaseWithPoints('${item.id}', '${tier.id}')" class="w-full py-3 sm:py-3.5 bg-gradient-to-r from-primary to-indigo-700 text-white font-black rounded-2xl shadow-lg hover:opacity-95 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer text-xs sm:text-sm">
-                <span class="material-symbols-outlined text-lg sm:text-xl">shopping_cart_checkout</span>
+              <button onclick="window.__executePurchaseWithPoints('${item.id}', '${tier.id}')" class="w-full py-2.5 sm:py-3 bg-gradient-to-r from-primary to-indigo-700 text-white font-black rounded-xl shadow-md hover:opacity-95 active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs sm:text-sm">
+                <span class="material-symbols-outlined text-base sm:text-lg">shopping_cart_checkout</span>
                 <span>${t('payWithPointsBtn', { price: price.toLocaleString() })}</span>
               </button>
               ${ENABLE_BANK_TRANSFER ? `
-              <button onclick="window.__openBankTransferCheckout('${tier.id}', '${item.id}', 0)" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-2xl shadow-md active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs sm:text-sm">
-                <span class="material-symbols-outlined text-base sm:text-lg">account_balance</span>
+              <button onclick="window.__openBankTransferCheckout('${tier.id}', '${item.id}', 0)" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-xl shadow-sm active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs sm:text-sm">
+                <span class="material-symbols-outlined text-base">account_balance</span>
                 <span>${btT('fullBtn', { price: price.toLocaleString() })}</span>
               </button>
               ` : ''}
@@ -504,37 +504,37 @@ export function openProductPurchaseModal(itemId, tierId) {
               const bankHybridLabel = btT('hybridBtn', { pts: ptsToUse.toLocaleString(), card: cardRemainder.toLocaleString() });
               return `
                 ${ENABLE_BANK_TRANSFER ? `
-                <button onclick="window.__openBankTransferCheckout('${tier.id}', '${item.id}', ${ptsToUse})" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black rounded-2xl shadow-lg shadow-emerald-500/25 active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs sm:text-sm">
-                  <span class="material-symbols-outlined text-lg sm:text-xl">account_balance</span>
+                <button onclick="window.__openBankTransferCheckout('${tier.id}', '${item.id}', ${ptsToUse})" class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black rounded-xl shadow-md shadow-emerald-500/20 active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs sm:text-sm">
+                  <span class="material-symbols-outlined text-base sm:text-lg">account_balance</span>
                   <span>${bankHybridLabel}</span>
                 </button>
                 ` : ''}
-                <button onclick="window.__processDirectPayment('${tier.id}', ${cardRemainder}, 'danal_card', '${item.id}', ${ptsToUse})" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-extrabold rounded-2xl active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs">
-                  <span class="material-symbols-outlined text-base">credit_card</span>
+                <button onclick="window.__processDirectPayment('${tier.id}', ${cardRemainder}, 'danal_card', '${item.id}', ${ptsToUse})" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-extrabold rounded-xl active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs">
+                  <span class="material-symbols-outlined text-sm">credit_card</span>
                   <span>${t('payHybridCardBtn', { pts: ptsToUse.toLocaleString(), card: cardRemainder.toLocaleString() })}</span>
                 </button>
               `;
             })() : `
-              <div class="p-2.5 bg-red-50 border border-red-200 rounded-xl text-[11px] text-red-700 text-left">
+              <div class="p-2 bg-red-50 border border-red-200 rounded-xl text-[11px] text-red-700 text-left">
                 ${t('insufficientPointsNotice')}
               </div>
               ${ENABLE_BANK_TRANSFER ? `
-              <button onclick="window.__openBankTransferCheckout('${tier.id}', '${item.id}', 0)" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black rounded-2xl shadow-lg shadow-emerald-500/25 active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs sm:text-sm">
-                <span class="material-symbols-outlined text-lg sm:text-xl">account_balance</span>
+              <button onclick="window.__openBankTransferCheckout('${tier.id}', '${item.id}', 0)" class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black rounded-xl shadow-md shadow-emerald-500/20 active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs sm:text-sm">
+                <span class="material-symbols-outlined text-base sm:text-lg">account_balance</span>
                 <span>${btT('fullBtn', { price: price.toLocaleString() })}</span>
               </button>
               ` : ''}
             `}
 
             ${(hasEnoughPoints || currentPts === 0) ? `
-            <button onclick="window.__processDirectPayment('${tier.id}', ${price}, 'danal_card', '${item.id}', 0)" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-2xl shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 text-xs cursor-pointer">
+            <button onclick="window.__processDirectPayment('${tier.id}', ${price}, 'danal_card', '${item.id}', 0)" class="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-xl shadow-sm active:scale-95 transition-all flex items-center justify-center gap-1.5 text-xs cursor-pointer">
               <span class="material-symbols-outlined text-sm">credit_card</span>
               <span>${t('payWithCardDirectBtn')}</span>
             </button>
             ` : ''}
           </div>
-          <div class="text-center pt-0.5">
-            <button onclick="window.__closePurchaseModal()" class="text-xs font-bold text-gray-400 hover:text-gray-600 cursor-pointer py-1 px-4">
+          <div class="text-center">
+            <button onclick="window.__closePurchaseModal()" class="text-[11px] font-bold text-gray-400 hover:text-gray-600 cursor-pointer py-0.5 px-4">
               ${t('cancelAndClose')}
             </button>
           </div>
@@ -554,35 +554,35 @@ export function openDirectPaymentModal(tierId, amount, itemId = null) {
   if (confirmModal) confirmModal.remove();
 
   const modalHtml = `
-    <div class="fixed inset-0 z-[100] flex items-center justify-center p-4 modal-backdrop" id="direct-pay-modal" onclick="if(event.target===this)window.__closeDirectPayModal()">
-      <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in-95">
-        <div class="p-6 bg-slate-900 text-white flex justify-between items-center">
+    <div class="fixed inset-0 z-[100] flex items-center justify-center p-2.5 sm:p-4 modal-backdrop" id="direct-pay-modal" onclick="if(event.target===this)window.__closeDirectPayModal()">
+      <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95">
+        <div class="px-4 py-3 bg-slate-900 text-white flex justify-between items-center">
           <div>
-            <h3 class="font-bold text-lg">${t('selectPayMethodTitle')}</h3>
-            <p class="text-xs text-slate-400">${t('selectPayMethodSub')}</p>
+            <h3 class="font-bold text-base">${t('selectPayMethodTitle')}</h3>
+            <p class="text-[11px] text-slate-400">${t('selectPayMethodSub')}</p>
           </div>
           <button onclick="window.__closeDirectPayModal()" class="text-slate-400 hover:text-white">
             <span class="material-symbols-outlined">close</span>
           </button>
         </div>
 
-        <div class="p-6 space-y-4">
-          <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl flex justify-between items-center">
+        <div class="p-4 space-y-3">
+          <div class="px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl flex justify-between items-center">
             <span class="text-xs font-bold text-gray-500">${t('payTargetAmount')}</span>
-            <span class="font-black text-2xl text-primary font-mono">₩${Number(amount).toLocaleString()}${t('wonUnit')}</span>
+            <span class="font-black text-xl text-primary font-mono">₩${Number(amount).toLocaleString()}${t('wonUnit')}</span>
           </div>
 
-          <div class="space-y-2.5">
+          <div class="space-y-2">
             ${ENABLE_BANK_TRANSFER ? `
             <!-- 0. Popbill Auto Bank Transfer -->
-            <button onclick="window.__closeDirectPayModal(); window.__openBankTransferCheckout('${tierId}', '${itemId || ''}', 0)" class="w-full p-4 bg-gradient-to-r from-emerald-50 to-teal-50 hover:from-emerald-100 hover:to-teal-100 border-2 border-emerald-300 rounded-2xl flex items-center justify-between transition-all text-left group shadow-xs cursor-pointer">
-              <div class="flex items-center gap-3">
-                <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white flex items-center justify-center font-bold shadow-sm">
-                  <span class="material-symbols-outlined text-xl">account_balance</span>
+            <button onclick="window.__closeDirectPayModal(); window.__openBankTransferCheckout('${tierId}', '${itemId || ''}', 0)" class="w-full p-3 bg-gradient-to-r from-emerald-50 to-teal-50 hover:from-emerald-100 hover:to-teal-100 border-2 border-emerald-300 rounded-xl flex items-center justify-between transition-all text-left group shadow-xs cursor-pointer">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-600 to-teal-600 text-white flex items-center justify-center font-bold shadow-sm shrink-0">
+                  <span class="material-symbols-outlined text-lg">account_balance</span>
                 </span>
                 <div>
                   <div class="flex items-center gap-1.5">
-                    <h4 class="font-black text-sm text-emerald-950">${btT('shipOptTitle')}</h4>
+                    <h4 class="font-black text-xs sm:text-sm text-emerald-950">${btT('shipOptTitle')}</h4>
                     <span class="text-[9px] font-black bg-emerald-600 text-white px-1.5 py-0.5 rounded-full">${btT('shipOptBadge')}</span>
                   </div>
                   <p class="text-[11px] text-emerald-700">${btT('shipOptSub')}</p>
@@ -593,15 +593,15 @@ export function openDirectPaymentModal(tierId, amount, itemId = null) {
             ` : ''}
 
             <!-- 1. Credit Card (Danal) -->
-            <button onclick="window.__processDirectPayment('${tierId}', ${amount}, 'danal_card', '${itemId || ''}')" class="w-full p-4 bg-gradient-to-r from-blue-50/80 to-indigo-50/80 hover:from-blue-100 hover:to-indigo-100 border border-blue-200/90 rounded-2xl flex items-center justify-between transition-all text-left group shadow-xs">
-              <div class="flex items-center gap-3">
-                <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center font-bold shadow-sm">
-                  <span class="material-symbols-outlined text-xl">credit_card</span>
+            <button onclick="window.__processDirectPayment('${tierId}', ${amount}, 'danal_card', '${itemId || ''}')" class="w-full p-3 bg-gradient-to-r from-blue-50/80 to-indigo-50/80 hover:from-blue-100 hover:to-indigo-100 border border-blue-200/90 rounded-xl flex items-center justify-between transition-all text-left group shadow-xs">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center font-bold shadow-sm shrink-0">
+                  <span class="material-symbols-outlined text-lg">credit_card</span>
                 </span>
                 <div>
                   <div class="flex items-center gap-1.5">
-                    <h4 class="font-bold text-sm text-gray-900 group-hover:text-primary transition-colors">${t('creditCardPayTitle')}</h4>
-                    <span class="text-[10px] font-bold bg-primary/10 text-primary px-1.5 py-0.2 rounded font-mono">${t('allDomesticCardsBadge')}</span>
+                    <h4 class="font-bold text-xs sm:text-sm text-gray-900 group-hover:text-primary transition-colors">${t('creditCardPayTitle')}</h4>
+                    <span class="text-[9px] font-bold bg-primary/10 text-primary px-1.5 py-0.2 rounded font-mono">${t('allDomesticCardsBadge')}</span>
                   </div>
                   <p class="text-[11px] text-gray-500">${t('creditCardPaySub')}</p>
                 </div>
@@ -611,7 +611,7 @@ export function openDirectPaymentModal(tierId, amount, itemId = null) {
           </div>
         </div>
 
-        <div class="p-4 bg-gray-50 border-t border-gray-100 text-center">
+        <div class="py-2.5 px-4 bg-gray-50 border-t border-gray-100 text-center">
           <button onclick="window.__closeDirectPayModal()" class="text-xs font-bold text-gray-500 hover:text-gray-800">
             ${t('cancelPaymentBtn')}
           </button>
@@ -627,58 +627,60 @@ export function openDirectPaymentModal(tierId, amount, itemId = null) {
 // Show Purchase Success Modal
 export function showPurchaseSuccessModal(purchasedItem, earnedTickets, totalTickets, newPoints) {
   const modalHtml = `
-    <div class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in" id="purchase-success-modal">
+    <div class="fixed inset-0 z-[100] flex items-center justify-center p-2.5 sm:p-4 bg-black/80 backdrop-blur-md animate-in fade-in" id="purchase-success-modal">
       <div class="relative z-10 text-center text-white max-w-md w-full animate-in zoom-in-95">
-        <div class="bg-white text-gray-900 rounded-3xl p-6 shadow-2xl border-2 border-amber-400 max-h-[90vh] overflow-y-auto custom-scrollbar">
+        <div class="bg-white text-gray-900 rounded-2xl p-4 sm:p-5 shadow-2xl border-2 border-amber-400 max-h-[88dvh] overflow-y-auto custom-scrollbar">
           <!-- Header -->
-          <div class="text-center mb-4">
-            <span class="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-emerald-500 text-white shadow-sm">
+          <div class="text-center mb-3">
+            <span class="text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-500 text-white shadow-sm">
               ${t('purchaseDoneBadge')}
             </span>
-            <h2 class="text-xl font-black text-gray-900 mt-2">${t('purchaseDoneTitle')}</h2>
+            <h2 class="text-lg font-black text-gray-900 mt-1.5">${t('purchaseDoneTitle')}</h2>
           </div>
 
-          <!-- Purchased Item Card -->
-          <div class="bg-gradient-to-b from-slate-50 to-slate-100 border border-slate-200 rounded-2xl p-4 text-center mb-4 shadow-sm relative overflow-hidden">
-            <div class="w-24 h-24 mx-auto mb-3 relative flex items-center justify-center bg-white rounded-xl p-2 border border-slate-200 shadow-xs">
+          <!-- Purchased Item Card (Compact Horizontal) -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 mb-3 flex items-center gap-3 text-left">
+            <div class="w-16 h-16 shrink-0 flex items-center justify-center bg-white rounded-lg p-1.5 border border-slate-200 shadow-xs">
               <img src="${purchasedItem.imageUrl || purchasedItem.image || 'assets/products/phonestand_metal.jpg'}" class="w-full h-full object-contain" alt="${locItemName(purchasedItem)}">
             </div>
-            <h3 class="font-extrabold text-base text-gray-900 mb-1 leading-snug">${locItemName(purchasedItem)}</h3>
-            <div class="flex items-center justify-center gap-2 text-xs">
-              <span class="text-gray-500">${t('paidAmountLabel')}: <strong class="text-gray-900">₩${(purchasedItem.retailPrice || 0).toLocaleString()}${t('wonUnit')}</strong></span>
-              <span class="text-emerald-700 font-bold bg-emerald-100 px-2 py-0.5 rounded-md">${t('storedInVaultBadge')}</span>
+            <div class="min-w-0 flex-1">
+              <h3 class="font-extrabold text-sm text-gray-900 mb-1 leading-snug line-clamp-2">${locItemName(purchasedItem)}</h3>
+              <div class="flex items-center gap-1.5 flex-wrap text-[11px]">
+                <span class="text-gray-500">${t('paidAmountLabel')}: <strong class="text-gray-900">₩${(purchasedItem.retailPrice || 0).toLocaleString()}${t('wonUnit')}</strong></span>
+                <span class="text-emerald-700 font-bold bg-emerald-100 px-1.5 py-0.5 rounded">${t('storedInVaultBadge')}</span>
+              </div>
             </div>
           </div>
 
           <!-- Bonus Golden Raffle Tickets Earned -->
-          <div class="bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 text-amber-950 rounded-2xl p-4 mb-5 shadow-lg border border-amber-300 text-left">
-            <div class="flex items-center justify-between mb-1.5">
-              <div class="flex items-center gap-1.5 font-black text-sm">
-                <span class="material-symbols-outlined text-lg">confirmation_number</span>
+          <div class="bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 text-amber-950 rounded-xl p-3 mb-3.5 shadow-md border border-amber-300 text-left">
+            <div class="flex items-center justify-between mb-1">
+              <div class="flex items-center gap-1.5 font-black text-xs sm:text-sm">
+                <span class="material-symbols-outlined text-base">confirmation_number</span>
                 <span>${t('bonusTicketsGranted', { n: earnedTickets })}</span>
               </div>
-              <span class="text-xs font-black bg-amber-950 text-amber-300 px-2.5 py-0.5 rounded-full">
+              <span class="text-[11px] font-black bg-amber-950 text-amber-300 px-2 py-0.5 rounded-full">
                 ${t('totalOwnedTickets', { n: totalTickets })}
               </span>
             </div>
-            <p class="text-[11px] text-amber-950/80 leading-relaxed">
+            <p class="text-[11px] text-amber-950/80 leading-snug">
               ${t('bonusTicketsUseDesc')}
             </p>
           </div>
 
           <!-- Action Buttons -->
-          <div class="space-y-2">
-            <button onclick="window.__closeSuccessModal(); window.location.hash='#'; window.scrollTo({top: 400, behavior: 'smooth'});" class="w-full py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 text-slate-950 font-black rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 text-sm">
+          <div class="space-y-1.5">
+            <button onclick="window.__closeSuccessModal(); window.location.hash='#'; window.scrollTo({top: 400, behavior: 'smooth'});" class="w-full py-2.5 sm:py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 text-slate-950 font-black rounded-xl shadow-md transition-all flex items-center justify-center gap-1.5 text-sm">
               <span class="material-symbols-outlined text-lg">military_tech</span>
               <span>${t('goToRaffleBtn')}</span>
             </button>
             
-            <button onclick="window.__closeSuccessModal(); window.location.hash='#profile';" class="w-full py-3 bg-slate-900 text-white font-extrabold rounded-2xl hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5 text-xs">
+            <button onclick="window.__closeSuccessModal(); window.location.hash='#profile';" class="w-full py-2.5 bg-slate-900 text-white font-extrabold rounded-xl hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5 text-xs">
               <span class="material-symbols-outlined text-base">local_shipping</span>
               <span>${t('goToVaultBtn')}</span>
             </button>
 
-            <button onclick="window.__closeSuccessModal()" class="w-full py-2.5 bg-gray-100 text-gray-600 font-semibold rounded-xl text-xs hover:bg-gray-200 transition-colors">
+            <button onclick="window.__closeSuccessModal()" class="w-full py-2 bg-gray-100 text-gray-600 font-semibold rounded-xl text-xs hover:bg-gray-200 transition-colors">
               ${t('continueShoppingBtn')}
             </button>
           </div>
@@ -972,66 +974,66 @@ export async function openGenericBankTransferModal(payload, options = {}) {
     const modalEl = document.getElementById('bank-transfer-modal');
     if (!modalEl) return;
     modalEl.innerHTML = `
-      <div class="bg-white w-full max-w-md max-h-[92dvh] rounded-3xl shadow-2xl overflow-hidden flex flex-col animate-in zoom-in-95">
-        <div class="px-5 py-4 bg-gradient-to-r from-emerald-600 to-teal-700 text-white flex justify-between items-center shrink-0">
-          <div>
+      <div class="bg-white w-full max-w-md max-h-[90dvh] rounded-2xl shadow-2xl overflow-hidden flex flex-col animate-in zoom-in-95">
+        <div class="px-4 py-3 bg-gradient-to-r from-emerald-600 to-teal-700 text-white flex justify-between items-center shrink-0">
+          <div class="min-w-0 pr-2">
             <div class="flex items-center gap-1.5">
-              <span class="text-[10px] font-black bg-white/20 px-2 py-0.5 rounded-full">POPBILL AUTO</span>
-              ${order.isTest ? '<span class="text-[10px] font-black bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full">TEST MODE</span>' : ''}
+              <span class="text-[9px] font-black bg-white/20 px-2 py-0.5 rounded-full">POPBILL AUTO</span>
+              ${order.isTest ? '<span class="text-[9px] font-black bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full">TEST MODE</span>' : ''}
             </div>
-            <h3 class="text-base font-black mt-1">${titleTxt}</h3>
-            <p class="text-[11px] text-emerald-100">${subTxt}</p>
+            <h3 class="text-sm sm:text-base font-black mt-0.5">${titleTxt}</h3>
+            <p class="text-[11px] text-emerald-100 truncate">${subTxt}</p>
           </div>
-          <button onclick="window.__closeBankTransferModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer">
+          <button onclick="window.__closeBankTransferModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer shrink-0">
             <span class="material-symbols-outlined text-lg">close</span>
           </button>
         </div>
 
-        <div class="p-5 space-y-3.5 overflow-y-auto flex-1">
-          <div id="bank-copy-toast" class="hidden text-center text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl py-1.5"></div>
+        <div class="p-3.5 sm:p-4 space-y-2.5 overflow-y-auto flex-1">
+          <div id="bank-copy-toast" class="hidden text-center text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl py-1"></div>
 
           ${order.itemName ? `
-          <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl px-3.5 py-2.5 text-xs flex items-center justify-between gap-2">
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl px-3 py-2 text-xs flex items-center justify-between gap-2">
             <span class="text-emerald-800 font-bold shrink-0">${btT('itemLabel')}</span>
             <span class="font-black text-emerald-950 truncate">${order.itemName}</span>
           </div>
           ` : ''}
 
           <!-- Bank Account Card -->
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5 text-xs">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2 text-xs">
             <div class="flex justify-between items-center">
               <span class="text-gray-500 font-semibold">${btT('bankHolder')}</span>
               <span class="font-black text-gray-900">${order.bank.bankName} · ${order.bank.accountHolder}</span>
             </div>
-            <div class="flex justify-between items-center gap-2 pt-2 border-t border-slate-200">
+            <div class="flex justify-between items-center gap-2 pt-1.5 border-t border-slate-200">
               <div>
                 <span class="text-[10px] text-gray-400 block">${btT('acctNum')}</span>
-                <span class="font-mono font-black text-base text-gray-900">${order.bank.accountNumber}</span>
+                <span class="font-mono font-black text-sm sm:text-base text-gray-900">${order.bank.accountNumber}</span>
               </div>
-              <button type="button" onclick="window.__copyBankText('${order.bank.accountNumberRaw}', '${btT('acctNum')}')" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-[11px] cursor-pointer active:scale-95">
+              <button type="button" onclick="window.__copyBankText('${order.bank.accountNumberRaw}', '${btT('acctNum')}')" class="px-2.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-lg text-[11px] cursor-pointer active:scale-95">
                 ${btT('copy')}
               </button>
             </div>
-            <div class="flex justify-between items-center gap-2 pt-2 border-t border-slate-200">
+            <div class="flex justify-between items-center gap-2 pt-1.5 border-t border-slate-200">
               <div>
                 <span class="text-[10px] text-gray-400 block">${amountLabel}</span>
-                <span class="font-mono font-black text-lg text-emerald-700">₩${Number(order.amount).toLocaleString()}${t('wonUnit')}</span>
+                <span class="font-mono font-black text-base sm:text-lg text-emerald-700">₩${Number(order.amount).toLocaleString()}${t('wonUnit')}</span>
               </div>
-              <button type="button" onclick="window.__copyBankText('${order.amount}', '${btT('exactAmt')}')" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold rounded-xl text-[11px] cursor-pointer active:scale-95">
+              <button type="button" onclick="window.__copyBankText('${order.amount}', '${btT('exactAmt')}')" class="px-2.5 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold rounded-lg text-[11px] cursor-pointer active:scale-95">
                 ${btT('copy')}
               </button>
             </div>
           </div>
 
           <!-- Depositor Name Code (CRITICAL FOR AUTO MATCH) -->
-          <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-3.5 space-y-2">
+          <div class="bg-amber-50 border-2 border-amber-400 rounded-xl p-2.5 space-y-1.5">
             <p class="text-[11px] font-extrabold text-amber-950 leading-snug">${codeWarnTxt}</p>
-            <div class="flex items-center justify-between bg-white border border-amber-300 rounded-xl px-3.5 py-2.5">
+            <div class="flex items-center justify-between bg-white border border-amber-300 rounded-lg px-3 py-2">
               <div>
                 <span class="text-[10px] text-amber-700 font-bold block">${btT('codeLabel')}</span>
-                <span class="font-mono font-black text-xl text-slate-900 tracking-wider">${order.depositorCode}</span>
+                <span class="font-mono font-black text-lg text-slate-900 tracking-wider">${order.depositorCode}</span>
               </div>
-              <button type="button" onclick="window.__copyBankText('${order.depositorCode}', '${btT('codeLabel')}')" class="px-3.5 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs cursor-pointer active:scale-95">
+              <button type="button" onclick="window.__copyBankText('${order.depositorCode}', '${btT('codeLabel')}')" class="px-3 py-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-lg text-xs cursor-pointer active:scale-95">
                 ${btT('copyCode')}
               </button>
             </div>
@@ -1042,12 +1044,12 @@ export async function openGenericBankTransferModal(payload, options = {}) {
           </div>
         </div>
 
-        <div class="px-5 py-3.5 bg-white border-t border-slate-100 shrink-0 space-y-2">
-          <button id="bank-verify-btn" type="button" onclick="window.__verifyBankTransfer('${order.orderId}', false)" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black rounded-2xl shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2 text-sm cursor-pointer">
+        <div class="px-4 py-2.5 bg-white border-t border-slate-100 shrink-0 space-y-1">
+          <button id="bank-verify-btn" type="button" onclick="window.__verifyBankTransfer('${order.orderId}', false)" class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black rounded-xl shadow-md active:scale-95 transition-all flex items-center justify-center gap-1.5 text-sm cursor-pointer">
             <span class="material-symbols-outlined text-lg">check_circle</span>
             <span>${btT('verifyBtn')}</span>
           </button>
-          <button type="button" onclick="window.__closeBankTransferModal()" class="w-full py-2 text-xs font-bold text-gray-400 hover:text-gray-600 cursor-pointer">
+          <button type="button" onclick="window.__closeBankTransferModal()" class="w-full py-1.5 text-[11px] font-bold text-gray-400 hover:text-gray-600 cursor-pointer">
             ${btT('closeLater')}
           </button>
         </div>

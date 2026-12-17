@@ -8,42 +8,41 @@ import { getSuperRaffles } from '../services/randombox.js';
 
 function renderParticipantsModal(product) {
   return `
-    <div class="fixed inset-0 bg-on-surface/40 backdrop-blur-sm z-[100] flex items-center justify-center p-4" id="history-modal" onclick="if(event.target===this)window.__closeHistoryModal()">
-      <div class="bg-surface-container-lowest w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[707px] transform transition-all duration-300 scale-100 opacity-100">
-        <div class="p-6 border-b border-outline-variant/30 flex justify-between items-center bg-surface-bright">
-          <div>
-            <h2 class="font-headline-sm text-headline-sm">${t('participantsList')}</h2>
-            <p class="font-label-caps text-label-caps text-on-surface-variant mt-1">${product.title}</p>
+    <div class="fixed inset-0 bg-on-surface/40 backdrop-blur-sm z-[100] flex items-center justify-center p-2.5 sm:p-4" id="history-modal" onclick="if(event.target===this)window.__closeHistoryModal()">
+      <div class="bg-surface-container-lowest w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85dvh] transform transition-all duration-300 scale-100 opacity-100">
+        <div class="px-4 py-3 border-b border-outline-variant/30 flex justify-between items-center bg-surface-bright shrink-0">
+          <div class="min-w-0 pr-2">
+            <h2 class="font-bold text-base text-gray-900">${t('participantsList')}</h2>
+            <p class="text-[11px] text-on-surface-variant truncate">${product.title}</p>
           </div>
-          <button class="w-10 h-10 rounded-full hover:bg-surface-variant/30 flex items-center justify-center" onclick="window.__closeHistoryModal()">
-            <span class="material-symbols-outlined">close</span>
+          <button class="w-8 h-8 rounded-full hover:bg-surface-variant/30 flex items-center justify-center shrink-0" onclick="window.__closeHistoryModal()">
+            <span class="material-symbols-outlined text-lg">close</span>
           </button>
         </div>
-        <div class="overflow-y-auto p-4 space-y-2">
+        <div class="overflow-y-auto p-3 space-y-1.5">
           ${(product.participants || []).map((p, i) => {
             const gradients = ['from-primary/20 to-surface-variant text-primary', 'from-secondary/20 to-surface-variant text-secondary', 'from-tertiary/20 to-surface-variant text-tertiary'];
             const gradient = gradients[i % 3];
             return `
-              <div class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group">
-                <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-full bg-gradient-to-br ${gradient} border border-outline-variant/30 flex items-center justify-center font-label-caps">${p.initial || 'U'}</div>
-                  <div>
+              <div class="flex items-center justify-between px-2.5 py-2 rounded-xl hover:bg-surface-container-low transition-colors group">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-8 h-8 rounded-full bg-gradient-to-br ${gradient} border border-outline-variant/30 flex items-center justify-center text-xs font-bold shrink-0">${p.initial || 'U'}</div>
+                  <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
-                      <p class="font-body-md text-body-md font-semibold">${p.name}</p>
-                      ${p.groupNumber ? `<span class="text-[9px] font-bold bg-slate-100 text-slate-700 px-1.5 py-0.2 rounded">그룹 ${p.groupNumber}</span>` : ''}
+                      <p class="text-xs font-bold text-gray-900 truncate">${p.name}</p>
+                      ${p.groupNumber ? `<span class="text-[9px] font-bold bg-slate-100 text-slate-700 px-1.5 py-0.2 rounded shrink-0">그룹 ${p.groupNumber}</span>` : ''}
                     </div>
-                    <p class="text-[12px] text-on-surface-variant font-mono">${p.email}</p>
+                    <p class="text-[10px] text-on-surface-variant font-mono truncate">${p.email}</p>
                   </div>
                 </div>
-                <div class="text-right">
-                  <span class="font-mono text-xs font-bold text-primary">${p.ticketNumber || ''}</span>
-                  <span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors filled text-sm block">verified</span>
+                <div class="text-right shrink-0 ml-2">
+                  <span class="font-mono text-[11px] font-bold text-primary">${p.ticketNumber || ''}</span>
                 </div>
               </div>`;
           }).join('')}
         </div>
-        <div class="p-6 bg-surface-bright border-t border-outline-variant/30 text-center">
-          <button class="w-full py-3 bg-primary text-on-primary rounded-full font-bold transition-transform active:scale-95 shadow-md" onclick="window.__closeHistoryModal()">${t('close')}</button>
+        <div class="px-4 py-2.5 bg-surface-bright border-t border-outline-variant/30 text-center shrink-0">
+          <button class="w-full py-2.5 bg-primary text-on-primary rounded-xl font-bold text-xs transition-transform active:scale-95 shadow-sm" onclick="window.__closeHistoryModal()">${t('close')}</button>
         </div>
       </div>
     </div>`;
@@ -51,56 +50,56 @@ function renderParticipantsModal(product) {
 
 function renderWinnersModal(product, winners, shippingInfos) {
   return `
-    <div class="fixed inset-0 bg-on-surface/40 backdrop-blur-sm z-[100] flex items-center justify-center p-4" id="history-modal" onclick="if(event.target===this)window.__closeHistoryModal()">
-      <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh] transform transition-all duration-300 scale-100 opacity-100">
-        <div class="p-6 border-b border-outline-variant/30 flex justify-between items-center bg-surface-bright">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center">
-              <span class="material-symbols-outlined text-tertiary text-2xl">emoji_events</span>
+    <div class="fixed inset-0 bg-on-surface/40 backdrop-blur-sm z-[100] flex items-center justify-center p-2.5 sm:p-4" id="history-modal" onclick="if(event.target===this)window.__closeHistoryModal()">
+      <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85dvh] transform transition-all duration-300 scale-100 opacity-100">
+        <div class="px-4 py-3 border-b border-outline-variant/30 flex justify-between items-center bg-surface-bright shrink-0">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-full bg-tertiary/10 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-tertiary text-lg">emoji_events</span>
             </div>
-            <div>
-              <h2 class="font-headline-sm text-headline-sm text-on-surface">${t('winnersListLabel')} (${winners.length}${t('personUnit')})</h2>
-              <p class="font-label-caps text-label-caps text-on-surface-variant mt-0.5">${product.title}</p>
+            <div class="min-w-0">
+              <h2 class="font-bold text-sm sm:text-base text-on-surface truncate">${t('winnersListLabel')} (${winners.length}${t('personUnit')})</h2>
+              <p class="text-[11px] text-on-surface-variant truncate">${product.title}</p>
             </div>
           </div>
-          <button class="w-10 h-10 rounded-full hover:bg-surface-variant/30 flex items-center justify-center text-on-surface-variant" onclick="window.__closeHistoryModal()">
-            <span class="material-symbols-outlined">close</span>
+          <button class="w-8 h-8 rounded-full hover:bg-surface-variant/30 flex items-center justify-center text-on-surface-variant shrink-0" onclick="window.__closeHistoryModal()">
+            <span class="material-symbols-outlined text-lg">close</span>
           </button>
         </div>
 
-        <div class="p-4 bg-surface-container-low/40 border-b border-outline-variant/20">
-          <input type="text" id="winner-search-input" placeholder="${t('winnerSearchPlaceholder')}" class="w-full bg-white border border-outline-variant/40 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" oninput="window.__filterWinners()">
+        <div class="p-3 bg-surface-container-low/40 border-b border-outline-variant/20 shrink-0">
+          <input type="text" id="winner-search-input" placeholder="${t('winnerSearchPlaceholder')}" class="w-full bg-white border border-outline-variant/40 rounded-xl px-3 py-2 text-xs outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" oninput="window.__filterWinners()">
         </div>
 
-        <div class="overflow-y-auto p-4 space-y-2.5 flex-1" id="winner-modal-list">
+        <div class="overflow-y-auto p-3 space-y-2 flex-1" id="winner-modal-list">
           ${winners.map(w => {
             const hasShipping = shippingInfos.some(s => s.productId === product.id && s.winnerUid === w.uid);
             return `
-              <div class="flex items-center justify-between p-3.5 rounded-xl border border-outline-variant/30 bg-surface-bright hover:border-primary/40 transition-colors group winner-item" data-search="${w.groupNumber} ${w.name} ${w.ticketNumber} ${w.email}">
-                <div class="flex items-center gap-3">
-                  <div class="w-9 h-9 rounded-full bg-tertiary-container/30 text-tertiary flex items-center justify-center font-bold text-xs shrink-0">
+              <div class="flex items-center justify-between px-3 py-2 rounded-xl border border-outline-variant/30 bg-surface-bright hover:border-primary/40 transition-colors group winner-item" data-search="${w.groupNumber} ${w.name} ${w.ticketNumber} ${w.email}">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-8 h-8 rounded-full bg-tertiary-container/30 text-tertiary flex items-center justify-center font-bold text-[11px] shrink-0">
                     G${w.groupNumber}
                   </div>
-                  <div>
-                    <div class="flex items-center gap-2">
-                      <p class="font-bold text-sm text-on-surface">${w.name}</p>
-                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${hasShipping ? 'bg-tertiary-container/20 text-tertiary' : 'bg-surface-variant text-on-surface-variant'}">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <p class="font-bold text-xs text-on-surface truncate">${w.name}</p>
+                      <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full ${hasShipping ? 'bg-tertiary-container/20 text-tertiary' : 'bg-surface-variant text-on-surface-variant'}">
                         ${hasShipping ? t('shippedComplete') : t('shippingNotSubmitted')}
                       </span>
                     </div>
-                    <p class="text-xs text-on-surface-variant font-mono mt-0.5">${w.email}</p>
+                    <p class="text-[10px] text-on-surface-variant font-mono truncate">${w.email}</p>
                   </div>
                 </div>
-                <div class="text-right">
-                  <span class="font-timer-numeric font-bold text-primary text-sm">${w.ticketNumber || ''}</span>
-                  <span class="block text-[10px] text-on-surface-variant font-semibold mt-0.5">${t('groupLabel')} ${w.groupNumber} ${t('winnerBadge')}</span>
+                <div class="text-right shrink-0 ml-2">
+                  <span class="font-timer-numeric font-bold text-primary text-xs">${w.ticketNumber || ''}</span>
+                  <span class="block text-[9px] text-on-surface-variant font-semibold">${t('groupLabel')} ${w.groupNumber} ${t('winnerBadge')}</span>
                 </div>
               </div>`;
           }).join('')}
         </div>
 
-        <div class="p-4 bg-surface-bright border-t border-outline-variant/30 text-center">
-          <button class="w-full py-3 bg-primary text-on-primary rounded-full font-bold transition-transform active:scale-95 shadow-md" onclick="window.__closeHistoryModal()">${t('close')}</button>
+        <div class="px-4 py-2.5 bg-surface-bright border-t border-outline-variant/30 text-center shrink-0">
+          <button class="w-full py-2.5 bg-primary text-on-primary rounded-xl font-bold text-xs transition-transform active:scale-95 shadow-sm" onclick="window.__closeHistoryModal()">${t('close')}</button>
         </div>
       </div>
     </div>`;
@@ -130,80 +129,79 @@ function renderHistoryCard(product, shippingInfos = []) {
   const refundedCount = product.refundCount || product.refundedParticipants?.length || 0;
 
   return `
-    <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl overflow-hidden shadow-sm flex flex-col group transition-all duration-300 hover:shadow-xl hover:border-primary/20">
-      <div class="relative h-64 overflow-hidden">
-        <div class="absolute top-4 left-4 z-10">${statusBadge}</div>
-        <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" style="background-image: url('${product.imageUrl}')"></div>
-        <div class="absolute bottom-0 w-full bg-slate-900/90 text-white py-3 px-4 glass-panel border-t border-white/10">
-          <div class="flex items-center justify-between">
-            <span class="font-label-caps text-label-caps opacity-80 uppercase text-amber-300">${isMultiWinner ? t('winnersListLabel') : t('winnerAnnouncement')}</span>
-            <span class="font-timer-numeric text-timer-numeric font-bold text-white">
-              ${isMultiWinner ? `${t('groupLabel')} 1~${winners.length} (${winners.length}${t('personUnit')} 당첨)` : (winners[0]?.ticketNumber || product.ticketNumber || '#---')}
+    <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl overflow-hidden shadow-sm flex flex-col group transition-all duration-200 hover:shadow-md hover:border-primary/20 p-3.5 space-y-2.5">
+      <!-- Option A Horizontal Header (Thumbnail Left + Info Right) -->
+      <div class="flex items-center gap-3">
+        <div class="relative w-20 h-20 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
+          <img src="${product.imageUrl}" alt="${product.title}" class="w-full h-full object-contain bg-white p-1">
+        </div>
+        <div class="min-w-0 flex-1 space-y-1">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            ${statusBadge}
+            <span class="font-mono text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
+              ${isMultiWinner ? `${t('groupLabel')} 1~${winners.length} (${winners.length}${t('personUnit')})` : (winners[0]?.ticketNumber || product.ticketNumber || '#---')}
             </span>
           </div>
+          <h3 class="text-sm sm:text-base font-extrabold text-gray-900 leading-tight line-clamp-2">${product.title}</h3>
+          ${product.retailPrice ? `<p class="text-[11px] text-gray-500 font-mono">${t('retailPriceLabel')}: ₩${product.retailPrice.toLocaleString()}${t('wonUnit')}</p>` : ''}
         </div>
       </div>
 
-      <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+      <div class="flex-grow flex flex-col justify-between space-y-2.5">
         <div>
-          <h3 class="font-headline-sm text-lg font-bold text-gray-900 mb-1 leading-snug">${product.title}</h3>
-          ${product.retailPrice ? `<p class="text-xs text-gray-500 font-mono mb-3">${t('retailPriceLabel')}: ₩${product.retailPrice.toLocaleString()}${t('wonUnit')}</p>` : ''}
-
           ${isMultiWinner ? `
             <!-- Multi-Winner Group Card -->
-            <div class="bg-surface-container-low rounded-xl p-4 mb-3 border border-tertiary/20">
-              <div class="flex items-center justify-between mb-3">
-                <div class="flex items-center gap-2">
-                  <div class="w-7 h-7 rounded-full bg-tertiary/10 flex items-center justify-center">
-                    <span class="material-symbols-outlined text-tertiary text-[16px]">emoji_events</span>
-                  </div>
-                  <span class="font-headline-sm text-xs text-on-surface font-bold">${t('winnersListLabel')} (${winners.length}${t('personUnit')})</span>
+            <div class="bg-surface-container-low rounded-xl p-2.5 border border-tertiary/20">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-tertiary text-[15px]">emoji_events</span>
+                  <span class="text-xs text-on-surface font-bold">${t('winnersListLabel')} (${winners.length}${t('personUnit')})</span>
                 </div>
-                <button class="text-xs text-primary font-bold hover:underline cursor-pointer flex items-center gap-0.5" onclick="window.__showHistoryWinners('${product.id}')">
+                <button class="text-[11px] text-primary font-bold hover:underline cursor-pointer flex items-center gap-0.5" onclick="window.__showHistoryWinners('${product.id}')">
                   ${t('viewAllInventory')} (${winners.length})
-                  <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+                  <span class="material-symbols-outlined text-[13px]">open_in_new</span>
                 </button>
               </div>
 
               <!-- Scrollable Group Winners List -->
-              <div class="space-y-2 max-h-40 overflow-y-auto pr-1 custom-scrollbar">
+              <div class="space-y-1.5 max-h-32 overflow-y-auto pr-1 custom-scrollbar">
                 ${winners.map(w => `
-                  <div class="p-2 rounded-lg bg-white border border-outline-variant/30 flex items-center justify-between shadow-2xs text-xs">
-                    <div class="flex items-center gap-2 min-w-0">
+                  <div class="px-2 py-1.5 rounded-lg bg-white border border-outline-variant/30 flex items-center justify-between text-xs">
+                    <div class="flex items-center gap-1.5 min-w-0">
                       <span class="text-[9px] font-bold bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded shrink-0">
                         ${t('groupLabel')} ${w.groupNumber}
                       </span>
                       <div class="min-w-0">
-                        <p class="font-bold text-xs text-gray-900 truncate">${w.name}</p>
+                        <p class="font-bold text-[11px] text-gray-900 truncate">${w.name}</p>
                         <p class="text-[10px] text-gray-400 font-mono truncate">${w.email}</p>
                       </div>
                     </div>
-                    <span class="font-mono text-xs font-bold text-primary shrink-0 ml-2">${w.ticketNumber || ''}</span>
+                    <span class="font-mono text-[11px] font-bold text-primary shrink-0 ml-2">${w.ticketNumber || ''}</span>
                   </div>
                 `).join('')}
               </div>
             </div>
           ` : winners.length === 1 ? `
             <!-- Single Winner View -->
-            <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-3.5 mb-3 text-xs">
-              <div class="flex items-center justify-between mb-1.5">
-                <div class="flex items-center gap-1.5 font-bold text-amber-950">
-                  <span class="material-symbols-outlined text-amber-600 text-base">emoji_events</span>
+            <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-2.5 text-xs">
+              <div class="flex items-center justify-between mb-0.5">
+                <div class="flex items-center gap-1 font-bold text-amber-950">
+                  <span class="material-symbols-outlined text-amber-600 text-sm">emoji_events</span>
                   <span>${t('firstPlaceLabel')}: ${winners[0].name}</span>
                 </div>
-                <span class="font-mono font-bold text-primary">${winners[0].ticketNumber || ''}</span>
+                <span class="font-mono font-bold text-primary text-[11px]">${winners[0].ticketNumber || ''}</span>
               </div>
-              <p class="text-[11px] text-amber-800 font-mono">${winners[0].email || ''}</p>
+              <p class="text-[10px] text-amber-800 font-mono">${winners[0].email || ''}</p>
             </div>
           ` : `
-            <div class="bg-slate-50 rounded-xl p-3 mb-3 text-xs text-slate-500">
+            <div class="bg-slate-50 rounded-xl p-2.5 text-xs text-slate-500">
               ${t('checkingWinners')}
             </div>
           `}
 
           ${refundedCount > 0 ? `
             <!-- Refunded Group Participants Notice -->
-            <div class="px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between text-xs">
+            <div class="mt-2 px-2.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between text-[11px]">
               <span class="text-amber-900 font-semibold flex items-center gap-1">
                 <span class="material-symbols-outlined text-sm text-amber-600">undo</span>
                 ${t('incompleteGroupLabel', { n: refundedCount })}
@@ -213,12 +211,12 @@ function renderHistoryCard(product, shippingInfos = []) {
           ` : ''}
         </div>
 
-        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
-          <div class="flex items-center gap-1.5 text-gray-500 text-xs">
-            <span class="material-symbols-outlined text-base">groups</span>
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <div class="flex items-center gap-1 text-gray-500 text-[11px]">
+            <span class="material-symbols-outlined text-sm">groups</span>
             <span class="font-bold">${t('joinedCountLabel', { n: (product.totalParticipants || 0).toLocaleString() })}</span>
           </div>
-          <button class="flex items-center gap-1 text-primary font-bold text-xs hover:underline cursor-pointer" onclick="window.__showHistoryParticipants('${product.id}')">
+          <button class="flex items-center gap-0.5 text-primary font-bold text-[11px] hover:underline cursor-pointer" onclick="window.__showHistoryParticipants('${product.id}')">
             <span>${t('participantsOrderBtn')}</span>
             <span class="material-symbols-outlined text-sm">arrow_forward</span>
           </button>
@@ -273,19 +271,19 @@ export function render() {
   const products = [...closedRaffles, ...firestoreClosedProducts].sort((a, b) => (b.closedAt || 0) - (a.closedAt || 0));
 
   const html = `
-    <main class="pt-24 pb-32 max-w-[1200px] mx-auto px-container-margin page-enter">
-      <div class="mb-stack-lg">
-        <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-2">${t('historyTitle')}</h1>
-        <p class="font-body-lg text-body-lg text-on-surface-variant">${t('historySubtitle')}</p>
+    <main class="pt-4 sm:pt-6 pb-24 max-w-[1200px] mx-auto px-container-margin page-enter">
+      <div class="mb-4">
+        <h1 class="font-black text-xl sm:text-2xl text-on-surface mb-0.5">${t('historyTitle')}</h1>
+        <p class="text-xs sm:text-sm text-on-surface-variant">${t('historySubtitle')}</p>
       </div>
       ${products.length === 0 ? `
-        <div class="glass-card rounded-3xl p-12 text-center bg-white border border-slate-200">
-          <span class="material-symbols-outlined text-slate-400 text-6xl mb-4">history</span>
-          <h3 class="font-headline-sm text-lg text-gray-900 font-bold mb-2">${t('noClosedProducts')}</h3>
+        <div class="glass-card rounded-2xl p-8 text-center bg-white border border-slate-200">
+          <span class="material-symbols-outlined text-slate-400 text-4xl mb-2">history</span>
+          <h3 class="text-base text-gray-900 font-bold mb-1">${t('noClosedProducts')}</h3>
           <p class="text-xs text-gray-500">${t('noClosedProductsDesc')}</p>
         </div>
       ` : `
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
           ${products.map(p => renderHistoryCard(p, shippingInfos)).join('')}
         </div>
       `}

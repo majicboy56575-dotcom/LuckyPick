@@ -30,22 +30,19 @@ function renderLoginSection() {
   window.__openExternalForLogin = () => openInExternalBrowser();
 
   return `
-    <main class="pt-20 px-4 max-w-[500px] mx-auto pb-32 page-enter">
-      <div class="glass-card rounded-3xl p-8 shadow-xl text-center space-y-6 bg-white border border-slate-200">
+    <main class="pt-5 px-container-margin max-w-[460px] mx-auto pb-24 page-enter">
+      <div class="glass-card rounded-2xl p-5 shadow-lg text-center space-y-4 bg-white border border-slate-200">
         <!-- First-300 Instant Free Ticket Banner -->
-        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-amber-400/40 rounded-2xl p-3.5 text-left text-white shadow-sm">
+        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-amber-400/40 rounded-xl p-3 text-left text-white shadow-sm">
           <div class="inline-flex items-center gap-1 text-[10px] font-black text-amber-300 bg-amber-400/15 border border-amber-400/30 px-2 py-0.5 rounded-full mb-1">
             <span>🎁</span><span>${t('signupFreeTicketBadge')}</span>
           </div>
-          <p class="font-black text-xs sm:text-[13px] text-amber-300 leading-snug">${t('signupFreeTicketTitle')}</p>
+          <p class="font-black text-xs text-amber-300 leading-snug">${t('signupFreeTicketTitle')}</p>
         </div>
 
-        <div class="w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-1">
-          <span class="material-symbols-outlined text-3xl">${wantsSignup ? 'person_add' : 'lock'}</span>
-        </div>
         <div>
-          <h2 class="font-headline-sm text-2xl text-on-surface font-bold mb-1">${t('quickAccess')}</h2>
-          <p class="text-on-surface-variant text-sm">${t('loginSubtitle')}</p>
+          <h2 class="text-lg text-on-surface font-black mb-0.5">${t('quickAccess')}</h2>
+          <p class="text-on-surface-variant text-xs">${t('loginSubtitle')}</p>
         </div>
 
         <!-- Primary 3-Second Social Login (LINE first for global/Thai, Kakao first for Korean) -->
@@ -183,32 +180,32 @@ function renderSingleShippingModal(vaultItemId, itemTitle, itemImage, itemPrice)
   const taxAmount = isSpecialGift ? Math.round(Number(itemPrice) * 0.22) : 0;
 
   return `
-    <div class="fixed inset-0 z-[100] flex items-center justify-center p-4 modal-backdrop bg-black/60 backdrop-blur-sm" id="single-ship-modal" onclick="if(event.target===this)window.__closeSingleShipModal()">
-      <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in-95 flex flex-col max-h-[90vh]">
+    <div class="fixed inset-0 z-[100] flex items-center justify-center p-2.5 sm:p-4 modal-backdrop bg-black/60 backdrop-blur-sm" id="single-ship-modal" onclick="if(event.target===this)window.__closeSingleShipModal()">
+      <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 flex flex-col max-h-[90dvh]">
         <!-- Header -->
-        <div class="p-5 ${isSpecialGift ? 'bg-gradient-to-r from-amber-600 via-yellow-600 to-amber-700' : 'bg-gradient-to-r from-slate-900 to-indigo-950'} text-white flex justify-between items-center">
-          <div class="flex items-center gap-2">
-            <span class="w-8 h-8 rounded-xl ${isSpecialGift ? 'bg-slate-950 text-amber-300' : 'bg-primary text-white'} flex items-center justify-center font-bold">
+        <div class="px-4 py-3 ${isSpecialGift ? 'bg-gradient-to-r from-amber-600 via-yellow-600 to-amber-700' : 'bg-gradient-to-r from-slate-900 to-indigo-950'} text-white flex justify-between items-center shrink-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-7 h-7 rounded-lg ${isSpecialGift ? 'bg-slate-950 text-amber-300' : 'bg-primary text-white'} flex items-center justify-center font-bold shrink-0">
               <span class="material-symbols-outlined text-sm">${isSpecialGift ? 'card_giftcard' : 'local_shipping'}</span>
             </span>
-            <div>
-              <h3 class="font-bold text-base">${isSpecialGift ? '🎉 [스페셜 사은품 당첨] 정식 수령 절차' : '실물 상품 배송 신청 & 배송비 결제'}</h3>
-              <p class="text-[11px] text-white/90 truncate max-w-[280px]">${isSpecialGift ? '소득세법 제129조에 따른 고가 사은품 정식 수령 절차 안내' : itemTitle}</p>
+            <div class="min-w-0">
+              <h3 class="font-bold text-sm sm:text-base truncate">${isSpecialGift ? '🎉 [스페셜 사은품 당첨] 정식 수령 절차' : '실물 상품 배송 신청 & 배송비 결제'}</h3>
+              <p class="text-[11px] text-white/90 truncate">${isSpecialGift ? '소득세법 제129조에 따른 고가 사은품 정식 수령 절차 안내' : itemTitle}</p>
             </div>
           </div>
-          <button onclick="window.__closeSingleShipModal()" class="text-white/80 hover:text-white">
+          <button onclick="window.__closeSingleShipModal()" class="text-white/80 hover:text-white shrink-0 ml-2">
             <span class="material-symbols-outlined">close</span>
           </button>
         </div>
 
-        <div class="p-6 space-y-4 text-xs overflow-y-auto custom-scrollbar flex-1">
+        <div class="p-3.5 sm:p-4 space-y-3 text-xs overflow-y-auto custom-scrollbar flex-1">
           <!-- Item Card Header -->
-          <div class="flex items-center gap-3.5 p-3.5 bg-slate-50 border border-slate-200 rounded-2xl">
-            <img src="${itemImage}" class="w-14 h-14 rounded-xl object-cover border border-slate-200" alt="">
+          <div class="flex items-center gap-2.5 p-2.5 bg-slate-50 border border-slate-200 rounded-xl">
+            <img src="${itemImage}" class="w-12 h-12 rounded-lg object-contain bg-white border border-slate-200 p-0.5 shrink-0" alt="">
             <div class="min-w-0 flex-1">
               <span class="text-[9px] font-black px-1.5 py-0.5 rounded ${isSpecialGift ? 'bg-amber-400 text-slate-950' : 'bg-amber-100 text-amber-900'} border border-amber-200">${isSpecialGift ? '스페셜 사은품' : '100% 정품 보장'}</span>
-              <h4 class="font-extrabold text-sm text-gray-900 truncate mt-0.5">${itemTitle}</h4>
-              <p class="text-[11px] text-gray-500 font-mono">소비자 정가: <strong>₩${itemPrice.toLocaleString()}원</strong> (기본 택배 배송비: ₩3,000원)</p>
+              <h4 class="font-extrabold text-xs sm:text-sm text-gray-900 truncate mt-0.5">${itemTitle}</h4>
+              <p class="text-[10px] text-gray-500 font-mono">정가: <strong>₩${itemPrice.toLocaleString()}원</strong> · 배송비 ₩3,000원</p>
             </div>
           </div>
 
@@ -451,41 +448,41 @@ function renderSingleShippingModal(vaultItemId, itemTitle, itemImage, itemPrice)
 
 function renderPointsPaymentModal(points, amount) {
   return `
-    <div class="fixed inset-0 z-[100] flex items-center justify-center p-4 modal-backdrop" id="charge-pay-modal" onclick="if(event.target===this)window.__closeChargePayModal()">
-      <div class="bg-white w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-3xl shadow-2xl animate-in zoom-in-95 custom-scrollbar">
-        <div class="p-6 bg-slate-900 text-white flex justify-between items-center">
+    <div class="fixed inset-0 z-[100] flex items-center justify-center p-2.5 sm:p-4 modal-backdrop" id="charge-pay-modal" onclick="if(event.target===this)window.__closeChargePayModal()">
+      <div class="bg-white w-full max-w-md max-h-[88dvh] overflow-y-auto rounded-2xl shadow-2xl animate-in zoom-in-95 custom-scrollbar">
+        <div class="px-4 py-3 bg-slate-900 text-white flex justify-between items-center">
           <div>
-            <h3 class="font-bold text-lg">${t('chargeModalTitle')}</h3>
-            <p class="text-xs text-slate-400">${t('chargeModalSub')}</p>
+            <h3 class="font-bold text-base">${t('chargeModalTitle')}</h3>
+            <p class="text-[11px] text-slate-400">${t('chargeModalSub')}</p>
           </div>
           <button onclick="window.__closeChargePayModal()" class="text-slate-400 hover:text-white">
             <span class="material-symbols-outlined">close</span>
           </button>
         </div>
 
-        <div class="p-6 space-y-4">
-          <div class="p-4 bg-amber-50/70 border border-amber-200 rounded-2xl flex justify-between items-center">
+        <div class="p-4 space-y-3">
+          <div class="px-3.5 py-2.5 bg-amber-50/70 border border-amber-200 rounded-xl flex justify-between items-center">
             <div>
-              <span class="text-[10px] text-amber-800 font-bold uppercase block">CHARGE AMOUNT</span>
-              <span class="font-black text-2xl text-amber-600 font-mono">+₩${points.toLocaleString()} P</span>
+              <span class="text-[9px] text-amber-800 font-bold uppercase block">CHARGE AMOUNT</span>
+              <span class="font-black text-xl text-amber-600 font-mono">+₩${points.toLocaleString()} P</span>
             </div>
             <div class="text-right">
               <span class="text-[10px] text-gray-500 font-bold block">${t('paidAmountLabel')}</span>
-              <span class="font-bold text-base text-gray-900 font-mono">₩${amount.toLocaleString()}${t('wonUnit')}</span>
+              <span class="font-bold text-sm text-gray-900 font-mono">₩${amount.toLocaleString()}${t('wonUnit')}</span>
             </div>
           </div>
 
-          <div class="space-y-2.5">
+          <div class="space-y-2">
             ${isBankTransferEnabled() ? `
             <!-- 0. Popbill Auto Bank Transfer -->
-            <button onclick="window.__executeChargePayment(${points}, ${amount}, 'bank_transfer')" class="w-full p-4 bg-gradient-to-r from-emerald-50 to-teal-50 hover:from-emerald-100 hover:to-teal-100 border-2 border-emerald-300 rounded-2xl flex items-center justify-between transition-colors text-left group cursor-pointer">
-              <div class="flex items-center gap-3">
-                <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">
-                  <span class="material-symbols-outlined text-xl">account_balance</span>
+            <button onclick="window.__executeChargePayment(${points}, ${amount}, 'bank_transfer')" class="w-full p-3 bg-gradient-to-r from-emerald-50 to-teal-50 hover:from-emerald-100 hover:to-teal-100 border-2 border-emerald-300 rounded-xl flex items-center justify-between transition-colors text-left group cursor-pointer">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-600 to-teal-600 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">
+                  <span class="material-symbols-outlined text-lg">account_balance</span>
                 </span>
                 <div>
                   <div class="flex items-center gap-1.5">
-                    <h4 class="font-black text-sm text-emerald-950">${btT('chargeOptTitle')}</h4>
+                    <h4 class="font-black text-xs sm:text-sm text-emerald-950">${btT('chargeOptTitle')}</h4>
                     <span class="text-[9px] font-black bg-emerald-600 text-white px-1.5 py-0.5 rounded-full">${btT('chargeOptBadge')}</span>
                   </div>
                   <p class="text-[11px] text-emerald-700">${btT('chargeOptSub')}</p>
@@ -496,13 +493,13 @@ function renderPointsPaymentModal(points, amount) {
             ` : ''}
 
             <!-- 1. Danal Card -->
-            <button onclick="window.__executeChargePayment(${points}, ${amount}, 'danal_card')" class="w-full p-4 bg-gradient-to-r from-blue-50/80 to-indigo-50/80 hover:from-blue-100 hover:to-indigo-100 border border-blue-200/90 rounded-2xl flex items-center justify-between transition-colors text-left group">
-              <div class="flex items-center gap-3">
-                <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center font-bold text-sm shadow-xs">
-                  <span class="material-symbols-outlined text-xl">credit_card</span>
+            <button onclick="window.__executeChargePayment(${points}, ${amount}, 'danal_card')" class="w-full p-3 bg-gradient-to-r from-blue-50/80 to-indigo-50/80 hover:from-blue-100 hover:to-indigo-100 border border-blue-200/90 rounded-xl flex items-center justify-between transition-colors text-left group">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">
+                  <span class="material-symbols-outlined text-lg">credit_card</span>
                 </span>
                 <div>
-                  <h4 class="font-bold text-sm text-gray-900 group-hover:text-primary">${t('creditCardPayTitle')}</h4>
+                  <h4 class="font-bold text-xs sm:text-sm text-gray-900 group-hover:text-primary">${t('creditCardPayTitle')}</h4>
                   <p class="text-[11px] text-gray-500">${t('creditCardPaySub')}</p>
                 </div>
               </div>
@@ -511,7 +508,7 @@ function renderPointsPaymentModal(points, amount) {
           </div>
         </div>
 
-        <div class="p-4 bg-gray-50 border-t border-gray-100 text-center">
+        <div class="py-2.5 px-4 bg-gray-50 border-t border-gray-100 text-center">
           <button onclick="window.__closeChargePayModal()" class="text-xs font-bold text-gray-500 hover:text-gray-800">
             ${t('close')}
           </button>
@@ -523,20 +520,20 @@ function renderPointsPaymentModal(points, amount) {
 function renderVaultTab(vault) {
   if (vault.length === 0) {
     return `
-      <div class="bg-white rounded-3xl p-12 text-center border border-slate-200 shadow-sm">
-        <div class="w-20 h-20 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
-          <span class="material-symbols-outlined text-4xl">inventory_2</span>
+      <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 shadow-sm">
+        <div class="w-14 h-14 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+          <span class="material-symbols-outlined text-3xl">inventory_2</span>
         </div>
-        <h3 class="font-bold text-lg text-gray-900 mb-1">${t('vaultEmptyTitle')}</h3>
-        <p class="text-xs text-gray-500 mb-6">${t('vaultEmptyDesc')}</p>
-        <button onclick="window.location.hash='#home'" class="px-6 py-3 bg-primary text-white font-bold rounded-2xl text-xs shadow-md hover:opacity-95">
+        <h3 class="font-bold text-base text-gray-900 mb-1">${t('vaultEmptyTitle')}</h3>
+        <p class="text-xs text-gray-500 mb-4">${t('vaultEmptyDesc')}</p>
+        <button onclick="window.location.hash='#home'" class="px-5 py-2.5 bg-primary text-white font-bold rounded-xl text-xs shadow-sm hover:opacity-95">
           ${t('browsePopularBtn')}
         </button>
       </div>`;
   }
 
   return `
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
       ${vault.map(item => {
         const isStored = item.status === 'in_vault';
         const isPendingShip = item.status === 'shipping_requested';
@@ -565,24 +562,24 @@ function renderVaultTab(vault) {
         const displayTierName = item.tierName ? item.tierName.replace(/럭키박스/g, '픽') : 'Pick';
 
         return `
-          <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm flex flex-col justify-between hover:shadow-md transition-all">
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-sm flex flex-col justify-between hover:shadow-md transition-all">
             <div>
-              <div class="flex justify-between items-center mb-3">
+              <div class="flex justify-between items-center mb-2">
                 <span class="text-[10px] font-bold text-gray-400">${t('acquiredFrom', { tier: displayTierName })}</span>
-                <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1">
                   ${currentBadge}
-                  <button type="button" onclick="window.__deleteVaultItem('${item.id}', '${item.title.replace(/'/g, "\\'")}')" class="p-1 text-slate-300 hover:text-red-500 rounded-lg transition-colors cursor-pointer">
+                  <button type="button" onclick="window.__deleteVaultItem('${item.id}', '${item.title.replace(/'/g, "\\'")}')" class="p-0.5 text-slate-300 hover:text-red-500 rounded-lg transition-colors cursor-pointer">
                     <span class="material-symbols-outlined text-sm">delete</span>
                   </button>
                 </div>
               </div>
 
-              <div class="flex gap-3.5 items-center mb-4">
-                <img src="${item.imageUrl}" class="w-20 h-20 object-cover rounded-xl border border-slate-200 shadow-xs" alt="${item.title}">
+              <div class="flex gap-3 items-center mb-2.5">
+                <img src="${item.imageUrl}" class="w-16 h-16 object-contain bg-slate-50 p-1 rounded-xl border border-slate-200 shadow-xs shrink-0" alt="${item.title}">
                 <div class="min-w-0">
                   <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">${item.grade || 'NORMAL'}</span>
-                  <h4 class="font-extrabold text-sm text-gray-900 mt-1 leading-snug line-clamp-2">${item.title}</h4>
-                  <p class="text-xs text-gray-500 mt-1">${t('retail')}: <strong class="text-gray-900">₩${item.retailPrice.toLocaleString()}${t('wonUnit')}</strong></p>
+                  <h4 class="font-extrabold text-sm text-gray-900 mt-0.5 leading-snug line-clamp-2">${item.title}</h4>
+                  <p class="text-[11px] text-gray-500 mt-0.5">${t('retail')}: <strong class="text-gray-900">₩${item.retailPrice.toLocaleString()}${t('wonUnit')}</strong></p>
                 </div>
               </div>
             </div>
@@ -654,17 +651,17 @@ function renderVaultTab(vault) {
 
 function renderTicketsTab(unassignedCount, appliedTickets) {
   return `
-    <div class="space-y-6">
+    <div class="space-y-4">
       <!-- Unassigned Golden Tickets Wallet Balance -->
-      <div class="bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 text-slate-950 rounded-3xl p-6 shadow-xl border border-amber-300 flex flex-wrap items-center justify-between gap-4">
+      <div class="bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 text-slate-950 rounded-2xl p-4 shadow-md border border-amber-300 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="text-[10px] font-black uppercase tracking-widest bg-slate-950 text-amber-300 px-2.5 py-0.5 rounded-full">
+          <span class="text-[9px] font-black uppercase tracking-widest bg-slate-950 text-amber-300 px-2 py-0.5 rounded-full">
             MY GOLDEN WALLET
           </span>
-          <h3 class="text-2xl font-black mt-2">${t('myUnassignedTickets', { n: unassignedCount })}</h3>
-          <p class="text-xs text-slate-900/80 mt-0.5">${t('myUnassignedDesc')}</p>
+          <h3 class="text-lg sm:text-xl font-black mt-1">${t('myUnassignedTickets', { n: unassignedCount })}</h3>
+          <p class="text-[11px] text-slate-900/80">${t('myUnassignedDesc')}</p>
         </div>
-        <button onclick="window.location.hash='#home'" class="px-6 py-3.5 bg-slate-950 hover:bg-slate-900 text-white font-extrabold rounded-2xl text-xs shadow-lg transition-all active:scale-95 flex items-center gap-1.5">
+        <button onclick="window.location.hash='#home'" class="px-4 py-2.5 bg-slate-950 hover:bg-slate-900 text-white font-extrabold rounded-xl text-xs shadow-md transition-all active:scale-95 flex items-center gap-1">
           <span class="material-symbols-outlined text-base">add_circle</span>
           ${t('goApplySpecialBtn')}
         </button>
@@ -672,13 +669,13 @@ function renderTicketsTab(unassignedCount, appliedTickets) {
 
       <!-- Applied Tickets History -->
       <div>
-        <h4 class="font-black text-lg text-gray-900 mb-3">${t('appliedTicketsListTitle', { n: appliedTickets.length })}</h4>
+        <h4 class="font-black text-base text-gray-900 mb-2.5">${t('appliedTicketsListTitle', { n: appliedTickets.length })}</h4>
         ${appliedTickets.length === 0 ? `
-          <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-xs text-gray-500">
+          <div class="bg-white rounded-2xl p-6 text-center border border-slate-200 text-xs text-gray-500">
             ${t('noAppliedTickets')}
           </div>
         ` : `
-          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
             ${appliedTickets.map(tk => {
               const status = tk.resolvedStatus || 'active';
               
@@ -731,15 +728,14 @@ function renderTicketsTab(unassignedCount, appliedTickets) {
               }
 
               return `
-                <div class="bg-white rounded-2xl border-2 ${borderClass} p-4 shadow-sm flex flex-col justify-between relative overflow-hidden transition-all">
-                  <div class="absolute -right-6 -bottom-6 w-20 h-20 bg-amber-400/10 rounded-full pointer-events-none"></div>
+                <div class="bg-white rounded-xl border ${borderClass} p-3 shadow-xs flex flex-col justify-between relative overflow-hidden transition-all">
                   <div>
-                    <div class="flex justify-between items-center mb-2">
+                    <div class="flex justify-between items-center mb-1.5">
                       ${badgeHtml}
                       <span class="text-[9px] text-gray-400">${new Date(tk.appliedAt).toLocaleDateString()}</span>
                     </div>
-                    <p class="text-xs font-bold text-gray-800 line-clamp-1 mb-2">${tk.raffleTitle}</p>
-                    <div class="p-2.5 bg-slate-900 text-amber-300 rounded-xl text-center font-mono font-black text-sm tracking-wider shadow-inner mb-2">
+                    <p class="text-xs font-bold text-gray-800 line-clamp-1 mb-1.5">${tk.raffleTitle}</p>
+                    <div class="py-1.5 px-2 bg-slate-900 text-amber-300 rounded-lg text-center font-mono font-black text-xs tracking-wider mb-1.5">
                       ${tk.ticketNumber}
                     </div>
                     <div class="flex justify-between items-center text-[10px] pt-1 border-t border-slate-100">
@@ -764,27 +760,27 @@ function renderChargeTab() {
   ];
 
   return `
-    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
+    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
       <div>
-        <h3 class="font-black text-xl text-gray-900">${t('chargeTitle')}</h3>
-        <p class="text-xs text-gray-500 mt-1">${t('chargeSub')}</p>
+        <h3 class="font-black text-base sm:text-lg text-gray-900">${t('chargeTitle')}</h3>
+        <p class="text-[11px] text-gray-500 mt-0.5">${t('chargeSub')}</p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
         ${pointsPackages.map(pkg => `
-          <div class="border-2 ${pkg.bonus > 0 ? 'border-emerald-200 hover:border-emerald-500' : 'border-slate-200 hover:border-primary'} rounded-2xl p-5 cursor-pointer transition-all hover:shadow-md flex flex-col justify-between group" onclick="window.__openChargePayModal(${pkg.pts + pkg.bonus}, ${pkg.price})">
+          <div class="border ${pkg.bonus > 0 ? 'border-emerald-300 hover:border-emerald-500' : 'border-slate-200 hover:border-primary'} rounded-xl p-3 sm:p-4 cursor-pointer transition-all hover:shadow-md flex flex-col justify-between group" onclick="window.__openChargePayModal(${pkg.pts + pkg.bonus}, ${pkg.price})">
             <div>
-              <span class="text-[11px] font-extrabold ${pkg.bonus > 0 ? 'bg-amber-100 text-amber-800 border border-amber-300' : 'bg-primary/10 text-primary'} px-2.5 py-0.5 rounded-full">${pkg.tag}</span>
-              <div class="mt-3">
-                <span class="text-[11px] font-bold text-gray-500 block">${t('paidAmountLabel')}</span>
-                <h4 class="font-black text-2xl text-slate-900 font-mono">₩${pkg.price.toLocaleString()}${t('wonUnit')}</h4>
+              <span class="text-[10px] font-extrabold ${pkg.bonus > 0 ? 'bg-amber-100 text-amber-800 border border-amber-300' : 'bg-primary/10 text-primary'} px-2 py-0.5 rounded-full inline-block">${pkg.tag}</span>
+              <div class="mt-2">
+                <span class="text-[10px] font-bold text-gray-500 block">${t('paidAmountLabel')}</span>
+                <h4 class="font-black text-lg sm:text-xl text-slate-900 font-mono leading-tight">₩${pkg.price.toLocaleString()}${t('wonUnit')}</h4>
               </div>
-              <div class="mt-2.5 px-3 py-2 rounded-xl ${pkg.bonus > 0 ? 'bg-emerald-50 border border-emerald-200 text-emerald-800' : 'bg-slate-50 border border-slate-200 text-slate-700'} flex items-center justify-between">
-                <span class="text-[11px] font-bold">${btT('creditPtsLabel')}</span>
-                <span class="font-black text-sm font-mono">+${(pkg.pts + pkg.bonus).toLocaleString()} P</span>
+              <div class="mt-2 px-2 py-1.5 rounded-lg ${pkg.bonus > 0 ? 'bg-emerald-50 border border-emerald-200 text-emerald-800' : 'bg-slate-50 border border-slate-200 text-slate-700'} flex items-center justify-between gap-1">
+                <span class="text-[10px] font-bold truncate">${btT('creditPtsLabel')}</span>
+                <span class="font-black text-xs font-mono shrink-0">+${(pkg.pts + pkg.bonus).toLocaleString()}P</span>
               </div>
             </div>
-            <button class="w-full mt-4 py-2.5 bg-slate-900 group-hover:bg-primary text-white font-black rounded-xl text-xs transition-colors shadow-xs">
+            <button class="w-full mt-2.5 py-2 bg-slate-900 group-hover:bg-primary text-white font-black rounded-lg text-[11px] transition-colors shadow-xs">
               ₩${pkg.price.toLocaleString()}${t('wonUnit')} ${t('chargeBtn')}
             </button>
           </div>
@@ -948,67 +944,68 @@ export function render() {
   const vault = getUserVault();
 
   const html = `
-    <main class="pt-8 pb-32 px-container-margin max-w-[1100px] mx-auto page-enter">
-      <!-- Profile Header Summary Card -->
-      <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-3xl p-6 md:p-8 shadow-xl mb-8 flex flex-wrap items-center justify-between gap-6 border border-slate-800">
-        <div class="flex items-center gap-4">
-          <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-400 to-yellow-500 text-slate-950 flex items-center justify-center font-black text-2xl shadow-md">
-            ${user.name ? user.name[0].toUpperCase() : 'U'}
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <h2 class="font-black text-xl text-white">${user.name}</h2>
-              <span class="text-[10px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40 px-2 py-0.5 rounded-full">VIP MEMBER</span>
+    <main class="pt-4 sm:pt-6 pb-24 px-container-margin max-w-[1100px] mx-auto page-enter">
+      <!-- Compact Profile Header Summary Card -->
+      <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-2xl p-4 sm:p-5 shadow-lg mb-4 space-y-3 border border-slate-800">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-tr from-amber-400 to-yellow-500 text-slate-950 flex items-center justify-center font-black text-lg shadow-sm shrink-0">
+              ${user.name ? user.name[0].toUpperCase() : 'U'}
             </div>
-            <p class="text-xs text-slate-400 font-mono mt-0.5">${user.email}</p>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <h2 class="font-black text-base sm:text-lg text-white truncate">${user.name}</h2>
+                <span class="text-[9px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40 px-1.5 py-0.5 rounded-full shrink-0">VIP</span>
+              </div>
+              <p class="text-[11px] text-slate-400 font-mono truncate">${user.email}</p>
+            </div>
           </div>
+          <button onclick="window.__doLogout()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer shrink-0" title="${t('secureLogout')}">
+            <span class="material-symbols-outlined text-base">logout</span>
+          </button>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
           <!-- Golden Tickets Summary Card -->
-          <div class="bg-gradient-to-r from-amber-500/20 to-yellow-500/10 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-amber-400/30 text-right cursor-pointer hover:border-amber-400 transition-all" onclick="window.location.hash='#home'">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] text-amber-300 font-extrabold flex items-center gap-1">
+          <div class="bg-gradient-to-r from-amber-500/20 to-yellow-500/10 px-3 py-2 rounded-xl border border-amber-400/30 cursor-pointer hover:border-amber-400 transition-all" onclick="window.location.hash='#home'">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] text-amber-300 font-extrabold flex items-center gap-0.5 truncate">
                 <span class="material-symbols-outlined text-xs">confirmation_number</span>
                 ${t('tabTickets')}
               </span>
-              <span class="text-[9px] text-amber-200 font-bold bg-amber-400/20 px-1.5 py-0.2 rounded">${t('participateNow')} &gt;</span>
+              <span class="text-[9px] text-amber-200 font-bold shrink-0">&gt;</span>
             </div>
-            <span class="font-black text-xl text-amber-400 font-mono mt-0.5 block">${unassignedTickets.toLocaleString()}${t('ticketUnit')}</span>
+            <span class="font-black text-lg text-amber-400 font-mono block leading-tight mt-0.5">${unassignedTickets.toLocaleString()}${t('ticketUnit')}</span>
           </div>
 
           <!-- Points Display Card -->
-          <div class="bg-white/10 backdrop-blur-md px-5 py-3 rounded-2xl border border-white/15 text-right">
-            <span class="text-[10px] text-gray-300 font-bold block">${t('myPointsLabel')}</span>
-            <span id="profile-points-display" class="font-black text-2xl text-amber-300 font-mono">₩${userPts.toLocaleString()} P</span>
+          <div class="bg-white/10 px-3 py-2 rounded-xl border border-white/15">
+            <span class="text-[10px] text-gray-300 font-bold block truncate">${t('myPointsLabel')}</span>
+            <span id="profile-points-display" class="font-black text-lg text-amber-300 font-mono block leading-tight mt-0.5">₩${userPts.toLocaleString()} P</span>
           </div>
 
-          <button onclick="window.__switchProfileTab('charge')" class="px-5 py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-black rounded-2xl text-xs shadow-md hover:from-amber-400 transition-all active:scale-95 flex items-center gap-1.5 cursor-pointer">
+          <button onclick="window.__switchProfileTab('charge')" class="col-span-2 sm:col-span-1 py-2.5 px-3 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-black rounded-xl text-xs shadow-sm hover:from-amber-400 transition-all active:scale-95 flex items-center justify-center gap-1 cursor-pointer">
             <span class="material-symbols-outlined text-base">add_circle</span>
             + ${t('tabCharge')}
-          </button>
-
-          <button onclick="window.__doLogout()" class="p-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer" title="${t('secureLogout')}">
-            <span class="material-symbols-outlined text-lg">logout</span>
           </button>
         </div>
       </div>
 
       <!-- Navigation Tabs (3 Tabs: Vault, Golden Tickets, Points Charge) -->
-      <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-4 mb-6">
-        <button onclick="window.__switchProfileTab('vault')" id="tab-btn-vault" class="px-5 py-2.5 rounded-2xl font-black text-xs transition-all flex items-center gap-1.5 cursor-pointer ${activeProfileTab === 'vault' ? 'bg-primary text-white shadow-md' : 'bg-white text-gray-600 hover:bg-slate-100'}">
-          <span class="material-symbols-outlined text-base">inventory_2</span>
-          ${t('tabVault')} (${vault.length})
+      <div class="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 sm:gap-2 border-b border-slate-200 pb-3 mb-4">
+        <button onclick="window.__switchProfileTab('vault')" id="tab-btn-vault" class="px-2.5 sm:px-4 py-2 rounded-xl font-black text-[11px] sm:text-xs transition-all flex items-center justify-center gap-1 cursor-pointer ${activeProfileTab === 'vault' ? 'bg-primary text-white shadow-sm' : 'bg-white text-gray-600 hover:bg-slate-100 border border-slate-200'}">
+          <span class="material-symbols-outlined text-sm sm:text-base">inventory_2</span>
+          <span class="truncate">${t('tabVault')} (${vault.length})</span>
         </button>
 
-        <button onclick="window.__switchProfileTab('tickets')" id="tab-btn-tickets" class="px-5 py-2.5 rounded-2xl font-black text-xs transition-all flex items-center gap-1.5 cursor-pointer ${activeProfileTab === 'tickets' ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 shadow-md font-extrabold' : 'bg-white text-gray-600 hover:bg-slate-100'}">
-          <span class="material-symbols-outlined text-base">confirmation_number</span>
-          ${t('tabTickets')} (${unassignedTickets}${t('ticketUnit')})
+        <button onclick="window.__switchProfileTab('tickets')" id="tab-btn-tickets" class="px-2.5 sm:px-4 py-2 rounded-xl font-black text-[11px] sm:text-xs transition-all flex items-center justify-center gap-1 cursor-pointer ${activeProfileTab === 'tickets' ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 shadow-sm font-extrabold' : 'bg-white text-gray-600 hover:bg-slate-100 border border-slate-200'}">
+          <span class="material-symbols-outlined text-sm sm:text-base">confirmation_number</span>
+          <span class="truncate">${t('tabTickets')} (${unassignedTickets})</span>
         </button>
 
-        <button onclick="window.__switchProfileTab('charge')" id="tab-btn-charge" class="px-5 py-2.5 rounded-2xl font-black text-xs transition-all flex items-center gap-1.5 cursor-pointer ${activeProfileTab === 'charge' ? 'bg-slate-900 text-white shadow-md' : 'bg-white text-gray-600 hover:bg-slate-100'}">
-          <span class="material-symbols-outlined text-base">payments</span>
-          ${t('tabCharge')}
+        <button onclick="window.__switchProfileTab('charge')" id="tab-btn-charge" class="px-2.5 sm:px-4 py-2 rounded-xl font-black text-[11px] sm:text-xs transition-all flex items-center justify-center gap-1 cursor-pointer ${activeProfileTab === 'charge' ? 'bg-slate-900 text-white shadow-sm' : 'bg-white text-gray-600 hover:bg-slate-100 border border-slate-200'}">
+          <span class="material-symbols-outlined text-sm sm:text-base">payments</span>
+          <span class="truncate">${t('tabCharge')}</span>
         </button>
       </div>
 
@@ -1029,9 +1026,9 @@ export function render() {
     const btnCharge = document.getElementById('tab-btn-charge');
 
     if (btnVault && btnTickets && btnCharge) {
-      btnVault.className = 'px-5 py-2.5 rounded-2xl font-black text-xs transition-all flex items-center gap-1.5 cursor-pointer ' + (tab === 'vault' ? 'bg-primary text-white shadow-md' : 'bg-white text-gray-600 hover:bg-slate-100');
-      btnTickets.className = 'px-5 py-2.5 rounded-2xl font-black text-xs transition-all flex items-center gap-1.5 cursor-pointer ' + (tab === 'tickets' ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 shadow-md font-extrabold' : 'bg-white text-gray-600 hover:bg-slate-100');
-      btnCharge.className = 'px-5 py-2.5 rounded-2xl font-black text-xs transition-all flex items-center gap-1.5 cursor-pointer ' + (tab === 'charge' ? 'bg-slate-900 text-white shadow-md' : 'bg-white text-gray-600 hover:bg-slate-100');
+      btnVault.className = 'px-2.5 sm:px-4 py-2 rounded-xl font-black text-[11px] sm:text-xs transition-all flex items-center justify-center gap-1 cursor-pointer ' + (tab === 'vault' ? 'bg-primary text-white shadow-sm' : 'bg-white text-gray-600 hover:bg-slate-100 border border-slate-200');
+      btnTickets.className = 'px-2.5 sm:px-4 py-2 rounded-xl font-black text-[11px] sm:text-xs transition-all flex items-center justify-center gap-1 cursor-pointer ' + (tab === 'tickets' ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 shadow-sm font-extrabold' : 'bg-white text-gray-600 hover:bg-slate-100 border border-slate-200');
+      btnCharge.className = 'px-2.5 sm:px-4 py-2 rounded-xl font-black text-[11px] sm:text-xs transition-all flex items-center justify-center gap-1 cursor-pointer ' + (tab === 'charge' ? 'bg-slate-900 text-white shadow-sm' : 'bg-white text-gray-600 hover:bg-slate-100 border border-slate-200');
     }
 
     if (content) {

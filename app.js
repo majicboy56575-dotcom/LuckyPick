@@ -10,9 +10,9 @@ import { getTicketRefundNotices, clearTicketRefundNotices, getSuperRaffles, getA
 import { executeUnboxingAnimation, openProductPurchaseModal, btT } from '/services/unboxing-modal.js';
 import { isPwaStandalone } from '/services/pwa-install.js'; // PWA: app install prompt (Android one-tap / iPhone guide / in-app browser escape)
 
-import * as homePage from './pages/home.js?v=20261214_V97';
-import * as historyPage from './pages/history.js?v=20261130_V72';
-import * as profilePage from './pages/profile.js?v=20261216_V103';
+import * as homePage from './pages/home.js?v=20261217_V109';
+import * as historyPage from './pages/history.js?v=20261217_V109';
+import * as profilePage from './pages/profile.js?v=20261217_V109';
 import * as adminPage from './pages/admin.js?v=20261216_V99';
 
 // --- Capture UTM / Ad Attribution Params on Landing (survives OAuth redirects) ---
@@ -40,7 +40,7 @@ import * as adminPage from './pages/admin.js?v=20261216_V99';
       };
       localStorage.setItem('lp_signup_utm', JSON.stringify(next));
     }
-  } catch (e) {}
+  } catch (e) { }
 })();
 
 window.__openBasicPurchaseFromWelcome = () => openProductPurchaseModal('box_basic');
@@ -126,13 +126,13 @@ function renderBottomNav(pageName) {
   return `
     <nav class="app-bottom-nav fixed bottom-0 left-0 right-0 w-full z-50 bg-white/95 backdrop-blur-md border-t border-slate-200/80 shadow-lg flex justify-around items-center">
       ${tabs.map(tab => {
-        const isActive = pageName === tab.key;
-        return `
+    const isActive = pageName === tab.key;
+    return `
           <a class="flex flex-col items-center justify-center ${isActive ? 'bg-primary text-white rounded-2xl px-5 py-1.5 shadow-sm' : 'text-slate-500 hover:text-primary px-3 py-1'} transition-all scale-95 active:scale-90" href="#${tab.key}">
             <span class="material-symbols-outlined text-[22px]">${tab.icon}</span>
             <span class="text-[11px] font-bold mt-0.5 whitespace-nowrap">${tab.label}</span>
           </a>`;
-      }).join('')}
+  }).join('')}
     </nav>`;
 }
 
@@ -206,7 +206,7 @@ function markNoticeDismissed(uid, keys) {
   const trimmed = Array.from(current).slice(-200);
   try {
     localStorage.setItem(`lp_raffle_notified_${uid}`, JSON.stringify(trimmed));
-  } catch (e) {}
+  } catch (e) { }
 }
 
 // Global Notification Handlers (Defined unconditionally at module top-level)
@@ -221,7 +221,7 @@ window.__dismissWelcomeEventModal = (noticeKey = '') => {
   if (docCache && docCache.welcomeEventNotice) {
     docCache.welcomeEventNotice.dismissed = true;
   }
-  dismissWelcomeEventNoticeServer().catch(() => {});
+  dismissWelcomeEventNoticeServer().catch(() => { });
 
   setTimeout(() => {
     const app = document.getElementById('app');
@@ -1088,7 +1088,7 @@ window.__toggleLangDropdown = (e, wrapperId = 'lang-dropdown-wrapper') => {
   const btn = document.getElementById(`${wrapperId}-btn`);
   if (menu && btn) {
     const isHidden = menu.classList.contains('hidden');
-    
+
     // Close any other open dropdowns
     document.querySelectorAll('[id$="-menu"]').forEach(m => m.classList.add('hidden'));
     document.querySelectorAll('.lang-chevron-icon').forEach(c => c.style.transform = 'rotate(0deg)');
