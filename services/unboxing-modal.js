@@ -69,6 +69,7 @@ const BT_I18N = {
     taxBtnShort: '제세공과금 22% 계좌이체 자동확인하기',
     taxHelper: '위 버튼으로 제세공과금을 이체하신 뒤, 아래에서 배송비 결제 및 배송 접수를 진행하세요.',
     creditPtsLabel: '적립 포인트',
+    welcomeBuy1000Btn: '🎁 내 4,000원 쓰고 단 1,000원에 구매하기 (응모권 2장)',
     alertChargeOk: '🎉 [계좌이체 포인트 충전 완료]\n₩{added}P 가 즉시 충전되었습니다!\n현재 잔액: ₩{newPts}P',
     alertShipOk: '🎉 [배송비 계좌이체 자동확인 완료]\n\n• 상품: {title}\n• 결제 배송비: ₩{fee}원\n\n입금이 자동 확인되어 배송 요청이 정상 접수되었습니다!',
     alertTaxOk: '🎉 [제세공과금(22%) 계좌이체 자동확인 완료]\n\n• 상품: {title}\n• 납부 세액: ₩{tax}원\n\n제세공과금 입금이 자동 승인되었습니다. 곧 안전하게 발송됩니다!',
@@ -112,6 +113,7 @@ const BT_I18N = {
     taxBtnShort: 'Transfer 22% Tax (Auto-Confirm)',
     taxHelper: 'Transfer the 22% tax above, then select a shipping fee method below.',
     creditPtsLabel: 'Points Credited',
+    welcomeBuy1000Btn: '🎁 Use ₩4,000 Credit → Buy for ₩1,000 (2 Tickets)',
     alertChargeOk: '🎉 [Bank Transfer Recharge Complete]\n+₩{added}P has been credited!\nBalance: ₩{newPts}P',
     alertShipOk: '🎉 [Shipping Fee Confirmed]\n\n• Item: {title}\n• Fee: ₩{fee}\n\nYour shipping request has been submitted!',
     alertTaxOk: '🎉 [22% Prize Tax Confirmed]\n\n• Item: {title}\n• Tax Paid: ₩{tax}\n\nYour prize tax is approved and shipment is being prepared!',
@@ -155,6 +157,7 @@ const BT_I18N = {
     taxBtnShort: 'Chuyển khoản thuế 22% (Tự động)',
     taxHelper: 'Chuyển thuế 22% bằng nút trên, sau đó chọn cách thanh toán phí ship bên dưới.',
     creditPtsLabel: 'Điểm nhận được',
+    welcomeBuy1000Btn: '🎁 Dùng 4.000₩ → Mua ngay chỉ 1.000₩ (Tặng 2 vé)',
     alertChargeOk: '🎉 [Nạp điểm thành công]\nĐã cộng +₩{added}P!\nSố dư hiện tại: ₩{newPts}P',
     alertShipOk: '🎉 [Đã xác nhận phí vận chuyển]\n\n• Sản phẩm: {title}\n• Phí ship: ₩{fee}\n\nYêu cầu giao hàng đã được tiếp nhận!',
     alertTaxOk: '🎉 [Đã xác nhận thuế 22%]\n\n• Sản phẩm: {title}\n• Thuế đã nộp: ₩{tax}\n\nThuế đã được duyệt tự động, sản phẩm sẽ sớm được gửi đi!',
@@ -198,6 +201,7 @@ const BT_I18N = {
     taxBtnShort: 'โอนภาษี 22% (ยืนยันอัตโนมัติ)',
     taxHelper: 'โอนภาษี 22% ด้วยปุ่มด้านบน แล้วเลือกวิธีชำระค่าจัดส่งด้านล่าง',
     creditPtsLabel: 'พอยต์ที่ได้รับ',
+    welcomeBuy1000Btn: '🎁 ใช้ 4,000 วอน ซื้อแค่ 1,000 วอน (รับตั๋ว 2 ใบ)',
     alertChargeOk: '🎉 [เติมพอยต์สำเร็จ]\nได้รับ +₩{added}P แล้ว!\nยอดคงเหลือ: ₩{newPts}P',
     alertShipOk: '🎉 [ยืนยันค่าจัดส่งสำเร็จ]\n\n• สินค้า: {title}\n• ค่าจัดส่ง: ₩{fee}\n\nรับคำขอจัดส่งเรียบร้อยแล้ว!',
     alertTaxOk: '🎉 [ยืนยันภาษี 22% สำเร็จ]\n\n• สินค้า: {title}\n• ยอดภาษี: ₩{tax}\n\nอนุมัติภาษีอัตโนมัติแล้ว กำลังเตรียมจัดส่ง!',
@@ -241,6 +245,7 @@ const BT_I18N = {
     taxBtnShort: 'Transferir impuesto 22% (Auto)',
     taxHelper: 'Transfiere el impuesto arriba y luego elige cómo pagar el envío abajo.',
     creditPtsLabel: 'Puntos acreditados',
+    welcomeBuy1000Btn: '🎁 Usar ₩4,000 → Comprar por ₩1,000 (2 Boletos)',
     alertChargeOk: '🎉 [Recarga completada]\n¡Se acreditaron +₩{added}P!\nSaldo: ₩{newPts}P',
     alertShipOk: '🎉 [Envío confirmado]\n\n• Producto: {title}\n• Envío: ₩{fee}\n\n¡Solicitud de envío registrada!',
     alertTaxOk: '🎉 [Impuesto 22% confirmado]\n\n• Producto: {title}\n• Impuesto: ₩{tax}\n\n¡Aprobado automáticamente! Preparando envío.',
@@ -284,6 +289,7 @@ const BT_I18N = {
     taxBtnShort: 'Оплатить налог 22% (Авто)',
     taxHelper: 'Оплатите налог кнопкой выше, затем выберите оплату доставки ниже.',
     creditPtsLabel: 'Будет начислено',
+    welcomeBuy1000Btn: '🎁 Списать ₩4,000 → Купить за ₩1,000 (2 билета)',
     alertChargeOk: '🎉 [Пополнение выполнено]\nНачислено +₩{added}P!\nБаланс: ₩{newPts}P',
     alertShipOk: '🎉 [Доставка оплачена]\n\n• Товар: {title}\n• Доставка: ₩{fee}\n\nЗаявка на доставку принята!',
     alertTaxOk: '🎉 [Налог 22% подтверждён]\n\n• Товар: {title}\n• Налог: ₩{tax}\n\nНалог одобрен автоматически, готовим отправку!',
@@ -327,6 +333,7 @@ const BT_I18N = {
     taxBtnShort: 'Transfer Pajak 22% (Otomatis)',
     taxHelper: 'Transfer pajak 22% di atas, lalu pilih metode pembayaran ongkir di bawah.',
     creditPtsLabel: 'Poin Diterima',
+    welcomeBuy1000Btn: '🎁 Pakai ₩4,000 → Beli Hanya ₩1,000 (2 Tiket)',
     alertChargeOk: '🎉 [Isi Poin Berhasil]\n+₩{added}P telah ditambahkan!\nSaldo: ₩{newPts}P',
     alertShipOk: '🎉 [Ongkir Terkonfirmasi]\n\n• Produk: {title}\n• Ongkir: ₩{fee}\n\nPermintaan pengiriman berhasil diproses!',
     alertTaxOk: '🎉 [Pajak 22% Terkonfirmasi]\n\n• Produk: {title}\n• Pajak: ₩{tax}\n\nDisetujui otomatis! Pengiriman sedang disiapkan.',
@@ -496,33 +503,35 @@ export function openProductPurchaseModal(itemId, tierId) {
               const cardRemainder = Math.max(100, price - ptsToUse);
               const bankHybridLabel = btT('hybridBtn', { pts: ptsToUse.toLocaleString(), card: cardRemainder.toLocaleString() });
               return `
-                <button onclick="window.__processDirectPayment('${tier.id}', ${cardRemainder}, 'danal_card', '${item.id}', ${ptsToUse})" class="w-full py-3 sm:py-3.5 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black rounded-2xl shadow-lg shadow-amber-500/20 active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs sm:text-sm">
-                  <span class="material-symbols-outlined text-lg sm:text-xl">credit_card</span>
-                  <span>${t('payHybridCardBtn', { pts: ptsToUse.toLocaleString(), card: cardRemainder.toLocaleString() })}</span>
-                </button>
                 ${ENABLE_BANK_TRANSFER ? `
-                <button onclick="window.__openBankTransferCheckout('${tier.id}', '${item.id}', ${ptsToUse})" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-2xl shadow-md active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs sm:text-sm">
-                  <span class="material-symbols-outlined text-base sm:text-lg">account_balance</span>
+                <button onclick="window.__openBankTransferCheckout('${tier.id}', '${item.id}', ${ptsToUse})" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black rounded-2xl shadow-lg shadow-emerald-500/25 active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs sm:text-sm">
+                  <span class="material-symbols-outlined text-lg sm:text-xl">account_balance</span>
                   <span>${bankHybridLabel}</span>
                 </button>
                 ` : ''}
+                <button onclick="window.__processDirectPayment('${tier.id}', ${cardRemainder}, 'danal_card', '${item.id}', ${ptsToUse})" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-extrabold rounded-2xl active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs">
+                  <span class="material-symbols-outlined text-base">credit_card</span>
+                  <span>${t('payHybridCardBtn', { pts: ptsToUse.toLocaleString(), card: cardRemainder.toLocaleString() })}</span>
+                </button>
               `;
             })() : `
               <div class="p-2.5 bg-red-50 border border-red-200 rounded-xl text-[11px] text-red-700 text-left">
                 ${t('insufficientPointsNotice')}
               </div>
               ${ENABLE_BANK_TRANSFER ? `
-              <button onclick="window.__openBankTransferCheckout('${tier.id}', '${item.id}', 0)" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-2xl shadow-md active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs sm:text-sm">
-                <span class="material-symbols-outlined text-base sm:text-lg">account_balance</span>
+              <button onclick="window.__openBankTransferCheckout('${tier.id}', '${item.id}', 0)" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black rounded-2xl shadow-lg shadow-emerald-500/25 active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs sm:text-sm">
+                <span class="material-symbols-outlined text-lg sm:text-xl">account_balance</span>
                 <span>${btT('fullBtn', { price: price.toLocaleString() })}</span>
               </button>
               ` : ''}
             `}
 
-            <button onclick="window.__processDirectPayment('${tier.id}', ${price}, 'danal_card', '${item.id}', 0)" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-2xl shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 text-xs cursor-pointer">
+            ${(hasEnoughPoints || currentPts === 0) ? `
+            <button onclick="window.__processDirectPayment('${tier.id}', ${price}, 'danal_card', '${item.id}', 0)" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-2xl shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 text-xs cursor-pointer">
               <span class="material-symbols-outlined text-sm">credit_card</span>
               <span>${t('payWithCardDirectBtn')}</span>
             </button>
+            ` : ''}
           </div>
           <div class="text-center pt-0.5">
             <button onclick="window.__closePurchaseModal()" class="text-xs font-bold text-gray-400 hover:text-gray-600 cursor-pointer py-1 px-4">

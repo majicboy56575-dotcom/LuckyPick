@@ -7,7 +7,7 @@ import { getCurrentAuthUser, waitForAuth, isAdmin, handleKakaoCallback, signInWi
 import { getClosedProducts, getCurrentUser, getCurrentUserDocCache, chargeUserPointsServer, requestVaultShippingServer, dismissWelcomeEventNoticeServer } from './services/firestore.js';
 import { handleDanalSuccess } from '/services/payment.js';
 import { getTicketRefundNotices, clearTicketRefundNotices, getSuperRaffles, getAppliedGoldenTickets, setUserPoints, setAvailableGoldenTicketsCount, getUserPoints, getAvailableGoldenTicketsCount } from './services/randombox.js';
-import { executeUnboxingAnimation } from '/services/unboxing-modal.js';
+import { executeUnboxingAnimation, openProductPurchaseModal, btT } from '/services/unboxing-modal.js';
 import { isPwaStandalone } from '/services/pwa-install.js'; // PWA: app install prompt (Android one-tap / iPhone guide / in-app browser escape)
 
 import * as homePage from './pages/home.js?v=20261214_V97';
@@ -43,6 +43,7 @@ import * as adminPage from './pages/admin.js?v=20261216_V99';
   } catch (e) {}
 })();
 
+window.__openBasicPurchaseFromWelcome = () => openProductPurchaseModal('box_basic');
 window.__quickKakaoLogin = (redirectTarget = 'home') => signInWithKakao(redirectTarget);
 window.__quickLineLogin = (redirectTarget = 'home') => signInWithLine(redirectTarget);
 window.__quickGoogleLogin = async (redirectTarget = 'home') => {
@@ -345,8 +346,8 @@ function renderDrawResultNotification() {
             </div>
             ` : ''}
             <div class="flex flex-col gap-2">
-              <button onclick="window.__dismissWelcomeEventModal('${wKey}'); window.location.hash='#home'; setTimeout(() => window.__scrollToBoxLineup && window.__scrollToBoxLineup(), 180);" class="w-full py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-black rounded-2xl text-xs shadow-md hover:opacity-95 active:scale-95 transition-all cursor-pointer">
-                ${t('welcomeEventEnterBtn')}
+              <button onclick="window.__dismissWelcomeEventModal('${wKey}'); ${isPointsReward ? `window.location.hash='#home'; setTimeout(() => window.__openBasicPurchaseFromWelcome && window.__openBasicPurchaseFromWelcome(), 180);` : `window.location.hash='#home'; setTimeout(() => window.__scrollToBoxLineup && window.__scrollToBoxLineup(), 180);`}" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black rounded-2xl text-xs shadow-md hover:opacity-95 active:scale-95 transition-all cursor-pointer">
+                ${isPointsReward ? btT('welcomeBuy1000Btn') : t('welcomeEventEnterBtn')}
               </button>
               <button onclick="window.__dismissWelcomeEventModal('${wKey}')" class="w-full py-2 text-slate-500 hover:text-slate-700 font-bold text-xs cursor-pointer">
                 ${t('close')}
