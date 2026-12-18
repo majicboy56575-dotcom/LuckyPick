@@ -1048,104 +1048,86 @@ export async function openGenericBankTransferModal(payload, options = {}) {
     const modalEl = document.getElementById('bank-transfer-modal');
     if (!modalEl) return;
     modalEl.innerHTML = `
-      <div class="bg-white w-full max-w-md max-h-[92dvh] rounded-2xl shadow-2xl overflow-hidden flex flex-col animate-in zoom-in-95">
-        <div class="px-4 py-3 bg-gradient-to-r from-emerald-600 to-teal-700 text-white flex justify-between items-center shrink-0">
-          <div class="min-w-0 pr-2">
-            <div class="flex items-center gap-1.5">
-              <span class="text-[9px] font-black bg-white/20 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
-                <span class="material-symbols-outlined text-[11px]">verified_user</span>
-                ${btT('officialBadge')}
-              </span>
-              ${order.isTest ? '<span class="text-[9px] font-black bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full">TEST MODE</span>' : ''}
-            </div>
-            <h3 class="text-sm sm:text-base font-black mt-0.5">${titleTxt}</h3>
-            <p class="text-[11px] text-emerald-100 truncate">${subTxt}</p>
+      <div class="bg-white w-full max-w-md max-h-[94dvh] rounded-2xl shadow-2xl overflow-hidden flex flex-col animate-in zoom-in-95">
+        <!-- Ultra-Slim 1-Row Header -->
+        <div class="px-3.5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-700 text-white flex justify-between items-center shrink-0">
+          <div class="min-w-0 pr-2 flex items-center gap-1.5 flex-wrap">
+            <span class="material-symbols-outlined text-base text-emerald-200 shrink-0">verified_user</span>
+            <h3 class="text-sm font-black truncate">${titleTxt}</h3>
+            ${order.isTest ? '<span class="text-[9px] font-black bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded-full">TEST</span>' : ''}
           </div>
-          <button onclick="window.__closeBankTransferModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer shrink-0">
-            <span class="material-symbols-outlined text-lg">close</span>
+          <button onclick="window.__closeBankTransferModal()" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-base">close</span>
           </button>
         </div>
 
-        <div class="p-3.5 sm:p-4 space-y-2.5 overflow-y-auto flex-1 custom-scrollbar">
-          <div id="bank-copy-toast" class="hidden text-center text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl py-1"></div>
+        <!-- 1-Screen Compact Body (No Scroll Needed on Mobile) -->
+        <div class="p-3 space-y-2 overflow-y-auto flex-1 custom-scrollbar">
+          <div id="bank-copy-toast" class="hidden text-center text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg py-1"></div>
 
           ${order.itemName ? `
-          <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl px-3 py-2 text-xs space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-emerald-800 font-bold shrink-0">${btT('itemLabel')}</span>
-              <span class="font-black text-emerald-950 truncate">${order.itemName}</span>
-            </div>
+          <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px]">
+            <span class="font-extrabold text-emerald-950 truncate">${order.itemName}</span>
             ${productEarnedTickets > 0 ? `
-            <div class="text-[11px] font-extrabold text-amber-800 bg-amber-100/80 border border-amber-200/80 rounded-lg px-2 py-1 text-center">
-              ${btT('benefitTickets', { n: productEarnedTickets })}
-            </div>
+            <span class="text-[10px] font-black text-amber-900 bg-amber-200/80 px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap">🎫 +${productEarnedTickets}${t('ticketUnit')}</span>
             ` : ''}
           </div>
           ` : ''}
 
-          <!-- STEP 1: Official Bank Account Card -->
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2 text-xs">
+          <!-- STEP 1: Compact Bank Account + Amount Card -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1.5 text-xs">
             <div class="flex justify-between items-center gap-2">
-              <span class="text-gray-500 font-semibold shrink-0">${btT('bankHolder')}</span>
-              <span class="font-black text-gray-900 text-right">${order.bank.bankName} · ${order.bank.accountHolder} ${btT('holderBrandSuffix')}</span>
+              <span class="font-bold text-gray-700 text-[11px] truncate">${order.bank.bankName} · ${order.bank.accountHolder} ${btT('holderBrandSuffix')}</span>
+              <span class="font-mono font-black text-base text-emerald-700 shrink-0">₩${Number(order.amount).toLocaleString()}${t('wonUnit')}</span>
             </div>
-            <div class="flex justify-between items-center gap-2 pt-1.5 border-t border-slate-200">
-              <div>
-                <span class="text-[10px] text-emerald-700 font-bold block">${btT('acctNum')}</span>
-                <span class="font-mono font-black text-sm sm:text-base text-gray-900">${order.bank.accountNumber}</span>
+            <div class="flex justify-between items-center gap-2 pt-1.5 border-t border-slate-200/80">
+              <div class="min-w-0">
+                <span class="text-[9px] text-emerald-700 font-bold block leading-none mb-0.5">${btT('acctNum')}${order.pointsToUse > 0 ? ` · ${btT('ptsDiscount', { pts: order.pointsToUse.toLocaleString() })}` : ''}</span>
+                <span class="font-mono font-black text-sm text-gray-900">${order.bank.accountNumber}</span>
               </div>
-              <button type="button" onclick="window.__copyBankText('${order.bank.accountNumberRaw}', '${btT('acctNum')}')" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-lg text-[11px] cursor-pointer active:scale-95 shrink-0">
+              <button type="button" onclick="window.__copyBankText('${order.bank.accountNumberRaw}', '${btT('acctNum')}')" class="px-2.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-lg text-[11px] cursor-pointer active:scale-95 shrink-0">
                 ${btT('copy')}
               </button>
             </div>
-            <div class="flex justify-between items-center gap-2 pt-1.5 border-t border-slate-200">
-              <span class="text-[11px] text-gray-500 font-semibold">${amountLabel}</span>
-              <span class="font-mono font-black text-base sm:text-lg text-emerald-700">₩${Number(order.amount).toLocaleString()}${t('wonUnit')}</span>
-            </div>
-            <p class="text-[10px] text-slate-500 font-medium pt-1 border-t border-slate-200/70">
-              💳 ${btT('allBanksHint')}
-            </p>
+            <p class="text-[10px] text-slate-500 font-medium leading-none pt-0.5">💳 ${btT('allBanksHint')}</p>
           </div>
 
-          <!-- STEP 2: Depositor Name Code (Clear Visual Example + Reassurance) -->
-          <div class="bg-amber-50 border-2 border-amber-400 rounded-xl p-2.5 space-y-1.5">
-            <p class="text-[11px] font-extrabold text-amber-950 leading-snug">${codeWarnTxt}</p>
-            <div class="text-[10px] font-bold text-amber-900 bg-amber-100/80 rounded-md px-2 py-1 text-center font-mono">
-              ${btT('codeExample', { code: order.depositorCode })}
+          <!-- STEP 2: Compact Depositor Name Code Card -->
+          <div class="bg-amber-50 border-2 border-amber-400 rounded-xl p-2 space-y-1">
+            <div class="flex items-center justify-between gap-1 flex-wrap">
+              <span class="text-[10px] font-extrabold text-amber-950">${btT('codeExample', { code: order.depositorCode })}</span>
             </div>
-            <div class="flex items-center justify-between bg-white border border-amber-300 rounded-lg px-3 py-2">
+            <div class="flex items-center justify-between bg-white border border-amber-300 rounded-lg px-2.5 py-1.5">
               <div>
-                <span class="text-[10px] text-amber-700 font-bold block">${btT('codeLabel')}</span>
-                <span class="font-mono font-black text-lg text-slate-900 tracking-wider">${order.depositorCode}</span>
+                <span class="text-[9px] text-amber-700 font-bold block leading-none">${btT('codeLabel')}</span>
+                <span class="font-mono font-black text-base text-slate-900 tracking-wider">${order.depositorCode}</span>
               </div>
-              <button type="button" onclick="window.__copyBankText('${order.depositorCode}', '${btT('codeLabel')}')" class="px-3 py-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-lg text-xs cursor-pointer active:scale-95 shrink-0">
+              <button type="button" onclick="window.__copyBankText('${order.depositorCode}', '${btT('codeLabel')}')" class="px-3 py-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-lg text-[11px] cursor-pointer active:scale-95 shrink-0">
                 ${btT('copyCode')}
               </button>
             </div>
-            <p class="text-[10px] text-amber-800/90 leading-tight">${btT('codeReassure')}</p>
+            <p class="text-[9.5px] text-amber-800 leading-tight">${btT('codeReassure')}</p>
           </div>
 
-          <!-- Official Business & Escrow Trust Box -->
-          <div class="bg-blue-50/70 border border-blue-200/80 rounded-xl px-3 py-2 text-[10px] text-slate-700 space-y-0.5 leading-snug">
-            <div class="flex items-center gap-1 font-extrabold text-blue-950 text-[11px]">
-              <span class="material-symbols-outlined text-[14px] text-blue-600">verified</span>
-              <span>${btT('trustTitle')}</span>
-            </div>
-            <p class="text-blue-900 font-semibold">${btT('trustLine1')}</p>
-            <p class="text-slate-500 font-mono text-[9.5px]">${btT('trustLine2')}</p>
+          <!-- Ultra-Slim Official Business & Escrow Trust Strip -->
+          <div class="bg-blue-50/70 border border-blue-200/80 rounded-xl px-2.5 py-1.5 text-[9.5px] text-slate-600 leading-tight space-y-0.5">
+            <p class="font-bold text-blue-950 flex items-center gap-1">
+              <span class="material-symbols-outlined text-[13px] text-blue-600 shrink-0">verified</span>
+              <span>${btT('trustLine1')}</span>
+            </p>
+            <p class="text-slate-500 font-mono text-[9px] pl-4">${btT('trustLine2')}</p>
           </div>
 
-          <div id="bank-verify-status" class="text-[11px] text-gray-500 text-center">
-            ${btT('statusHint')}
-          </div>
+          <div id="bank-verify-status" class="hidden text-[11px] text-center"></div>
         </div>
 
-        <div class="px-4 py-2.5 bg-white border-t border-slate-100 shrink-0 space-y-1">
-          <button id="bank-verify-btn" type="button" onclick="window.__verifyBankTransfer('${order.orderId}', false)" class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black rounded-xl shadow-md active:scale-95 transition-all flex items-center justify-center gap-1.5 text-sm cursor-pointer">
-            <span class="material-symbols-outlined text-lg">check_circle</span>
+        <!-- Compact Footer -->
+        <div class="px-3 py-2 bg-white border-t border-slate-100 shrink-0 space-y-1">
+          <button id="bank-verify-btn" type="button" onclick="window.__verifyBankTransfer('${order.orderId}', false)" class="w-full py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black rounded-xl shadow-md active:scale-95 transition-all flex items-center justify-center gap-1.5 text-sm cursor-pointer">
+            <span class="material-symbols-outlined text-base">check_circle</span>
             <span>${btT('verifyBtn')}</span>
           </button>
-          <button type="button" onclick="window.__closeBankTransferModal()" class="w-full py-1.5 text-[11px] font-bold text-gray-400 hover:text-gray-600 cursor-pointer">
+          <button type="button" onclick="window.__closeBankTransferModal()" class="w-full py-0.5 text-[10px] font-bold text-gray-400 hover:text-gray-600 cursor-pointer">
             ${btT('closeLater')}
           </button>
         </div>
