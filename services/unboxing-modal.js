@@ -42,17 +42,26 @@ const BT_I18N = {
     subShipping: '배송비를 입금하시면 자동으로 배송 접수가 완료됩니다',
     titleTax: '제세공과금(22%) 계좌이체 (자동확인)',
     subTax: '제세공과금(22%)을 입금하시면 자동으로 승인 처리됩니다',
-    codeWarn: '⚠️ 보내는 분(입금자명)에 아래 코드를 꼭 적어주셔야 자동 확인됩니다!',
+    codeWarn: 'STEP 2. 송금 시 "보내는 분 이름"에 아래 코드를 입력하세요',
+    officialBadge: '공식 사업자 계좌 · 자동확인',
+    holderBrandSuffix: '(럭키픽)',
+    allBanksHint: '토스 · 카카오뱅크 · 모든 은행앱 송금 가능 (수수료 0원)',
+    benefitTickets: '🎫 입금 즉시 골든티켓 +{n}장 지급 (에어팟 응모)',
+    codeExample: '보내는 분: 홍길동 ❌ → {code} ⭕',
+    codeReassure: '※ 본인 이름으로 보내셔도 확인 후 100% 정상 처리됩니다.',
+    trustTitle: '정식 등록 사업자 공식 계좌 (안심 결제)',
+    trustLine1: '현금영수증 · 세금계산서 정식 발행 가능 · 네이버파이낸셜 에스크로 가입',
+    trustLine2: '럭키픽(대표 이재영) · 사업자 803-05-03449 · 통신판매 제2026-화성새솔-0099호',
     itemLabel: '결제 항목',
     bankHolder: '은행 / 예금주',
-    acctNum: '입금 계좌번호',
-    exactAmt: '정확한 입금액',
+    acctNum: 'STEP 1. 입금 계좌번호',
+    exactAmt: '입금액',
     ptsDiscount: '({pts}P 할인 적용)',
-    copy: '복사',
+    copy: '계좌 복사',
     copied: '✅ {label} 복사 완료!',
     codeLabel: '입금자명 코드',
     copyCode: '코드 복사',
-    statusHint: '입금 완료 후 아래 버튼을 누르시면 즉시 확인됩니다 (15초마다 자동 확인 중)',
+    statusHint: '송금 후 아래 버튼을 누르면 즉시 확인됩니다 (15초 자동확인)',
     checking: '입금 내역 확인 중... (최대 10초)',
     notFoundYet: '아직 입금이 확인되지 않았습니다. 입금 후 10~30초 뒤 다시 눌러주세요.',
     verifyErr: '입금 확인 중 오류가 발생했습니다.',
@@ -86,13 +95,22 @@ const BT_I18N = {
     subShipping: 'Shipping request completes automatically once transferred',
     titleTax: 'Prize Tax (22%) Transfer (Auto)',
     subTax: '22% prize tax will be approved automatically once transferred',
-    codeWarn: '⚠️ Enter this exact code as the Sender Name / Memo for instant auto-confirm!',
+    codeWarn: 'STEP 2. Enter this code as the Sender Name when transferring',
+    officialBadge: 'OFFICIAL BUSINESS · AUTO',
+    holderBrandSuffix: '(LuckyPick)',
+    allBanksHint: 'Works with Toss, KakaoBank & all Korean bank apps (₩0 fee)',
+    benefitTickets: '🎫 +{n} Golden Tickets credited instantly (AirPods Raffle)',
+    codeExample: 'Sender Name: Your Name ❌ → {code} ⭕',
+    codeReassure: '※ Even if sent under your own name, we verify & process 100%.',
+    trustTitle: 'Verified Official Korean Business Account',
+    trustLine1: 'Cash Receipt & Tax Invoice available · Naver Financial Escrow protected',
+    trustLine2: 'LuckyPick (CEO Lee Jae-young) · Biz Reg 803-05-03449',
     itemLabel: 'Item',
     bankHolder: 'Bank / Holder',
-    acctNum: 'Account Number',
-    exactAmt: 'Exact Amount',
+    acctNum: 'STEP 1. Account Number',
+    exactAmt: 'Transfer Amount',
     ptsDiscount: '({pts}P applied)',
-    copy: 'Copy',
+    copy: 'Copy Acct',
     copied: '✅ {label} copied!',
     codeLabel: 'Sender Code',
     copyCode: 'Copy Code',
@@ -130,17 +148,26 @@ const BT_I18N = {
     subShipping: 'Yêu cầu giao hàng sẽ hoàn tất tự động sau khi chuyển khoản',
     titleTax: 'Chuyển khoản thuế giải thưởng 22% (Tự động)',
     subTax: 'Thuế 22% sẽ được xác nhận tự động ngay sau khi chuyển khoản',
-    codeWarn: '⚠️ Bắt buộc ghi đúng mã dưới đây vào tên người gửi (Nội dung) để xác nhận tự động!',
+    codeWarn: 'BƯỚC 2. Nhập mã này vào mục "Tên người gửi" khi chuyển khoản',
+    officialBadge: 'TK DOANH NGHIỆP · TỰ ĐỘNG',
+    holderBrandSuffix: '(LuckyPick)',
+    allBanksHint: 'Hỗ trợ Toss, KakaoBank & mọi app ngân hàng Hàn Quốc (Phí 0₩)',
+    benefitTickets: '🎫 Tặng ngay +{n} Vé Vàng (Bốc thăm AirPods)',
+    codeExample: 'Tên người gửi: Tên bạn ❌ → {code} ⭕',
+    codeReassure: '※ Nếu lỡ ghi tên bạn, chúng tôi vẫn xác minh & xử lý 100%.',
+    trustTitle: 'Tài khoản doanh nghiệp đăng ký chính thức',
+    trustLine1: 'Hỗ trợ biên lai & hóa đơn thuế · Bảo vệ người mua Naver Escrow',
+    trustLine2: 'LuckyPick (Lee Jae-young) · ĐKKD 803-05-03449',
     itemLabel: 'Mục thanh toán',
     bankHolder: 'Ngân hàng / Chủ TK',
-    acctNum: 'Số tài khoản',
-    exactAmt: 'Số tiền chính xác',
+    acctNum: 'BƯỚC 1. Số tài khoản',
+    exactAmt: 'Số tiền chuyển',
     ptsDiscount: '(Đã giảm {pts}P)',
-    copy: 'Sao chép',
+    copy: 'Chép STK',
     copied: '✅ Đã sao chép {label}!',
     codeLabel: 'Mã người gửi',
     copyCode: 'Chép mã',
-    statusHint: 'Sau khi chuyển khoản, bấm nút dưới để xác nhận ngay (tự kiểm tra mỗi 15 giây)',
+    statusHint: 'Chuyển xong bấm nút dưới để xác nhận ngay (tự kiểm tra 15s)',
     checking: 'Đang kiểm tra giao dịch... (tối đa 10 giây)',
     notFoundYet: 'Chưa thấy giao dịch. Vui lòng thử lại sau 10–30 giây.',
     verifyErr: 'Lỗi khi kiểm tra giao dịch.',
@@ -174,10 +201,19 @@ const BT_I18N = {
     subShipping: 'ระบบจะยืนยันคำขอจัดส่งอัตโนมัติทันทีหลังโอนเงิน',
     titleTax: 'โอนภาษีรางวัล 22% (อัตโนมัติ)',
     subTax: 'ระบบจะอนุมัติภาษี 22% อัตโนมัติทันทีหลังโอนเงิน',
-    codeWarn: '⚠️ กรุณาระบุรหัสนี้ในช่องชื่อผู้โอน (Memo/Sender) เพื่อยืนยันอัตโนมัติ!',
+    codeWarn: 'ขั้นที่ 2. ใส่รหัสนี้ในช่อง "ชื่อผู้โอน" ตอนโอนเงิน',
+    officialBadge: 'บัญชีธุรกิจทางการ · อัตโนมัติ',
+    holderBrandSuffix: '(LuckyPick)',
+    allBanksHint: 'โอนได้จาก Toss, KakaoBank และทุกแอปธนาคารเกาหลี (ฟรีค่าธรรมเนียม)',
+    benefitTickets: '🎫 รับทันที +{n} ตั๋วทอง (ลุ้น AirPods)',
+    codeExample: 'ชื่อผู้โอน: ชื่อของคุณ ❌ → {code} ⭕',
+    codeReassure: '※ หากโอนด้วยชื่อจริง ทางร้านตรวจสอบและดำเนินการให้ 100%',
+    trustTitle: 'บัญชีธุรกิจจดทะเบียนอย่างเป็นทางการ',
+    trustLine1: 'ออกใบเสร็จ/ใบกำกับภาษีได้ · คุ้มครองโดย Naver Financial Escrow',
+    trustLine2: 'LuckyPick (Lee Jae-young) · ทะเบียนธุรกิจ 803-05-03449',
     itemLabel: 'รายการชำระเงิน',
     bankHolder: 'ธนาคาร / ชื่อบัญชี',
-    acctNum: 'เลขที่บัญชี',
+    acctNum: 'ขั้นที่ 1. เลขที่บัญชี',
     exactAmt: 'ยอดโอนที่ถูกต้อง',
     ptsDiscount: '(ใช้ส่วนลด {pts}P)',
     copy: 'คัดลอก',
@@ -218,7 +254,16 @@ const BT_I18N = {
     subShipping: 'El envío se confirmará automáticamente al transferir',
     titleTax: 'Impuesto 22% por Transferencia (Automática)',
     subTax: 'El impuesto del 22% se aprobará automáticamente al transferir',
-    codeWarn: '⚠️ ¡Escribe este código exacto como Nombre del Remitente para confirmación automática!',
+    codeWarn: 'PASO 2. Pon este código como "Nombre del remitente" al transferir',
+    officialBadge: 'CUENTA OFICIAL · AUTO',
+    holderBrandSuffix: '(LuckyPick)',
+    allBanksHint: 'Funciona con Toss, KakaoBank y todos los bancos de Corea (₩0)',
+    benefitTickets: '🎫 +{n} Boletos Dorados al instante (Sorteo AirPods)',
+    codeExample: 'Remitente: Tu nombre ❌ → {code} ⭕',
+    codeReassure: '※ Si transfieres con tu nombre, lo verificamos y procesamos 100%.',
+    trustTitle: 'Cuenta comercial oficial verificada en Corea',
+    trustLine1: 'Recibo y factura fiscal disponibles · Protección Naver Financial Escrow',
+    trustLine2: 'LuckyPick (Lee Jae-young) · Reg. 803-05-03449',
     itemLabel: 'Concepto',
     bankHolder: 'Banco / Titular',
     acctNum: 'Número de cuenta',
@@ -262,7 +307,16 @@ const BT_I18N = {
     subShipping: 'Заявка на доставку оформится автоматически после перевода',
     titleTax: 'Налог 22% переводом (Авто)',
     subTax: 'Налог 22% подтвердится автоматически после перевода',
-    codeWarn: '⚠️ Обязательно укажите этот код в поле имени отправителя для автоподтверждения!',
+    codeWarn: 'ШАГ 2. Укажите этот код в поле "Имя отправителя" при переводе',
+    officialBadge: 'ОФИЦ. СЧЕТ · АВТО',
+    holderBrandSuffix: '(LuckyPick)',
+    allBanksHint: 'Работает с Toss, KakaoBank и всеми банками Кореи (комиссия 0₩)',
+    benefitTickets: '🎫 +{n} Золотых билетов сразу (розыгрыш AirPods)',
+    codeExample: 'Отправитель: Ваше имя ❌ → {code} ⭕',
+    codeReassure: '※ Даже если переведёте от своего имени — мы проверим и зачислим 100%.',
+    trustTitle: 'Официальный бизнес-счет в Корее',
+    trustLine1: 'Чек и налоговая накладная · Защита Naver Financial Escrow',
+    trustLine2: 'LuckyPick (Lee Jae-young) · Рег. 803-05-03449',
     itemLabel: 'Оплата',
     bankHolder: 'Банк / Получатель',
     acctNum: 'Номер счета',
@@ -306,7 +360,16 @@ const BT_I18N = {
     subShipping: 'Permintaan pengiriman diproses otomatis setelah transfer',
     titleTax: 'Transfer Pajak 22% (Otomatis)',
     subTax: 'Pajak hadiah 22% disetujui otomatis setelah transfer',
-    codeWarn: '⚠️ Wajib masukkan kode ini pada Nama Pengirim/Catatan untuk konfirmasi otomatis!',
+    codeWarn: 'LANGKAH 2. Masukkan kode ini pada "Nama Pengirim" saat transfer',
+    officialBadge: 'REKENING RESMI · OTOMATIS',
+    holderBrandSuffix: '(LuckyPick)',
+    allBanksHint: 'Bisa dari Toss, KakaoBank & semua aplikasi bank Korea (Biaya 0₩)',
+    benefitTickets: '🎫 +{n} Tiket Emas langsung masuk (Undian AirPods)',
+    codeExample: 'Nama Pengirim: Nama Anda ❌ → {code} ⭕',
+    codeReassure: '※ Jika terlanjur pakai nama sendiri, tetap kami proses 100%.',
+    trustTitle: 'Rekening Bisnis Resmi Terdaftar di Korea',
+    trustLine1: 'Kuitansi & faktur pajak tersedia · Dilindungi Naver Financial Escrow',
+    trustLine2: 'LuckyPick (Lee Jae-young) · Reg. 803-05-03449',
     itemLabel: 'Item',
     bankHolder: 'Bank / Pemilik',
     acctNum: 'Nomor Rekening',
@@ -975,14 +1038,24 @@ export async function openGenericBankTransferModal(payload, options = {}) {
       ? `${btT('exactAmt')} ${btT('ptsDiscount', { pts: order.pointsToUse.toLocaleString() })}`
       : btT('exactAmt');
 
+    let productEarnedTickets = 0;
+    if (order.orderType === 'product') {
+      const tiers = getRandomBoxTiers();
+      const matchedTier = tiers.find(b => b.id === payload?.tierId);
+      productEarnedTickets = Number(order.earnedTickets || matchedTier?.goldenTickets || (Number(order.amount) >= 20000 ? 11 : Number(order.amount) >= 10000 ? 5 : 2));
+    }
+
     const modalEl = document.getElementById('bank-transfer-modal');
     if (!modalEl) return;
     modalEl.innerHTML = `
-      <div class="bg-white w-full max-w-md max-h-[90dvh] rounded-2xl shadow-2xl overflow-hidden flex flex-col animate-in zoom-in-95">
+      <div class="bg-white w-full max-w-md max-h-[92dvh] rounded-2xl shadow-2xl overflow-hidden flex flex-col animate-in zoom-in-95">
         <div class="px-4 py-3 bg-gradient-to-r from-emerald-600 to-teal-700 text-white flex justify-between items-center shrink-0">
           <div class="min-w-0 pr-2">
             <div class="flex items-center gap-1.5">
-              <span class="text-[9px] font-black bg-white/20 px-2 py-0.5 rounded-full">POPBILL AUTO</span>
+              <span class="text-[9px] font-black bg-white/20 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[11px]">verified_user</span>
+                ${btT('officialBadge')}
+              </span>
               ${order.isTest ? '<span class="text-[9px] font-black bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full">TEST MODE</span>' : ''}
             </div>
             <h3 class="text-sm sm:text-base font-black mt-0.5">${titleTxt}</h3>
@@ -993,54 +1066,73 @@ export async function openGenericBankTransferModal(payload, options = {}) {
           </button>
         </div>
 
-        <div class="p-3.5 sm:p-4 space-y-2.5 overflow-y-auto flex-1">
+        <div class="p-3.5 sm:p-4 space-y-2.5 overflow-y-auto flex-1 custom-scrollbar">
           <div id="bank-copy-toast" class="hidden text-center text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl py-1"></div>
 
           ${order.itemName ? `
-          <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl px-3 py-2 text-xs flex items-center justify-between gap-2">
-            <span class="text-emerald-800 font-bold shrink-0">${btT('itemLabel')}</span>
-            <span class="font-black text-emerald-950 truncate">${order.itemName}</span>
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl px-3 py-2 text-xs space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-emerald-800 font-bold shrink-0">${btT('itemLabel')}</span>
+              <span class="font-black text-emerald-950 truncate">${order.itemName}</span>
+            </div>
+            ${productEarnedTickets > 0 ? `
+            <div class="text-[11px] font-extrabold text-amber-800 bg-amber-100/80 border border-amber-200/80 rounded-lg px-2 py-1 text-center">
+              ${btT('benefitTickets', { n: productEarnedTickets })}
+            </div>
+            ` : ''}
           </div>
           ` : ''}
 
-          <!-- Bank Account Card -->
+          <!-- STEP 1: Official Bank Account Card -->
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2 text-xs">
-            <div class="flex justify-between items-center">
-              <span class="text-gray-500 font-semibold">${btT('bankHolder')}</span>
-              <span class="font-black text-gray-900">${order.bank.bankName} · ${order.bank.accountHolder}</span>
+            <div class="flex justify-between items-center gap-2">
+              <span class="text-gray-500 font-semibold shrink-0">${btT('bankHolder')}</span>
+              <span class="font-black text-gray-900 text-right">${order.bank.bankName} · ${order.bank.accountHolder} ${btT('holderBrandSuffix')}</span>
             </div>
             <div class="flex justify-between items-center gap-2 pt-1.5 border-t border-slate-200">
               <div>
-                <span class="text-[10px] text-gray-400 block">${btT('acctNum')}</span>
+                <span class="text-[10px] text-emerald-700 font-bold block">${btT('acctNum')}</span>
                 <span class="font-mono font-black text-sm sm:text-base text-gray-900">${order.bank.accountNumber}</span>
               </div>
-              <button type="button" onclick="window.__copyBankText('${order.bank.accountNumberRaw}', '${btT('acctNum')}')" class="px-2.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-lg text-[11px] cursor-pointer active:scale-95">
+              <button type="button" onclick="window.__copyBankText('${order.bank.accountNumberRaw}', '${btT('acctNum')}')" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-lg text-[11px] cursor-pointer active:scale-95 shrink-0">
                 ${btT('copy')}
               </button>
             </div>
             <div class="flex justify-between items-center gap-2 pt-1.5 border-t border-slate-200">
-              <div>
-                <span class="text-[10px] text-gray-400 block">${amountLabel}</span>
-                <span class="font-mono font-black text-base sm:text-lg text-emerald-700">₩${Number(order.amount).toLocaleString()}${t('wonUnit')}</span>
-              </div>
-              <button type="button" onclick="window.__copyBankText('${order.amount}', '${btT('exactAmt')}')" class="px-2.5 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold rounded-lg text-[11px] cursor-pointer active:scale-95">
-                ${btT('copy')}
-              </button>
+              <span class="text-[11px] text-gray-500 font-semibold">${amountLabel}</span>
+              <span class="font-mono font-black text-base sm:text-lg text-emerald-700">₩${Number(order.amount).toLocaleString()}${t('wonUnit')}</span>
             </div>
+            <p class="text-[10px] text-slate-500 font-medium pt-1 border-t border-slate-200/70">
+              💳 ${btT('allBanksHint')}
+            </p>
           </div>
 
-          <!-- Depositor Name Code (CRITICAL FOR AUTO MATCH) -->
+          <!-- STEP 2: Depositor Name Code (Clear Visual Example + Reassurance) -->
           <div class="bg-amber-50 border-2 border-amber-400 rounded-xl p-2.5 space-y-1.5">
             <p class="text-[11px] font-extrabold text-amber-950 leading-snug">${codeWarnTxt}</p>
+            <div class="text-[10px] font-bold text-amber-900 bg-amber-100/80 rounded-md px-2 py-1 text-center font-mono">
+              ${btT('codeExample', { code: order.depositorCode })}
+            </div>
             <div class="flex items-center justify-between bg-white border border-amber-300 rounded-lg px-3 py-2">
               <div>
                 <span class="text-[10px] text-amber-700 font-bold block">${btT('codeLabel')}</span>
                 <span class="font-mono font-black text-lg text-slate-900 tracking-wider">${order.depositorCode}</span>
               </div>
-              <button type="button" onclick="window.__copyBankText('${order.depositorCode}', '${btT('codeLabel')}')" class="px-3 py-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-lg text-xs cursor-pointer active:scale-95">
+              <button type="button" onclick="window.__copyBankText('${order.depositorCode}', '${btT('codeLabel')}')" class="px-3 py-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-lg text-xs cursor-pointer active:scale-95 shrink-0">
                 ${btT('copyCode')}
               </button>
             </div>
+            <p class="text-[10px] text-amber-800/90 leading-tight">${btT('codeReassure')}</p>
+          </div>
+
+          <!-- Official Business & Escrow Trust Box -->
+          <div class="bg-blue-50/70 border border-blue-200/80 rounded-xl px-3 py-2 text-[10px] text-slate-700 space-y-0.5 leading-snug">
+            <div class="flex items-center gap-1 font-extrabold text-blue-950 text-[11px]">
+              <span class="material-symbols-outlined text-[14px] text-blue-600">verified</span>
+              <span>${btT('trustTitle')}</span>
+            </div>
+            <p class="text-blue-900 font-semibold">${btT('trustLine1')}</p>
+            <p class="text-slate-500 font-mono text-[9.5px]">${btT('trustLine2')}</p>
           </div>
 
           <div id="bank-verify-status" class="text-[11px] text-gray-500 text-center">
