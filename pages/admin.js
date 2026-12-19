@@ -228,6 +228,7 @@ function renderRafflesTab() {
                   <div class="flex items-center gap-2">
                     <span class="text-[10px] font-black bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">${r.badge || 'SUPER RAFFLE'}</span>
                     <span class="text-[10px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">그룹당 ${r.unitSize || 200}명</span>
+                    <span class="text-[10px] font-bold ${Number(r.maxGroups) > 0 ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-100 text-slate-500'} px-2 py-0.5 rounded-full">${Number(r.maxGroups) > 0 ? `최대 ${Number(r.maxGroups)}그룹` : '그룹 무제한'}</span>
                   </div>
                   <span class="text-xs font-bold ${isClosed ? 'text-gray-500' : 'text-emerald-600'} font-mono flex items-center gap-1">
                     <span class="w-2 h-2 rounded-full ${isClosed ? 'bg-gray-400' : 'bg-emerald-500 animate-pulse'}"></span>
@@ -1381,6 +1382,22 @@ export function render() {
               </div>
             </div>
 
+            <!-- Max Groups Cap Control -->
+            <div class="p-3 bg-indigo-50/70 border border-indigo-200/80 rounded-xl space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label class="font-bold text-indigo-950">최대 생성 그룹 수 (0 = 무제한)</label>
+                <input type="number" id="raffle-max-groups" min="0" max="100" value="0" oninput="window.__syncMaxGroupBtns && window.__syncMaxGroupBtns(this.value)" class="w-20 bg-white border border-indigo-300 rounded-lg px-2 py-1 text-xs font-mono font-black text-center text-indigo-900">
+              </div>
+              <div class="grid grid-cols-5 gap-1.5" id="raffle-max-groups-btns">
+                ${[1, 2, 3, 5, 0].map(n => `
+                  <button type="button" data-mg="${n}" onclick="window.__selectMaxGroups(${n})" class="py-1.5 rounded-lg text-[11px] font-extrabold border transition-all cursor-pointer ${n === 0 ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-white text-slate-700 border-slate-200 hover:bg-indigo-50'}">
+                    ${n === 0 ? '무제한' : `${n}그룹`}
+                  </button>
+                `).join('')}
+              </div>
+              <p class="text-[10px] text-indigo-700 leading-tight">※ 정원이 채워져도 지정한 그룹 수까지만 자동 생성되며, 이후 응모가 마감됩니다.</p>
+            </div>
+
             <!-- Laptop File Upload + URL Input -->
             <div class="space-y-1.5 pt-1">
               <label class="font-bold block text-gray-700">상품 이미지 (노트북 사진 업로드 / URL)</label>
@@ -1468,6 +1485,25 @@ export function render() {
               </div>
             </div>
 
+            <!-- Max Groups Cap Control -->
+            <div class="p-3 bg-indigo-50/70 border border-indigo-200/80 rounded-xl space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label class="font-bold text-indigo-950">최대 생성 그룹 수 (0 = 무제한)</label>
+                <input type="number" id="raffle-max-groups" min="0" max="100" value="${Number(raffle.maxGroups) || 0}" oninput="window.__syncMaxGroupBtns && window.__syncMaxGroupBtns(this.value)" class="w-20 bg-white border border-indigo-300 rounded-lg px-2 py-1 text-xs font-mono font-black text-center text-indigo-900">
+              </div>
+              <div class="grid grid-cols-5 gap-1.5" id="raffle-max-groups-btns">
+                ${[1, 2, 3, 5, 0].map(n => {
+                  const curMg = Number(raffle.maxGroups) || 0;
+                  const active = curMg === n;
+                  return `
+                  <button type="button" data-mg="${n}" onclick="window.__selectMaxGroups(${n})" class="py-1.5 rounded-lg text-[11px] font-extrabold border transition-all cursor-pointer ${active ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-white text-slate-700 border-slate-200 hover:bg-indigo-50'}">
+                    ${n === 0 ? '무제한' : `${n}그룹`}
+                  </button>`;
+                }).join('')}
+              </div>
+              <p class="text-[10px] text-indigo-700 leading-tight">※ 정원이 채워져도 지정한 그룹 수까지만 자동 생성되며, 이후 응모가 마감됩니다.</p>
+            </div>
+
             <!-- Laptop File Upload + URL Input -->
             <div class="space-y-1.5 pt-1">
               <label class="font-bold block text-gray-700">상품 이미지 (노트북 사진 업로드 / URL)</label>
@@ -1495,10 +1531,29 @@ export function render() {
     document.getElementById('admin-modal-container').innerHTML = modalHtml;
   };
 
+  window.__syncMaxGroupBtns = (val) => {
+    const num = Math.max(0, parseInt(val, 10) || 0);
+    document.querySelectorAll('#raffle-max-groups-btns button[data-mg]').forEach(btn => {
+      const n = parseInt(btn.getAttribute('data-mg'), 10);
+      if (n === num) {
+        btn.className = 'py-1.5 rounded-lg text-[11px] font-extrabold border transition-all cursor-pointer bg-indigo-600 text-white border-indigo-600 shadow-xs';
+      } else {
+        btn.className = 'py-1.5 rounded-lg text-[11px] font-extrabold border transition-all cursor-pointer bg-white text-slate-700 border-slate-200 hover:bg-indigo-50';
+      }
+    });
+  };
+
+  window.__selectMaxGroups = (n) => {
+    const input = document.getElementById('raffle-max-groups');
+    if (input) input.value = String(Math.max(0, parseInt(n, 10) || 0));
+    window.__syncMaxGroupBtns(n);
+  };
+
   window.__saveNewRaffle = async () => {
     const title = document.getElementById('raffle-title')?.value?.trim();
     const retail = parseFloat(document.getElementById('raffle-retail')?.value) || 1000000;
     const unitSize = parseInt(document.getElementById('raffle-unit-size')?.value, 10) || 200;
+    const maxGroups = Math.max(0, parseInt(document.getElementById('raffle-max-groups')?.value, 10) || 0);
     const badge = document.getElementById('raffle-badge')?.value?.trim() || 'SUPER RAFFLE';
     const days = parseFloat(document.getElementById('raffle-days')?.value) || 3;
     const img = document.getElementById('raffle-img')?.value?.trim() || 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600';
@@ -1519,6 +1574,7 @@ export function render() {
       retailPrice: retail,
       imageUrl: img,
       unitSize: unitSize,
+      maxGroups: maxGroups,
       endTime: Date.now() + days * 86400000,
       badge,
       status: 'active',
@@ -1540,6 +1596,7 @@ export function render() {
     const title = document.getElementById('raffle-title')?.value?.trim();
     const retail = parseFloat(document.getElementById('raffle-retail')?.value) || 1000000;
     const unitSize = parseInt(document.getElementById('raffle-unit-size')?.value, 10) || 200;
+    const maxGroups = Math.max(0, parseInt(document.getElementById('raffle-max-groups')?.value, 10) || 0);
     const badge = document.getElementById('raffle-badge')?.value?.trim() || 'SUPER RAFFLE';
     const days = parseFloat(document.getElementById('raffle-days')?.value);
     const img = document.getElementById('raffle-img')?.value?.trim();
@@ -1556,6 +1613,7 @@ export function render() {
       } catch (e) {}
       raffle.retailPrice = retail;
       raffle.unitSize = unitSize;
+      raffle.maxGroups = maxGroups;
       raffle.badge = badge;
       delete raffle.winnerBonus;
       if (!isNaN(days) && days > 0) {

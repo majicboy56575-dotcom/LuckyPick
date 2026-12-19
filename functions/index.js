@@ -1947,6 +1947,18 @@ exports.applyGoldenRaffle = onCall({ region: "asia-northeast3", invoker: "public
 
     const legacyCount = (raffle.entries || []).length;
     const baseCount = Math.max(Number(raffle.currentParticipants) || 0, legacyCount);
+    const unitSize = Number(raffle.unitSize) || 200;
+    const maxGroups = Math.max(0, parseInt(raffle.maxGroups, 10) || 0);
+    if (maxGroups > 0) {
+      const maxCapacity = unitSize * maxGroups;
+      const remainingSlots = Math.max(0, maxCapacity - baseCount);
+      if (remainingSlots <= 0) {
+        throw new HttpsError("failed-precondition", `모든 모집 그룹(최대 ${maxGroups}그룹)의 정원이 마감되었습니다.`);
+      }
+      if (applyCount > remainingSlots) {
+        throw new HttpsError("failed-precondition", `현재 남은 응모 가능 정원은 최대 ${remainingSlots}장입니다. (최대 ${maxGroups}그룹 한정)`);
+      }
+    }
     const createdEntries = [];
 
     for (let i = 0; i < applyCount; i++) {

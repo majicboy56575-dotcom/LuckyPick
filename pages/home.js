@@ -410,6 +410,10 @@ function renderSuperRaffleCard(raffle, index) {
           <button disabled class="w-full py-2.5 bg-slate-800 text-slate-400 font-black rounded-xl cursor-not-allowed text-xs">
             ${t('raffleClosedBtn')}
           </button>
+        ` : groupData.isFull ? `
+          <button disabled class="w-full py-2.5 bg-slate-800 text-amber-300 border border-amber-400/40 font-black rounded-xl cursor-not-allowed text-xs">
+            ✓ 모집 정원 마감 (${groupData.maxGroups}그룹 완료 · 추첨 대기)
+          </button>
         ` : loggedIn ? `
           <button onclick="window.__openApplyTicketModal('${raffle.id}', '${translateRaffleTitle(raffle).replace(/'/g, "\\'")}', ${getAvailableGoldenTicketsCount()})" class="w-full py-2.5 sm:py-3 bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black rounded-xl shadow-lg transition-all active:scale-95 flex items-center justify-center gap-1.5 text-sm cursor-pointer">
             <span class="material-symbols-outlined text-lg">confirmation_number</span>
@@ -528,8 +532,10 @@ function renderTransparencyModal(raffleId) {
 
 function renderApplyTicketModal(raffleId, raffleTitle, userTickets) {
   const dailyStats = getDailyRaffleStats(raffleId);
-  const maxAllowed = Math.min(userTickets, dailyStats.remaining);
-  const isDailyLimitReached = dailyStats.remaining <= 0;
+  const raffleObj = getSuperRaffles().find(r => r.id === raffleId);
+  const groupData = raffleObj ? getRaffleGroupData(raffleObj) : { remainingSlots: Infinity, maxGroups: 0, isFull: false };
+  const maxAllowed = Math.max(0, Math.min(userTickets, dailyStats.remaining, groupData.remainingSlots));
+  const isDailyLimitReached = dailyStats.remaining <= 0 || groupData.isFull;
 
   return `
     <div class="fixed inset-0 z-[100] flex items-center justify-center p-2.5 sm:p-4 modal-backdrop" id="apply-ticket-modal" onclick="if(event.target===this)window.__closeApplyTicketModal()">

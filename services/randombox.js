@@ -413,10 +413,12 @@ export function getRaffleGroupData(raffle, currentUserId) {
   const myId = currentUserId || authUser?.uid || 'my_user_id';
   const myEmail = authUser?.email || '';
   const unitSize = raffle.unitSize || 200;
+  const maxGroups = Math.max(0, parseInt(raffle.maxGroups, 10) || 0);
   const entries = getMergedRaffleEntries(raffle);
   const totalCount = Math.max(Number(raffle.currentParticipants) || 0, entries.length);
 
-  const totalGroups = Math.max(1, Math.ceil(totalCount / unitSize) || 1);
+  const rawGroups = Math.max(1, Math.ceil(totalCount / unitSize) || 1);
+  const totalGroups = maxGroups > 0 ? Math.min(maxGroups, rawGroups) : rawGroups;
   const groups = [];
 
   for (let g = 0; g < totalGroups; g++) {
@@ -452,9 +454,9 @@ export function getRaffleGroupData(raffle, currentUserId) {
     });
   }
 
-  // If the last group is complete, create an empty pending next group
+  // If the last group is complete, create an empty pending next group ONLY when under maxGroups (0 = unlimited)
   const lastGroup = groups[groups.length - 1];
-  if (lastGroup && lastGroup.isComplete) {
+  if (lastGroup && lastGroup.isComplete && (maxGroups === 0 || groups.length < maxGroups)) {
     const nextG = groups.length + 1;
     const nextStart = groups.length * unitSize + 1;
     groups.push({
@@ -473,12 +475,19 @@ export function getRaffleGroupData(raffle, currentUserId) {
   }
 
   const completedGroupsCount = groups.filter(g => g.isComplete).length;
+  const maxCapacity = maxGroups > 0 ? unitSize * maxGroups : 0;
+  const remainingSlots = maxGroups > 0 ? Math.max(0, maxCapacity - totalCount) : Infinity;
+  const isFull = maxGroups > 0 && totalCount >= maxCapacity;
 
   return {
     totalParticipants: totalCount,
     totalActiveEntries: totalCount,
     totalCount,
     unitSize,
+    maxGroups,
+    maxCapacity,
+    remainingSlots,
+    isFull,
     completedGroupsCount,
     groups
   };
@@ -488,6 +497,18 @@ export function getRaffleGroupData(raffle, currentUserId) {
 export async function applyGoldenTicketsToRaffle(raffleId, ticketCount = 1, userInfo = {}) {
   try {
     const count = Math.max(1, parseInt(ticketCount, 10) || 1);
+
+    // 0. Check Max Groups Capacity Cap
+    const targetRaffle = getSuperRaffles().find(r => r.id === raffleId);
+    if (targetRaffle) {
+      const gd = getRaffleGroupData(targetRaffle);
+      if (gd.isFull) {
+        throw new Error(`모든 모집 그룹(최대 ${gd.maxGroups}그룹)의 정원이 마감되었습니다.`);
+      }
+      if (gd.maxGroups > 0 && count > gd.remainingSlots) {
+        throw new Error(`현재 남은 응모 가능 정원은 최대 ${gd.remainingSlots}장입니다. (최대 ${gd.maxGroups}그룹 한정)`);
+      }
+    }
 
     // 1. Strict Per-Product Daily Cap Verification
     const stats = getDailyRaffleStats(raffleId);
