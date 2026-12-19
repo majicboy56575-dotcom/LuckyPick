@@ -2196,6 +2196,7 @@ exports.forceDrawRaffle = onCall({ region: "asia-northeast3", invoker: "public",
               grade: "LEGENDARY",
               refundPoints: Math.round(Number(raffle.retailPrice || 1000000) * 0.8),
               status: "in_vault",
+              isDigital: Boolean(raffle.isDigital),
               wonAt: drawnAt
             });
             tx.update(winnerUserRef, { vault, updatedAt: Date.now() });
@@ -2382,10 +2383,19 @@ exports.requestVaultShipping = onCall({ region: "asia-northeast3", invoker: "pub
 
     const fee = Math.max(3000, Number(shippingData.fee) || 3000);
     let newPoints = Number(userData.points) || 0;
+    let raffleIsDigital = false;
+    if (!item.isDigital && item.itemId) {
+      const rDoc = await transaction.get(db.collection("super_raffles").doc(String(item.itemId)));
+      if (rDoc.exists && rDoc.data()?.isDigital) raffleIsDigital = true;
+    }
+    const isDigitalItem = Boolean(item.isDigital || raffleIsDigital);
+    const effectiveFee = isDigitalItem ? 0 : fee;
     let shipPayRef = null;
-    if (shippingData.payMethod === "points") {
-      if (newPoints < fee) throw new HttpsError("failed-precondition", "배송비 결제를 위한 포인트가 부족합니다.");
-      newPoints -= fee;
+    if (isDigitalItem && effectiveFee === 0) {
+      // Digital gift card / mobile voucher: ₩0 free SMS/Kakao delivery (no points or PG charge)
+    } else if (shippingData.payMethod === "points") {
+      if (newPoints < effectiveFee) throw new HttpsError("failed-precondition", "배송비 결제를 위한 포인트가 부족합니다.");
+      newPoints -= effectiveFee;
     } else {
       const shipPaymentKey = shippingData.paymentKey;
       if (!shipPaymentKey || typeof shipPaymentKey !== "string") {
@@ -2398,10 +2408,10 @@ exports.requestVaultShipping = onCall({ region: "asia-northeast3", invoker: "pub
       if (shipPayData.status !== "DONE") throw new HttpsError("failed-precondition", "배송비 결제가 완료되지 않았습니다.");
       if (shipPayData.userId !== uid && shipPayData.uid !== uid) throw new HttpsError("permission-denied", "본인의 결제 내역만 사용할 수 있습니다.");
       if (shipPayData.consumed === true) throw new HttpsError("already-exists", "이미 배송 접수에 사용된 결제입니다.");
-      if (Number(shipPayData.amount) < fee) throw new HttpsError("failed-precondition", "결제된 배송비가 부족합니다.");
+      if (Number(shipPayData.amount) < effectiveFee) throw new HttpsError("failed-precondition", "결제된 배송비가 부족합니다.");
     }
 
-    const isSpecialGift = (Number(item.retailPrice) > 50000) || Boolean(item.isSpecialGift);
+    const isSpecialGift = Number(item.retailPrice || 0) > 50000;
     const taxAmount = isSpecialGift ? Math.round(Number(item.retailPrice) * 0.22) : 0;
     const taxStatus = isSpecialGift ? "pending" : "none";
     const taxDepositName = shippingData.depositName || shippingData.name || shippingData.recipientName || "";
@@ -2441,8 +2451,9 @@ exports.requestVaultShipping = onCall({ region: "asia-northeast3", invoker: "pub
       shippingAddress: shippingData.address + (shippingData.detail ? " " + shippingData.detail : ""),
       zipCode: shippingData.zipCode || "",
       shippingMemo: shippingData.memo || "",
-      shippingFee: fee,
-      shippingPayMethod: shippingData.payMethod || "points",
+      shippingFee: effectiveFee,
+      shippingPayMethod: isDigitalItem ? "free_digital" : (shippingData.payMethod || "points"),
+      isDigital: isDigitalItem,
       isSpecialGift,
       taxAmount,
       taxStatus,
@@ -3553,7 +3564,7 @@ exports.createBankTransferOrder = onCall({ region: "asia-northeast3", invoker: "
 
     const isRemote = Boolean(shippingData.isRemote);
     const fee = isRemote ? 6000 : 3000;
-    const isSpecialGift = (Number(item.retailPrice) > 50000) || Boolean(item.isSpecialGift);
+    const isSpecialGift = Number(item.retailPrice || 0) > 50000;
     const taxAmount = isSpecialGift ? Math.round(Number(item.retailPrice) * 0.22) : 0;
     const includeTax = isSpecialGift && request.data?.includeTax !== false;
     const totalTransfer = fee + (includeTax ? taxAmount : 0);

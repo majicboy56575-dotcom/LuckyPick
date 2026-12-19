@@ -9,6 +9,7 @@ import {
   getUserPoints, 
   setUserPoints, 
   getUserVault, 
+  getSuperRaffles,
   getAvailableGoldenTicketsCount, 
   getAppliedGoldenTickets, 
   convertVaultItemToPoints, 
@@ -174,9 +175,10 @@ function renderPasswordResetModal(initialEmail = '') {
   `;
 }
 
-function renderSingleShippingModal(vaultItemId, itemTitle, itemImage, itemPrice) {
+function renderSingleShippingModal(vaultItemId, itemTitle, itemImage, itemPrice, isDigitalFlag = false) {
   const currentPts = getUserPoints();
-  const baseShippingFee = 3000;
+  const isDigitalGift = Boolean(isDigitalFlag);
+  const baseShippingFee = isDigitalGift ? 0 : 3000;
   const canPayWithPoints = currentPts >= baseShippingFee;
   const isSpecialGift = (Number(itemPrice) > 50000);
   const taxAmount = isSpecialGift ? Math.round(Number(itemPrice) * 0.22) : 0;
@@ -185,14 +187,14 @@ function renderSingleShippingModal(vaultItemId, itemTitle, itemImage, itemPrice)
     <div class="fixed inset-0 z-[100] flex items-center justify-center p-2.5 sm:p-4 modal-backdrop bg-black/60 backdrop-blur-sm" id="single-ship-modal" onclick="if(event.target===this)window.__closeSingleShipModal()">
       <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 flex flex-col max-h-[90dvh]">
         <!-- Header -->
-        <div class="px-4 py-3 ${isSpecialGift ? 'bg-gradient-to-r from-amber-600 via-yellow-600 to-amber-700' : 'bg-gradient-to-r from-slate-900 to-indigo-950'} text-white flex justify-between items-center shrink-0">
+        <div class="px-4 py-3 ${isDigitalGift ? 'bg-gradient-to-r from-emerald-600 to-teal-700' : isSpecialGift ? 'bg-gradient-to-r from-amber-600 via-yellow-600 to-amber-700' : 'bg-gradient-to-r from-slate-900 to-indigo-950'} text-white flex justify-between items-center shrink-0">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="w-7 h-7 rounded-lg ${isSpecialGift ? 'bg-slate-950 text-amber-300' : 'bg-primary text-white'} flex items-center justify-center font-bold shrink-0">
-              <span class="material-symbols-outlined text-sm">${isSpecialGift ? 'card_giftcard' : 'local_shipping'}</span>
+            <span class="w-7 h-7 rounded-lg ${isDigitalGift ? 'bg-white/20 text-white' : isSpecialGift ? 'bg-slate-950 text-amber-300' : 'bg-primary text-white'} flex items-center justify-center font-bold shrink-0">
+              <span class="material-symbols-outlined text-sm">${isDigitalGift ? 'redeem' : isSpecialGift ? 'card_giftcard' : 'local_shipping'}</span>
             </span>
             <div class="min-w-0">
-              <h3 class="font-bold text-sm sm:text-base truncate">${isSpecialGift ? '🎉 [스페셜 사은품 당첨] 정식 수령 절차' : '실물 상품 배송 신청 & 배송비 결제'}</h3>
-              <p class="text-[11px] text-white/90 truncate">${isSpecialGift ? '소득세법 제129조에 따른 고가 사은품 정식 수령 절차 안내' : itemTitle}</p>
+              <h3 class="font-bold text-sm sm:text-base truncate">${isDigitalGift ? '🎁 모바일 상품권 무료 수령 신청 (배송비 0원)' : isSpecialGift ? '🎉 [스페셜 사은품 당첨] 정식 수령 절차' : '실물 상품 배송 신청 & 배송비 결제'}</h3>
+              <p class="text-[11px] text-white/90 truncate">${isDigitalGift ? '입력하신 휴대폰 번호로 문자·카카오톡 무료 발송' : isSpecialGift ? '소득세법 제129조에 따른 고가 사은품 정식 수령 절차 안내' : itemTitle}</p>
             </div>
           </div>
           <button onclick="window.__closeSingleShipModal()" class="text-white/80 hover:text-white shrink-0 ml-2">
@@ -205,9 +207,9 @@ function renderSingleShippingModal(vaultItemId, itemTitle, itemImage, itemPrice)
           <div class="flex items-center gap-2.5 p-2.5 bg-slate-50 border border-slate-200 rounded-xl">
             <img src="${itemImage}" class="w-12 h-12 rounded-lg object-contain bg-white border border-slate-200 p-0.5 shrink-0" alt="">
             <div class="min-w-0 flex-1">
-              <span class="text-[9px] font-black px-1.5 py-0.5 rounded ${isSpecialGift ? 'bg-amber-400 text-slate-950' : 'bg-amber-100 text-amber-900'} border border-amber-200">${isSpecialGift ? '스페셜 사은품' : '100% 정품 보장'}</span>
+              <span class="text-[9px] font-black px-1.5 py-0.5 rounded ${isDigitalGift ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : isSpecialGift ? 'bg-amber-400 text-slate-950 border-amber-200' : 'bg-amber-100 text-amber-900 border-amber-200'} border">${isDigitalGift ? '모바일 상품권 · 배송비 0원' : isSpecialGift ? '스페셜 사은품' : '100% 정품 보장'}</span>
               <h4 class="font-extrabold text-xs sm:text-sm text-gray-900 truncate mt-0.5">${itemTitle}</h4>
-              <p class="text-[10px] text-gray-500 font-mono">정가: <strong>₩${itemPrice.toLocaleString()}원</strong> · 배송비 ₩3,000원</p>
+              <p class="text-[10px] text-gray-500 font-mono">정가: <strong>₩${itemPrice.toLocaleString()}원</strong> · ${isDigitalGift ? '<strong class="text-emerald-700">배송비 ₩0원 (무료 문자 발송)</strong>' : '배송비 ₩3,000원'}</p>
             </div>
           </div>
 
@@ -315,6 +317,11 @@ function renderSingleShippingModal(vaultItemId, itemTitle, itemImage, itemPrice)
               </div>
             </div>
 
+            ${isDigitalGift ? `
+            <div class="p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-[11px] text-emerald-900 font-semibold leading-snug">
+              📱 입력하신 휴대폰 번호(문자/카카오톡)로 모바일 상품권을 <strong>배송비 없이 무료 발송</strong>해 드립니다. (주소 입력 불필요)
+            </div>
+            ` : `
             <div>
               <label class="font-bold text-gray-700 block mb-1">${t('shipAddrLabel')} <span class="text-red-500 font-black">*</span></label>
               <input type="text" id="s-ship-addr" oninput="window.__clearShipFieldError('addr')" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-primary text-xs transition-all" placeholder="예: 서울시 강남구 테헤란로 123">
@@ -342,9 +349,11 @@ function renderSingleShippingModal(vaultItemId, itemTitle, itemImage, itemPrice)
               <input type="checkbox" id="s-ship-remote" onchange="window.__toggleRemoteAreaShipping()" class="rounded text-primary focus:ring-primary w-4 h-4">
               <span class="font-bold text-gray-700 text-xs">${t('shipRemoteLabel')}</span>
             </label>
+            `}
           </div>
 
-          <!-- Shipping Fee Payment Section (Applies to all items) -->
+          ${!isDigitalGift ? `
+          <!-- Shipping Fee Payment Section (Applies to physical items only) -->
           <div class="space-y-3 pt-2">
             <div class="flex items-center justify-between border-b pb-1.5">
               <div class="flex items-center gap-1.5 font-bold text-gray-900 text-xs">
@@ -401,16 +410,17 @@ function renderSingleShippingModal(vaultItemId, itemTitle, itemImage, itemPrice)
               </label>
             </div>
           </div>
+          ` : ''}
 
           <!-- Cost Summary Box -->
-          <div class="p-4 bg-slate-900 text-white rounded-2xl space-y-2">
+          <div class="p-3.5 bg-slate-900 text-white rounded-xl space-y-1.5">
             <div class="flex justify-between items-center text-xs text-slate-300">
               <span>상품 수령액</span>
               <span class="font-mono font-bold text-emerald-400">₩0원 (${isSpecialGift ? '스페셜 사은품 획득' : '당첨 상품 수령'})</span>
             </div>
             <div class="flex justify-between items-center text-xs text-slate-300">
-              <span>택배 배송비 (CJ대한통운/우체국)</span>
-              <span class="font-mono text-white font-bold">₩3,000원</span>
+              <span>${isDigitalGift ? '모바일 상품권 발송비' : '택배 배송비 (CJ대한통운/우체국)'}</span>
+              <span class="font-mono ${isDigitalGift ? 'text-emerald-400' : 'text-white'} font-bold">${isDigitalGift ? '₩0원 (무료)' : '₩3,000원'}</span>
             </div>
             <div id="s-ship-remote-row" class="justify-between items-center text-xs text-amber-300 hidden">
               <span>도서산간/제주 추가 운임</span>
@@ -422,9 +432,9 @@ function renderSingleShippingModal(vaultItemId, itemTitle, itemImage, itemPrice)
               <span class="font-mono font-bold text-amber-300">₩${taxAmount.toLocaleString()}원</span>
             </div>
             ` : ''}
-            <div class="pt-2 border-t border-slate-700 flex justify-between items-center">
-              <span class="font-extrabold text-sm text-white">최종 결제 배송비</span>
-              <span id="s-ship-total-fee" class="font-black text-lg text-amber-300 font-mono">₩3,000원</span>
+            <div class="pt-1.5 border-t border-slate-700 flex justify-between items-center">
+              <span class="font-extrabold text-sm text-white">${isDigitalGift ? '최종 결제 금액' : '최종 결제 배송비'}</span>
+              <span id="s-ship-total-fee" class="font-black text-lg ${isDigitalGift ? 'text-emerald-400' : 'text-amber-300'} font-mono">${isDigitalGift ? '₩0원' : '₩3,000원'}</span>
             </div>
           </div>
         </div>
@@ -432,16 +442,17 @@ function renderSingleShippingModal(vaultItemId, itemTitle, itemImage, itemPrice)
         <input type="hidden" id="s-ship-vault-id" value="${vaultItemId}">
         <input type="hidden" id="s-ship-item-title" value="${itemTitle.replace(/"/g, '&quot;')}">
         <input type="hidden" id="s-ship-is-special" value="${isSpecialGift ? 'true' : 'false'}">
+        <input type="hidden" id="s-ship-is-digital" value="${isDigitalGift ? 'true' : 'false'}">
         <input type="hidden" id="s-ship-tax-amount" value="${taxAmount}">
 
         <!-- Action Buttons -->
-        <div class="p-4 bg-gray-50 border-t border-gray-100 flex gap-2.5">
-          <button type="button" onclick="window.__closeSingleShipModal()" class="px-5 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold rounded-2xl text-xs transition-colors cursor-pointer">
+        <div class="px-4 py-3 bg-gray-50 border-t border-gray-100 flex gap-2 shrink-0">
+          <button type="button" onclick="window.__closeSingleShipModal()" class="px-4 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold rounded-xl text-xs transition-colors cursor-pointer">
             취소
           </button>
-          <button type="button" id="s-ship-submit-btn" onclick="window.__submitSingleShipping('${vaultItemId}')" class="flex-1 py-3.5 ${isSpecialGift ? 'bg-amber-600 hover:bg-amber-500 text-slate-950 font-black' : 'bg-primary hover:bg-primary-container text-white font-black'} rounded-2xl text-xs shadow-md transition-all flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer">
+          <button type="button" id="s-ship-submit-btn" onclick="window.__submitSingleShipping('${vaultItemId}')" class="flex-1 py-2.5 ${isDigitalGift ? 'bg-emerald-600 hover:bg-emerald-500 text-white font-black' : isSpecialGift ? 'bg-amber-600 hover:bg-amber-500 text-slate-950 font-black' : 'bg-primary hover:bg-primary-container text-white font-black'} rounded-xl text-xs shadow-md transition-all flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer">
             <span class="material-symbols-outlined text-sm">check_circle</span>
-            <span id="s-ship-btn-text">${isSpecialGift ? '배송비 ₩3,000원 결제 및 서류 접수' : '₩3,000원 결제 및 배송 접수'}</span>
+            <span id="s-ship-btn-text">${isDigitalGift ? '무료로 상품권 수령 신청 (₩0원)' : isSpecialGift ? '배송비 ₩3,000원 결제 및 서류 접수' : '₩3,000원 결제 및 배송 접수'}</span>
           </button>
         </div>
       </div>
@@ -559,6 +570,8 @@ function renderVaultTab(vault) {
         }
 
         const isSpecialRaffle = item.tierId === 'super_raffle' || (item.tierId && String(item.tierId).includes('raffle')) || item.grade === 'LEGENDARY';
+        const matchedRaffle = (getSuperRaffles() || []).find(r => (item.itemId && r.id === item.itemId) || (item.title && r.title === item.title));
+        const isItemDigital = Boolean(item.isDigital || matchedRaffle?.isDigital);
         const defaultRate = isSpecialRaffle ? 0.8 : 0.6;
         const refundAmount = item.refundPoints || Math.round(item.retailPrice * defaultRate);
         const displayTierName = item.tierName ? item.tierName.replace(/럭키박스/g, '픽') : 'Pick';
@@ -588,7 +601,7 @@ function renderVaultTab(vault) {
 
             ${isStored ? `
               <div class="flex gap-2 pt-2 border-t border-slate-100">
-                <button onclick="window.__openSingleShippingModal('${item.id}', '${item.title.replace(/'/g, "\\'")}', '${item.imageUrl}', ${item.retailPrice})" class="flex-1 py-2.5 bg-primary text-white font-bold rounded-xl text-xs hover:bg-primary-container transition-colors flex items-center justify-center gap-1 shadow-xs active:scale-95">
+                <button onclick="window.__openSingleShippingModal('${item.id}', '${item.title.replace(/'/g, "\\'")}', '${item.imageUrl}', ${item.retailPrice}, ${isItemDigital})" class="flex-1 py-2.5 bg-primary text-white font-bold rounded-xl text-xs hover:bg-primary-container transition-colors flex items-center justify-center gap-1 shadow-xs active:scale-95">
                   <span class="material-symbols-outlined text-[15px]">local_shipping</span>
                   ${t('requestShippingBtn')}
                 </button>
@@ -1040,11 +1053,11 @@ export function render() {
     }
   };
 
-  window.__openSingleShippingModal = (vaultId, title, image, price) => {
+  window.__openSingleShippingModal = (vaultId, title, image, price, isDigital = false) => {
     const container = document.getElementById('vault-modal-container') || document.body;
     const existing = document.getElementById('single-ship-modal');
     if (existing) existing.remove();
-    container.insertAdjacentHTML('beforeend', renderSingleShippingModal(vaultId, title, image, price));
+    container.insertAdjacentHTML('beforeend', renderSingleShippingModal(vaultId, title, image, price, Boolean(isDigital)));
   };
 
   window.__closeSingleShipModal = () => {
@@ -1175,6 +1188,7 @@ export function render() {
     const errorMsg = document.getElementById('s-ship-error-msg');
 
     const isSpecialGift = document.getElementById('s-ship-is-special')?.value === 'true';
+    const isDigitalGift = document.getElementById('s-ship-is-digital')?.value === 'true';
     const depositNameInput = document.getElementById('s-ship-deposit-name');
     const depositName = depositNameInput?.value?.trim() || '';
     const idCardData = document.getElementById('s-ship-id-card-data')?.value || '';
@@ -1247,7 +1261,7 @@ export function render() {
       if (!firstMissingElem) firstMissingElem = phoneInput;
     }
 
-    if (!addr) {
+    if (!isDigitalGift && !addr) {
       missingFields.push('배송지 주소');
       if (addrInput) {
         addrInput.classList.add('border-red-500', 'bg-red-50/60', 'ring-2', 'ring-red-300');
@@ -1272,8 +1286,10 @@ export function render() {
       return;
     }
 
-    const fee = isRemote ? 6000 : 3000;
+    const fee = isDigitalGift ? 0 : (isRemote ? 6000 : 3000);
+    const effectivePayMethod = isDigitalGift ? 'free_digital' : payMethod;
     const methodNames = {
+      free_digital: '모바일 상품권 무료 발송 (₩0)',
       points: '보유 포인트 차감',
       bank_transfer: '계좌이체 (자동입금확인)',
       danal_card: '신용·체크카드 결제',
@@ -1284,12 +1300,13 @@ export function render() {
       itemTitle,
       name,
       phone,
-      address: `${addr} ${detail}`.trim(),
-      memo,
-      isRemote,
+      address: isDigitalGift ? '모바일 상품권 문자/카톡 발송' : `${addr} ${detail}`.trim(),
+      memo: isDigitalGift ? '모바일 상품권 발송 요청' : memo,
+      isRemote: isDigitalGift ? false : isRemote,
+      isDigital: isDigitalGift,
       fee,
-      payMethod,
-      payMethodName: methodNames[payMethod] || '포인트',
+      payMethod: effectivePayMethod,
+      payMethodName: methodNames[effectivePayMethod] || '포인트',
       isSpecialGift,
       depositName,
       idCardImage: idCardData,
@@ -1297,7 +1314,7 @@ export function render() {
     };
 
     // 0. Popbill Auto Bank Transfer (Shipping Fee Only — 22% Tax has its own dedicated button above)
-    if (payMethod === 'bank_transfer') {
+    if (effectivePayMethod === 'bank_transfer') {
       await openGenericBankTransferModal({
         orderType: 'shipping',
         vaultId,
@@ -1308,7 +1325,7 @@ export function render() {
     }
 
     // 1. Danal Card or Phone Payment Integration
-    if (payMethod === 'danal_card' || payMethod === 'danal_phone') {
+    if (effectivePayMethod === 'danal_card' || effectivePayMethod === 'danal_phone') {
       const submitBtn = document.getElementById('s-ship-submit-btn');
       const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
       if (submitBtn) {

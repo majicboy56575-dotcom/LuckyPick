@@ -229,6 +229,7 @@ function renderRafflesTab() {
                     <span class="text-[10px] font-black bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">${r.badge || 'SUPER RAFFLE'}</span>
                     <span class="text-[10px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">그룹당 ${r.unitSize || 200}명</span>
                     <span class="text-[10px] font-bold ${Number(r.maxGroups) > 0 ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-100 text-slate-500'} px-2 py-0.5 rounded-full">${Number(r.maxGroups) > 0 ? `최대 ${Number(r.maxGroups)}그룹` : '그룹 무제한'}</span>
+                    ${r.isDigital ? `<span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">상품권·배송비0원</span>` : ''}
                   </div>
                   <span class="text-xs font-bold ${isClosed ? 'text-gray-500' : 'text-emerald-600'} font-mono flex items-center gap-1">
                     <span class="w-2 h-2 rounded-full ${isClosed ? 'bg-gray-400' : 'bg-emerald-500 animate-pulse'}"></span>
@@ -1398,6 +1399,15 @@ export function render() {
               <p class="text-[10px] text-indigo-700 leading-tight">※ 정원이 채워져도 지정한 그룹 수까지만 자동 생성되며, 이후 응모가 마감됩니다.</p>
             </div>
 
+            <!-- Mobile Voucher / Gift Card Checkbox (₩0 Shipping Fee) -->
+            <label class="flex items-center gap-2.5 p-3 bg-emerald-50/70 border border-emerald-200 rounded-xl cursor-pointer hover:bg-emerald-50 transition-colors">
+              <input type="checkbox" id="raffle-is-digital" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+              <div class="min-w-0">
+                <span class="font-extrabold text-emerald-950 block">🎁 모바일 상품권 / 기프티콘 (배송비 0원)</span>
+                <span class="text-[10px] text-emerald-700 block">체크 시 당첨자 수령 신청에서 택배 배송비(3,000원)와 주소 입력이 생략됩니다.</span>
+              </div>
+            </label>
+
             <!-- Laptop File Upload + URL Input -->
             <div class="space-y-1.5 pt-1">
               <label class="font-bold block text-gray-700">상품 이미지 (노트북 사진 업로드 / URL)</label>
@@ -1504,6 +1514,15 @@ export function render() {
               <p class="text-[10px] text-indigo-700 leading-tight">※ 정원이 채워져도 지정한 그룹 수까지만 자동 생성되며, 이후 응모가 마감됩니다.</p>
             </div>
 
+            <!-- Mobile Voucher / Gift Card Checkbox (₩0 Shipping Fee) -->
+            <label class="flex items-center gap-2.5 p-3 bg-emerald-50/70 border border-emerald-200 rounded-xl cursor-pointer hover:bg-emerald-50 transition-colors">
+              <input type="checkbox" id="raffle-is-digital" ${raffle.isDigital ? 'checked' : ''} class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+              <div class="min-w-0">
+                <span class="font-extrabold text-emerald-950 block">🎁 모바일 상품권 / 기프티콘 (배송비 0원)</span>
+                <span class="text-[10px] text-emerald-700 block">체크 시 당첨자 수령 신청에서 택배 배송비(3,000원)와 주소 입력이 생략됩니다.</span>
+              </div>
+            </label>
+
             <!-- Laptop File Upload + URL Input -->
             <div class="space-y-1.5 pt-1">
               <label class="font-bold block text-gray-700">상품 이미지 (노트북 사진 업로드 / URL)</label>
@@ -1554,6 +1573,7 @@ export function render() {
     const retail = parseFloat(document.getElementById('raffle-retail')?.value) || 1000000;
     const unitSize = parseInt(document.getElementById('raffle-unit-size')?.value, 10) || 200;
     const maxGroups = Math.max(0, parseInt(document.getElementById('raffle-max-groups')?.value, 10) || 0);
+    const isDigital = Boolean(document.getElementById('raffle-is-digital')?.checked);
     const badge = document.getElementById('raffle-badge')?.value?.trim() || 'SUPER RAFFLE';
     const days = parseFloat(document.getElementById('raffle-days')?.value) || 3;
     const img = document.getElementById('raffle-img')?.value?.trim() || 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600';
@@ -1575,6 +1595,7 @@ export function render() {
       imageUrl: img,
       unitSize: unitSize,
       maxGroups: maxGroups,
+      isDigital: isDigital,
       endTime: Date.now() + days * 86400000,
       badge,
       status: 'active',
@@ -1597,6 +1618,7 @@ export function render() {
     const retail = parseFloat(document.getElementById('raffle-retail')?.value) || 1000000;
     const unitSize = parseInt(document.getElementById('raffle-unit-size')?.value, 10) || 200;
     const maxGroups = Math.max(0, parseInt(document.getElementById('raffle-max-groups')?.value, 10) || 0);
+    const isDigital = Boolean(document.getElementById('raffle-is-digital')?.checked);
     const badge = document.getElementById('raffle-badge')?.value?.trim() || 'SUPER RAFFLE';
     const days = parseFloat(document.getElementById('raffle-days')?.value);
     const img = document.getElementById('raffle-img')?.value?.trim();
@@ -1614,6 +1636,7 @@ export function render() {
       raffle.retailPrice = retail;
       raffle.unitSize = unitSize;
       raffle.maxGroups = maxGroups;
+      raffle.isDigital = isDigital;
       raffle.badge = badge;
       delete raffle.winnerBonus;
       if (!isNaN(days) && days > 0) {

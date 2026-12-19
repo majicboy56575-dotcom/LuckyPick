@@ -364,8 +364,10 @@ function renderSuperRaffleCard(raffle, index) {
               <span class="text-sm sm:text-base font-black text-amber-300 font-mono leading-none">${t('retailValueApprox', { price: Number(raffle.retailPrice || 0).toLocaleString() })}</span>
             </div>
 
-            <!-- Tax Notice -->
-            <p class="text-[10px] text-slate-400 leading-tight">${t('taxNoticeShort')}</p>
+            <!-- Tax Notice (22% only for prizes strictly over ₩50,000; ₩50,000 & below are tax-free) -->
+            ${Number(raffle.retailPrice || 0) > 50000
+              ? `<p class="text-[10px] text-slate-400 leading-tight">${t('taxNoticeShort')}</p>`
+              : `<p class="text-[10px] text-emerald-300 font-bold leading-tight">${t('taxFreeShort')}</p>`}
           </div>
         </div>
 
