@@ -11,7 +11,7 @@ import { executeUnboxingAnimation, openProductPurchaseModal, btT } from '/servic
 import { isPwaStandalone } from '/services/pwa-install.js'; // PWA: app install prompt (Android one-tap / iPhone guide / in-app browser escape)
 
 import * as homePage from './pages/home.js?v=20261219_V112';
-import * as historyPage from './pages/history.js?v=20261217_V109';
+import * as historyPage from './pages/history.js?v=20261221_V115';
 import * as profilePage from './pages/profile.js?v=20261219_V114';
 import * as adminPage from './pages/admin.js?v=20261219_V113';
 

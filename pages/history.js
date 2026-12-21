@@ -267,8 +267,10 @@ export function render() {
       };
     });
 
-  // Merge closed raffles with firestore closed products and sort by closedAt descending
-  const products = [...closedRaffles, ...firestoreClosedProducts].sort((a, b) => (b.closedAt || 0) - (a.closedAt || 0));
+  // Merge closed raffles with firestore closed products, keep ONLY items with at least 1 real winner, sort descending
+  const products = [...closedRaffles, ...firestoreClosedProducts]
+    .filter(p => (Array.isArray(p.winners) && p.winners.length > 0) || Boolean(p.winner && (p.winner.uid || p.winner.name)))
+    .sort((a, b) => (b.closedAt || 0) - (a.closedAt || 0));
 
   const html = `
     <main class="pt-4 sm:pt-6 pb-24 max-w-[1200px] mx-auto px-container-margin page-enter">
@@ -277,10 +279,27 @@ export function render() {
         <p class="text-xs sm:text-sm text-on-surface-variant">${t('historySubtitle')}</p>
       </div>
       ${products.length === 0 ? `
-        <div class="glass-card rounded-2xl p-8 text-center bg-white border border-slate-200">
-          <span class="material-symbols-outlined text-slate-400 text-4xl mb-2">history</span>
-          <h3 class="text-base text-gray-900 font-bold mb-1">${t('noClosedProducts')}</h3>
-          <p class="text-xs text-gray-500">${t('noClosedProductsDesc')}</p>
+        <div class="rounded-2xl p-5 sm:p-6 text-center bg-gradient-to-b from-slate-900 to-indigo-950 text-white border border-amber-400/40 shadow-lg space-y-3.5 max-w-xl mx-auto">
+          <div class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center mx-auto">
+            <span class="material-symbols-outlined text-2xl">emoji_events</span>
+          </div>
+          <div class="space-y-1">
+            <span class="inline-block text-[10px] font-black bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full uppercase tracking-wider">OPENING FIRST DRAW</span>
+            <h3 class="text-base sm:text-lg font-black text-white">첫 번째 공식 당첨자 발표 예정!</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              현재 진행 중인 오픈 첫 회차 스페셜 경품 추첨이 마감되면,<br class="hidden sm:inline">
+              모든 1등 당첨자와 공정 추첨 순번이 이곳에 100% 투명하게 공개됩니다.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 text-[10px] font-bold text-slate-200 pt-1">
+            <div class="bg-white/10 border border-white/10 rounded-xl p-2">① 선착순 순번 공개</div>
+            <div class="bg-white/10 border border-white/10 rounded-xl p-2">② 미달 시 100% 반환</div>
+            <div class="bg-white/10 border border-white/10 rounded-xl p-2">③ 에스크로 정식 가입</div>
+          </div>
+          <button onclick="window.location.hash='#home'" class="w-full py-3 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black rounded-xl text-xs sm:text-sm shadow-md active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+            <span class="material-symbols-outlined text-base">confirmation_number</span>
+            <span>지금 진행 중인 경품 응모하러 가기</span>
+          </button>
         </div>
       ` : `
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">

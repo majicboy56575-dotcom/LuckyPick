@@ -31,8 +31,8 @@ export function isBankTransferEnabled() {
 
 const BT_I18N = {
   ko: {
-    hybridBtn: '{pts}P 적용 · {card}원 계좌이체 (무통장입금)',
-    fullBtn: '₩{price} 계좌이체 (무통장입금)',
+    hybridBtn: '{pts}P 적용 · {card}원 간편이체 (토스·카뱅·은행앱)',
+    fullBtn: '₩{price} 간편이체 (토스·카뱅·은행앱)',
     preparing: '입금 전용 계좌 정보를 준비하고 있습니다...',
     titleProduct: '계좌이체 (자동 입금확인)',
     subProduct: '아래 계좌로 입금하시면 자동으로 상품+응모권이 지급됩니다',
@@ -572,12 +572,10 @@ export function openProductPurchaseModal(itemId, tierId) {
                   <span>${bankHybridLabel}</span>
                 </button>
                 ` : ''}
-                <div class="text-center pt-0.5">
-                  <button onclick="window.__processDirectPayment('${tier.id}', ${cardRemainder}, 'danal_card', '${item.id}', ${ptsToUse})" class="inline-flex items-center justify-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-slate-700 underline underline-offset-2 py-1 px-2 cursor-pointer transition-colors">
-                    <span class="material-symbols-outlined text-[13px]">credit_card</span>
-                    <span>${t('payHybridCardBtn', { pts: ptsToUse.toLocaleString(), card: cardRemainder.toLocaleString() })}</span>
-                  </button>
-                </div>
+                <button onclick="window.__processDirectPayment('${tier.id}', ${cardRemainder}, 'danal_card', '${item.id}', ${ptsToUse})" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-extrabold rounded-xl active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs">
+                  <span class="material-symbols-outlined text-sm">credit_card</span>
+                  <span>${t('payHybridCardBtn', { pts: ptsToUse.toLocaleString(), card: cardRemainder.toLocaleString() })}</span>
+                </button>
               `;
             })() : `
               <div class="p-2 bg-red-50 border border-red-200 rounded-xl text-[11px] text-red-700 text-left">
@@ -592,12 +590,10 @@ export function openProductPurchaseModal(itemId, tierId) {
             `}
 
             ${(hasEnoughPoints || currentPts === 0) ? `
-            <div class="text-center pt-0.5">
-              <button onclick="window.__processDirectPayment('${tier.id}', ${price}, 'danal_card', '${item.id}', 0)" class="inline-flex items-center justify-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-slate-700 underline underline-offset-2 py-1 px-2 cursor-pointer transition-colors">
-                <span class="material-symbols-outlined text-[13px]">credit_card</span>
-                <span>${t('payWithCardDirectBtn')}</span>
-              </button>
-            </div>
+            <button onclick="window.__processDirectPayment('${tier.id}', ${price}, 'danal_card', '${item.id}', 0)" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-extrabold rounded-xl active:scale-95 transition-all flex items-center justify-center gap-1.5 text-xs cursor-pointer">
+              <span class="material-symbols-outlined text-sm">credit_card</span>
+              <span>${t('payWithCardDirectBtn')}</span>
+            </button>
             ` : ''}
           </div>
           <div class="text-center">
