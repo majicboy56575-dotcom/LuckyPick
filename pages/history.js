@@ -267,9 +267,19 @@ export function render() {
       };
     });
 
-  // Merge closed raffles with firestore closed products, keep ONLY items with at least 1 real winner, sort descending
+  // Merge closed raffles with firestore closed products, keep ONLY items with at least 1 real winner (exclude #NONE / #--- / 0 participants)
+  const hasRealWinner = (p) => {
+    const validList = (Array.isArray(p.winners) ? p.winners : []).filter(w =>
+      w && (w.uid || w.userId) && w.ticketNumber && w.ticketNumber !== '#NONE' && w.ticketNumber !== '#---'
+    );
+    if (validList.length > 0) return true;
+    const w = p.winner;
+    const tn = w?.ticketNumber || p.ticketNumber || '';
+    return Boolean(w && (w.uid || w.userId) && tn && tn !== '#NONE' && tn !== '#---');
+  };
+
   const products = [...closedRaffles, ...firestoreClosedProducts]
-    .filter(p => (Array.isArray(p.winners) && p.winners.length > 0) || Boolean(p.winner && (p.winner.uid || p.winner.name)))
+    .filter(hasRealWinner)
     .sort((a, b) => (b.closedAt || 0) - (a.closedAt || 0));
 
   const html = `
