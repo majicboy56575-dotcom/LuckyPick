@@ -10,7 +10,7 @@ import { getTicketRefundNotices, clearTicketRefundNotices, getSuperRaffles, getA
 import { executeUnboxingAnimation, openProductPurchaseModal, btT } from '/services/unboxing-modal.js';
 import { isPwaStandalone } from '/services/pwa-install.js'; // PWA: app install prompt (Android one-tap / iPhone guide / in-app browser escape)
 
-import * as homePage from './pages/home.js?v=20261222_V120';
+import * as homePage from './pages/home.js?v=20261222_V121';
 import * as historyPage from './pages/history.js?v=20261221_V116';
 import * as profilePage from './pages/profile.js?v=20261219_V114';
 import * as adminPage from './pages/admin.js?v=20261219_V113';

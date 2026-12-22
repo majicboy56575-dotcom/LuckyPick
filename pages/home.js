@@ -250,8 +250,9 @@ function renderProductTierCard(box) {
   const primaryItem = items[0] || { id: box.id, name: locTierName(box), image: 'assets/products/powerbank_mini_usbc.jpg', retailPrice: box.price };
   const primaryName = locItemName(primaryItem);
   const isStarter5k = Number(box.price) === 5000;
-  const effectivePts = loggedIn && userPts > 0 ? Math.min(userPts, Math.max(0, box.price - 100)) : 0;
-  const discountedPrice = box.price - effectivePts;
+  const effectivePts = loggedIn && userPts > 0 ? Math.min(userPts, box.price) : 0;
+  const discountedPrice = Math.max(0, box.price - effectivePts);
+  const canPayFullWithPts = loggedIn && userPts >= box.price;
 
   const buyClick = items.length === 1
     ? `window.__openProductPurchase('${primaryItem.id}', '${box.id}')`
@@ -282,7 +283,11 @@ function renderProductTierCard(box) {
 
           <!-- Price Row -->
           <div class="flex items-baseline gap-2 flex-wrap">
-            ${effectivePts > 0 ? `
+            ${canPayFullWithPts ? `
+              <span class="text-xs text-slate-400 line-through font-mono">₩${box.price.toLocaleString()}</span>
+              <span class="font-black text-xl text-primary font-mono leading-none">₩0</span>
+              <span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded-md">${lang === 'ko' ? '포인트 전액 결제' : lang === 'th' ? 'จ่ายด้วยพอยต์ทั้งหมด' : 'Pay Full w/ Points'}</span>
+            ` : effectivePts > 0 ? `
               <span class="text-xs text-slate-400 line-through font-mono">₩${box.price.toLocaleString()}</span>
               <span class="font-black text-xl text-primary font-mono leading-none">₩${discountedPrice.toLocaleString()}</span>
               <span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded-md">${lang === 'ko' ? '포인트 적용가' : lang === 'th' ? 'ใช้พอยต์แล้ว' : 'With Points'}</span>
@@ -313,7 +318,7 @@ function renderProductTierCard(box) {
         <!-- Single Primary Buy Button -->
         <button onclick="${buyClick}" class="w-full py-2.5 sm:py-3 bg-primary hover:bg-blue-700 text-white font-black rounded-xl shadow-xs active:scale-95 transition-all flex items-center justify-center gap-1.5 text-xs sm:text-sm cursor-pointer">
           <span class="material-symbols-outlined text-base sm:text-lg">shopping_bag</span>
-          <span>${loggedIn ? (effectivePts > 0 && isStarter5k ? (lang === 'ko' ? `₩${discountedPrice.toLocaleString()}에 구매하기` : `Buy for ₩${discountedPrice.toLocaleString()}`) : t('buySelectedProduct')) : t('loginToBuyProduct')}</span>
+          <span>${loggedIn ? (canPayFullWithPts ? (lang === 'ko' ? '포인트로 바로 구매하기' : lang === 'th' ? 'ซื้อด้วยพอยต์ทันที' : 'Buy Instantly w/ Points') : effectivePts > 0 ? (lang === 'ko' ? `₩${discountedPrice.toLocaleString()}에 구매하기` : `Buy for ₩${discountedPrice.toLocaleString()}`) : t('buySelectedProduct')) : t('loginToBuyProduct')}</span>
         </button>
       </div>
     </div>`;
