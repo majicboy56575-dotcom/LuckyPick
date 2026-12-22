@@ -10,7 +10,7 @@ import { getTicketRefundNotices, clearTicketRefundNotices, getSuperRaffles, getA
 import { executeUnboxingAnimation, openProductPurchaseModal, btT } from '/services/unboxing-modal.js';
 import { isPwaStandalone } from '/services/pwa-install.js'; // PWA: app install prompt (Android one-tap / iPhone guide / in-app browser escape)
 
-import * as homePage from './pages/home.js?v=20261219_V112';
+import * as homePage from './pages/home.js?v=20261222_V120';
 import * as historyPage from './pages/history.js?v=20261221_V116';
 import * as profilePage from './pages/profile.js?v=20261219_V114';
 import * as adminPage from './pages/admin.js?v=20261219_V113';
@@ -103,7 +103,6 @@ function renderHeader(pageName) {
               <span class="whitespace-nowrap">${t('installAppBtn')}</span>
             </button>
           ` : ''}
-          ${renderLanguageDropdown('header-lang-dropdown')}
           ${showAdminButton ? `
             <button class="flex items-center justify-center p-2 rounded-full hover:bg-surface-variant/20 transition-all text-slate-700" onclick="window.location.hash='#admin'" title="Admin">
               <span class="material-symbols-outlined">admin_panel_settings</span>
@@ -143,9 +142,10 @@ function renderFooter(pageName) {
     <footer class="bg-surface-variant/20 border-t border-outline-variant/30 text-on-surface-variant text-xs pt-8 pb-28 px-container-margin max-w-full mt-12">
       <div class="max-w-4xl mx-auto space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant/20 pb-3">
-          <div class="flex items-center gap-1.5 font-bold text-on-surface text-sm">
+          <div class="flex items-center gap-2 font-bold text-on-surface text-sm">
             <span class="material-symbols-outlined text-primary text-base">verified</span>
             <span>럭키픽 (LuckyPick)</span>
+            ${renderLanguageDropdown('footer-lang-dropdown', 'up')}
           </div>
           <div class="flex items-center gap-3 text-xs">
             <button onclick="window.__openPolicyModal('terms')" class="hover:text-primary hover:underline transition-colors">${t('termsOfService')}</button>

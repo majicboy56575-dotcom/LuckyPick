@@ -839,26 +839,25 @@ function getAvailableLanguages() {
   ];
 }
 
-function renderLanguageDropdown(containerId = 'lang-dropdown-wrapper') {
+function renderLanguageDropdown(containerId = 'lang-dropdown-wrapper', direction = 'down') {
   const langs = getAvailableLanguages();
   const curLang = getCurrentLanguage();
   const curLangObj = langs.find(l => l.code === curLang) || langs[0];
+  const posClass = direction === 'up' ? 'bottom-full mb-2' : 'mt-2';
 
   return `
     <div class="relative" id="${containerId}">
       <button id="${containerId}-btn" 
               onclick="window.__toggleLangDropdown(event, '${containerId}')" 
-              class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container/90 hover:bg-surface-variant/40 text-on-surface transition-all border border-outline-variant/30 shadow-sm active:scale-95">
-        <span class="text-xs font-bold tracking-wide flex items-center gap-1.5">
+              class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white hover:bg-slate-50 text-slate-700 transition-all border border-slate-200 shadow-2xs active:scale-95 cursor-pointer">
+        <span class="text-[11px] font-bold tracking-wide flex items-center gap-1">
           <span>${curLangObj.flag}</span>
           <span>${curLangObj.label}</span>
         </span>
-        <div class="w-7 h-7 rounded-full bg-surface-variant/60 flex items-center justify-center text-on-surface-variant transition-transform duration-200 lang-chevron-icon">
-          <span class="material-symbols-outlined text-[18px]">expand_more</span>
-        </div>
+        <span class="material-symbols-outlined text-[16px] text-slate-400 transition-transform duration-200 lang-chevron-icon">expand_more</span>
       </button>
       <div id="${containerId}-menu" 
-           class="hidden absolute right-0 mt-2 w-48 bg-white dark:bg-inverse-surface rounded-2xl shadow-xl border border-outline-variant/30 py-2 z-[100] backdrop-blur-lg animate-in fade-in zoom-in-95 duration-150">
+           class="hidden absolute right-0 ${posClass} w-44 bg-white rounded-2xl shadow-xl border border-slate-200 py-1.5 z-[100] animate-in fade-in zoom-in-95 duration-150">
         <div class="px-3 py-1 text-[10px] font-bold text-on-surface-variant/60 tracking-wider border-b border-outline-variant/15 mb-1">
           SELECT LANGUAGE
         </div>

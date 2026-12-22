@@ -41,73 +41,73 @@ const PROMO_COPY = {
   ko: {
     badge: '선착순 300명 한정 이벤트',
     h1Line1: '가입 즉시 <span class="text-white">4,000원 쇼핑 지원금!</span>',
-    h1Line2: '1,000원 구매 시 에어팟 응모권 2장!',
-    b1: '<strong>5,000원 정품(거치대·텀블러)</strong> ➔ 지원금 적용 <strong class="text-amber-300">단 1,000원</strong> 구매!',
-    b2: '구매 즉시 <strong class="text-amber-300">에어팟·아이폰·명품 응모권 2장</strong> 무료 증정',
+    h1Line2: '1,000원 구매 시 순금 골드바 응모권 2장!',
+    b1: '<strong>5,000원 정품(보조배터리 5000mAh)</strong> ➔ 지원금 적용 <strong class="text-amber-300">단 1,000원</strong> 구매!',
+    b2: '구매 즉시 <strong class="text-amber-300">순금 골드바 1g · 배민 5만 원권 · 에어팟 응모권 2장</strong> 무료 증정',
     b3: '배송 전 단순변심 시 <strong>스토어 적립금(60%) 전환 가능</strong> <span class="text-amber-300 font-bold">(증정된 응모권 그대로 유지!)</span>',
     ctaHeader: '🎁 3초 간편 가입하고 4,000원 쇼핑 지원금 받기',
     altCta: '이메일 · Google',
     stickyBadge: '🎁 선착순 300명 한정',
-    stickyText: '4,000원 쇼핑 지원금 + 에어팟 응모권 2장',
+    stickyText: '4,000원 쇼핑 지원금 + 순금 골드바 응모권 2장',
     stickyBtn: '3초 받기',
     loggedIn1000Btn: '🎁 내 4,000원 쓰고 단 1,000원에 구매 (응모권 2장)',
     loggedInStickyBadge: '🎁 4,000원 지원금 보유 중!',
-    loggedInStickyText: '단 1,000원에 구매하고 에어팟 응모권 2장 받기',
+    loggedInStickyText: '단 1,000원에 구매하고 순금 골드바 응모권 2장 받기',
     loggedInStickyBtn: '1,000원 구매',
   },
   th: {
     badge: 'จำกัด 300 คนแรกเท่านั้น!',
     h1Line1: 'สมัครปุ๊บ <span class="text-white">รับฟรี 4,000 วอน!</span>',
-    h1Line2: 'ช้อป 1,000 วอน รับสิทธิ์ลุ้น AirPods 2 ใบ!',
-    b1: '<strong>สินค้าของแท้ 5,000 วอน (แท่นวางมือถือ·แก้วเก็บความเย็น)</strong> ➔ ใช้ส่วนลดจ่ายแค่ <strong class="text-amber-300">1,000 วอน!</strong>',
-    b2: 'ช้อปปุ๊บ รับฟรี <strong class="text-amber-300">สิทธิ์ลุ้น AirPods · iPhone · แบรนด์เนม 2 ใบ</strong>',
+    h1Line2: 'ช้อป 1,000 วอน รับสิทธิ์ลุ้นทองคำแท่ง 2 ใบ!',
+    b1: '<strong>พาวเวอร์แบงก์มินิ 5000mAh ของแท้ 5,000 วอน</strong> ➔ ใช้ส่วนลดจ่ายแค่ <strong class="text-amber-300">1,000 วอน!</strong>',
+    b2: 'ช้อปปุ๊บ รับฟรี <strong class="text-amber-300">สิทธิ์ลุ้นทองคำแท่ง 1g · AirPods · แบรนด์เนม 2 ใบ</strong>',
     b3: 'เปลี่ยนใจก่อนจัดส่ง <strong>แลกเป็นพอยต์คืน 60% ได้</strong> <span class="text-amber-300 font-bold">(สิทธิ์ลุ้นยังคงอยู่ครบ!)</span>',
     ctaHeader: '🎁 สมัครง่ายใน 3 วิ รับฟรีทันที 4,000 วอน',
     altCta: 'อีเมล · Google',
     stickyBadge: '🎁 จำกัด 300 คนแรก',
-    stickyText: 'รับฟรี 4,000 วอน + สิทธิ์ลุ้น AirPods 2 ใบ',
+    stickyText: 'รับฟรี 4,000 วอน + สิทธิ์ลุ้นทองคำแท่ง 2 ใบ',
     stickyBtn: 'รับเลย 3 วิ',
     loggedIn1000Btn: '🎁 ใช้ 4,000 วอน ซื้อแค่ 1,000 วอน (รับตั๋ว 2 ใบ)',
     loggedInStickyBadge: '🎁 คุณมีเครดิต 4,000 วอน!',
-    loggedInStickyText: 'จ่ายแค่ 1,000 วอน รับตั๋วลุ้น AirPods 2 ใบ',
+    loggedInStickyText: 'จ่ายแค่ 1,000 วอน รับตั๋วลุ้นทองคำแท่ง 2 ใบ',
     loggedInStickyBtn: 'ซื้อ 1,000 วอน',
   },
   en: {
     badge: 'Limited to First 300 Signups',
     h1Line1: 'Sign Up & <span class="text-white">Get ₩4,000 Free!</span>',
-    h1Line2: 'Shop for ₩1,000 & Get 2 AirPods Tickets!',
-    b1: '<strong>₩5,000 Genuine Items (Stand · Tumbler)</strong> ➔ Only <strong class="text-amber-300">₩1,000</strong> with credit!',
-    b2: 'Instant <strong class="text-amber-300">2 Free Raffle Tickets</strong> for AirPods · iPhone · Luxury Bags',
+    h1Line2: 'Shop for ₩1,000 & Get 2 Gold Bar Tickets!',
+    b1: '<strong>₩5,000 Genuine Mini Power Bank 5000mAh</strong> ➔ Only <strong class="text-amber-300">₩1,000</strong> with credit!',
+    b2: 'Instant <strong class="text-amber-300">2 Free Raffle Tickets</strong> for 24K Gold Bar 1g · AirPods · Luxury Prizes',
     b3: 'Convert to <strong>60% Store Credit</strong> before shipping <span class="text-amber-300 font-bold">(Keep all raffle tickets!)</span>',
     ctaHeader: '🎁 3-Sec Signup & Get ₩4,000 Instantly',
     altCta: 'Email · Google',
     stickyBadge: '🎁 First 300 Only',
-    stickyText: '₩4,000 Free + 2 AirPods Tickets',
+    stickyText: '₩4,000 Free + 2 Gold Bar Tickets',
     stickyBtn: 'Claim Now',
     loggedIn1000Btn: '🎁 Use ₩4,000 Credit → Buy for ₩1,000 (2 Tickets)',
     loggedInStickyBadge: '🎁 ₩4,000 Credit Ready!',
-    loggedInStickyText: 'Pay only ₩1,000 & get 2 AirPods tickets',
+    loggedInStickyText: 'Pay only ₩1,000 & get 2 Gold Bar tickets',
     loggedInStickyBtn: 'Buy ₩1,000',
   },
   vi: {
     badge: 'Giới hạn 300 người đầu tiên',
     h1Line1: 'Đăng ký nhận ngay <span class="text-white">4,000 KRW!</span>',
-    h1Line2: 'Mua 1,000 KRW tặng 2 vé trúng AirPods!',
-    b1: '<strong>Hàng chính hãng 5,000 KRW</strong> ➔ Giảm còn <strong class="text-amber-300">1,000 KRW</strong>!',
-    b2: 'Tặng ngay <strong class="text-amber-300">2 vé bốc thăm AirPods · iPhone · Hàng hiệu</strong>',
+    h1Line2: 'Mua 1,000 KRW tặng 2 vé bốc thăm Vàng 24K!',
+    b1: '<strong>Sạc dự phòng mini 5000mAh 5,000 KRW</strong> ➔ Giảm còn <strong class="text-amber-300">1,000 KRW</strong>!',
+    b2: 'Tặng ngay <strong class="text-amber-300">2 vé bốc thăm Vàng 24K 1g · AirPods · Hàng hiệu</strong>',
     b3: 'Đổi ý trước khi giao? <strong>Hoàn 60% điểm</strong> <span class="text-amber-300 font-bold">(Vẫn giữ nguyên vé!)</span>',
     ctaHeader: '🎁 Đăng ký 3 giây nhận ngay 4,000 KRW',
     altCta: 'Email · Google',
     stickyBadge: '🎁 300 người đầu',
-    stickyText: 'Tặng 4,000 KRW + 2 vé AirPods',
+    stickyText: 'Tặng 4,000 KRW + 2 vé Vàng 24K',
     stickyBtn: 'Nhận ngay',
   },
   id: {
     badge: 'Terbatas 300 Pendaftar Pertama',
     h1Line1: 'Daftar & <span class="text-white">Gratis ₩4,000!</span>',
-    h1Line2: 'Belanja ₩1,000 Dapat 2 Tiket AirPods!',
-    b1: '<strong>Produk Asli ₩5,000</strong> ➔ Bayar hanya <strong class="text-amber-300">₩1,000</strong>!',
-    b2: 'Gratis <strong class="text-amber-300">2 Tiket Undian AirPods · iPhone · Barang Mewah</strong>',
+    h1Line2: 'Belanja ₩1,000 Dapat 2 Tiket Emas 24K!',
+    b1: '<strong>Power Bank Mini 5000mAh ₩5,000</strong> ➔ Bayar hanya <strong class="text-amber-300">₩1,000</strong>!',
+    b2: 'Gratis <strong class="text-amber-300">2 Tiket Undian Emas Batangan 1g · AirPods · Hadiah Mewah</strong>',
     b3: 'Bisa tukar <strong>60% Poin</strong> sebelum kirim <span class="text-amber-300 font-bold">(Tiket tetap aktif!)</span>',
     ctaHeader: '🎁 Daftar 3 Detik & Dapatkan ₩4,000 Langsung',
     altCta: 'Email · Google',
@@ -244,63 +244,76 @@ function locItemName(it) {
 
 function renderProductTierCard(box) {
   const loggedIn = isLoggedIn();
-  const tierName = locTierName(box);
-  const tierTagline = locTierTagline(box);
-  return `
-    <div class="relative bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-lg transition-all duration-200 flex flex-col overflow-hidden group">
-      <!-- Compact Colored Accent Strip -->
-      <div class="h-1.5 w-full bg-gradient-to-r ${box.color}"></div>
+  const userPts = loggedIn ? getUserPoints() : 0;
+  const lang = getCurrentLanguage();
+  const items = box.items || [];
+  const primaryItem = items[0] || { id: box.id, name: locTierName(box), image: 'assets/products/powerbank_mini_usbc.jpg', retailPrice: box.price };
+  const primaryName = locItemName(primaryItem);
+  const isStarter5k = Number(box.price) === 5000;
+  const effectivePts = loggedIn && userPts > 0 ? Math.min(userPts, Math.max(0, box.price - 100)) : 0;
+  const discountedPrice = box.price - effectivePts;
 
-      <!-- Compact Card Body -->
-      <div class="p-3.5 flex-grow flex flex-col justify-between gap-2.5">
-        <div class="space-y-2">
-          <!-- Header: Tier Name, Badge, Price & Golden Ticket Bonus in one clean row -->
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="bg-gradient-to-r from-amber-500 to-amber-600 text-white font-extrabold text-[10px] px-2 py-0.5 rounded-full">
-                  ${box.badge}
-                </span>
-                <span class="bg-slate-900 text-amber-300 font-black text-[11px] px-2 py-0.5 rounded-full border border-amber-400/70 inline-flex items-center gap-1">
-                  <span class="material-symbols-outlined text-[13px] text-amber-400">confirmation_number</span>
-                  <span>${t('goldenTicketBonus', { n: box.goldenTickets })}</span>
-                </span>
-              </div>
-              <h3 class="font-black text-base sm:text-lg text-gray-900 mt-1 leading-tight">${tierName}</h3>
-              <p class="text-[11px] text-gray-500 truncate">${tierTagline}</p>
-            </div>
-            <div class="text-right shrink-0">
-              <span class="text-[9px] text-gray-400 font-bold uppercase block tracking-wider">FIXED PRICE</span>
-              <span class="font-black text-xl text-primary font-mono leading-none">₩${box.price.toLocaleString()}</span>
-            </div>
+  const buyClick = items.length === 1
+    ? `window.__openProductPurchase('${primaryItem.id}', '${box.id}')`
+    : `window.__openTierProductSelect('${box.id}')`;
+
+  const promoPriceTag = !loggedIn && isStarter5k
+    ? (lang === 'ko' ? '신규 가입 시 ₩1,000' : lang === 'th' ? 'สมาชิกใหม่ ₩1,000' : lang === 'vi' ? 'Thành viên mới ₩1,000' : '₩1,000 w/ Welcome Credit')
+    : '';
+
+  return `
+    <div class="relative bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md hover:border-primary/40 transition-all duration-200 flex flex-col overflow-hidden group">
+      <!-- Large Real E-Commerce Product Photo -->
+      <div onclick="${buyClick}" class="relative w-full h-48 sm:h-52 bg-slate-50/80 border-b border-slate-100 flex items-center justify-center p-4 cursor-pointer overflow-hidden">
+        <img src="${primaryItem.image || 'assets/products/powerbank_mini_usbc.jpg'}" alt="${primaryName}" onerror="this.onerror=null; this.src='assets/products/powerbank_mini_usbc.jpg';" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105">
+        <span class="absolute top-2.5 left-2.5 bg-slate-900/90 text-amber-300 font-black text-[11px] px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-xs">
+          <span class="material-symbols-outlined text-[13px] text-amber-400">confirmation_number</span>
+          <span>${t('goldenTicketBonus', { n: box.goldenTickets })}</span>
+        </span>
+        ${isStarter5k ? `
+          <span class="absolute top-2.5 right-2.5 bg-primary text-white font-extrabold text-[10px] px-2 py-0.5 rounded-full shadow-xs">BEST</span>
+        ` : ''}
+      </div>
+
+      <!-- Clean Product Details -->
+      <div class="p-3.5 sm:p-4 flex-grow flex flex-col justify-between gap-3">
+        <div class="space-y-1.5">
+          <h3 onclick="${buyClick}" class="font-black text-base sm:text-lg text-slate-900 leading-snug line-clamp-2 cursor-pointer hover:text-primary transition-colors">${primaryName}</h3>
+
+          <!-- Price Row -->
+          <div class="flex items-baseline gap-2 flex-wrap">
+            ${effectivePts > 0 ? `
+              <span class="text-xs text-slate-400 line-through font-mono">₩${box.price.toLocaleString()}</span>
+              <span class="font-black text-xl text-primary font-mono leading-none">₩${discountedPrice.toLocaleString()}</span>
+              <span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded-md">${lang === 'ko' ? '포인트 적용가' : lang === 'th' ? 'ใช้พอยต์แล้ว' : 'With Points'}</span>
+            ` : `
+              <span class="font-black text-xl text-slate-900 font-mono leading-none">₩${box.price.toLocaleString()}</span>
+              ${promoPriceTag ? `<span class="text-[11px] font-extrabold text-primary bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-md">${promoPriceTag}</span>` : ''}
+            `}
           </div>
 
-          <!-- Compact Selectable Fixed-Price Items -->
-          <div class="space-y-1">
-            <div class="flex justify-between items-center text-[10px]">
-              <span class="font-bold text-gray-400 uppercase tracking-wider">${t('selectableItemsLabel')}</span>
-              <span class="text-primary font-bold">${t('clickToBuy')}</span>
-            </div>
-            <div class="space-y-1">
-              ${(box.items || []).map(it => {
+          ${items.length > 1 ? `
+          <!-- Multi-item selector chips (only shown if tier has 2+ items) -->
+          <div class="pt-1.5 space-y-1">
+            <span class="text-[10px] font-bold text-slate-400 block">${t('selectableItemsLabel')}</span>
+            <div class="flex flex-wrap gap-1.5">
+              ${items.map(it => {
                 const itName = locItemName(it);
                 return `
-                <div onclick="window.__openProductPurchase('${it.id}', '${box.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/70 flex items-center justify-between cursor-pointer transition-colors group/item">
-                  <div class="flex items-center gap-2 overflow-hidden">
-                    <img src="${it.image || 'assets/products/phonestand_metal.jpg'}" alt="${itName}" onerror="this.onerror=null; this.src='assets/products/phonestand_metal.jpg';" class="w-7 h-7 rounded-lg object-contain bg-white border border-slate-200 p-0.5 flex-shrink-0">
-                    <span class="text-xs font-bold text-gray-800 group-hover/item:text-primary transition-colors truncate">${itName}</span>
-                  </div>
-                  <span class="text-[11px] font-black text-gray-900 font-mono flex-shrink-0 ml-2">₩${(it.retailPrice || box.price).toLocaleString()}</span>
-                </div>`;
+                <button type="button" onclick="window.__openProductPurchase('${it.id}', '${box.id}')" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-primary/40 text-[11px] font-bold text-slate-700 cursor-pointer transition-colors">
+                  <img src="${it.image || 'assets/products/powerbank_mini_usbc.jpg'}" alt="${itName}" onerror="this.onerror=null; this.src='assets/products/powerbank_mini_usbc.jpg';" class="w-5 h-5 rounded object-contain bg-white">
+                  <span class="truncate max-w-[140px]">${itName}</span>
+                </button>`;
               }).join('')}
             </div>
           </div>
+          ` : ''}
         </div>
 
-        <!-- Compact Action Button -->
-        <button onclick="window.__openTierProductSelect('${box.id}')" class="w-full py-2.5 sm:py-3 bg-gradient-to-r ${box.color} text-white font-extrabold rounded-xl shadow-md hover:opacity-95 active:scale-95 transition-all flex items-center justify-center gap-1.5 text-xs sm:text-sm cursor-pointer">
+        <!-- Single Primary Buy Button -->
+        <button onclick="${buyClick}" class="w-full py-2.5 sm:py-3 bg-primary hover:bg-blue-700 text-white font-black rounded-xl shadow-xs active:scale-95 transition-all flex items-center justify-center gap-1.5 text-xs sm:text-sm cursor-pointer">
           <span class="material-symbols-outlined text-base sm:text-lg">shopping_bag</span>
-          <span>${loggedIn ? t('buySelectedProduct') : t('loginToBuyProduct')}</span>
+          <span>${loggedIn ? (effectivePts > 0 && isStarter5k ? (lang === 'ko' ? `₩${discountedPrice.toLocaleString()}에 구매하기` : `Buy for ₩${discountedPrice.toLocaleString()}`) : t('buySelectedProduct')) : t('loginToBuyProduct')}</span>
         </button>
       </div>
     </div>`;
@@ -317,18 +330,16 @@ function renderSuperRaffleCard(raffle, index) {
   const totalEntriesCount = Number(groupData.totalActiveEntries ?? groupData.totalParticipants ?? raffle.entries?.length ?? 0).toLocaleString();
 
   return `
-    <div class="relative bg-gradient-to-b from-slate-900 to-slate-950 text-white rounded-2xl p-3.5 sm:p-4 border ${isClosed ? 'border-slate-700 bg-slate-950/90 opacity-95' : 'border-amber-400/45'} shadow-lg overflow-hidden flex flex-col justify-between">
-      <div class="absolute -right-10 -top-10 w-32 h-32 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
+    <div class="relative bg-white text-slate-900 rounded-2xl p-3.5 sm:p-4 border ${isClosed ? 'border-slate-200 bg-slate-50/90 opacity-90' : 'border-slate-200/90 hover:border-primary/40'} shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col justify-between">
       <div>
-        <!-- Option A: Compact Horizontal Header (Thumbnail Left + Info Right) -->
+        <!-- Compact Horizontal Header (Thumbnail Left + Info Right) -->
         <div class="flex items-center gap-3 mb-2.5">
-          <!-- Clean Square Thumbnail (No Black Sidebars, No Overlapping Badges) -->
-          <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-white border ${isClosed ? 'border-slate-600' : 'border-amber-400/50'} shadow-md shrink-0 flex items-center justify-center p-1.5 group">
+          <!-- Clean Square Thumbnail -->
+          <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-slate-50 border border-slate-200/80 shrink-0 flex items-center justify-center p-1.5 group">
             <img src="${raffle.imageUrl || 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&auto=format&fit=crop&q=80'}" alt="${raffle.title}" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&auto=format&fit=crop&q=80';" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105">
             ${isClosed ? `
-              <div class="absolute inset-0 bg-black/65 flex items-center justify-center z-10">
-                <span class="px-2 py-0.5 bg-slate-900/95 text-amber-300 border border-amber-400 font-black text-[10px] tracking-wider rounded-md">
+              <div class="absolute inset-0 bg-slate-900/60 flex items-center justify-center z-10">
+                <span class="px-2 py-0.5 bg-white text-slate-900 font-black text-[10px] tracking-wider rounded-md shadow-xs">
                   ${t('raffleClosedStamp')}
                 </span>
               </div>
@@ -340,45 +351,45 @@ function renderSuperRaffleCard(raffle, index) {
             <!-- Status & Timer Pills -->
             <div class="flex items-center gap-1.5 flex-wrap">
               ${isClosed ? `
-                <span class="bg-slate-800 text-amber-300 border border-amber-400/40 font-extrabold text-[10px] px-2 py-0.5 rounded-full inline-flex items-center gap-1">
-                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                <span class="bg-slate-100 text-slate-600 border border-slate-200 font-extrabold text-[10px] px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
                   ${t('raffleClosedBadge')}
                 </span>
               ` : `
-                <span class="bg-amber-500 text-slate-950 font-black text-[10px] px-2 py-0.5 rounded-full inline-flex items-center gap-1">
-                  <span class="w-1.5 h-1.5 rounded-full bg-slate-950 animate-pulse"></span>
+                <span class="bg-blue-50 text-primary border border-blue-200 font-extrabold text-[10px] px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
                   ${t('raffleLiveBadge')}
                 </span>
               `}
-              <span class="bg-white/10 text-white font-mono text-[10px] px-2 py-0.5 rounded-full border border-white/15 inline-flex items-center gap-1">
-                <span class="material-symbols-outlined text-amber-300 text-[12px]">timer</span>
+              <span class="bg-slate-100 text-slate-700 font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full border border-slate-200 inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-slate-500 text-[12px]">timer</span>
                 <span id="super-timer-${index}">${formatTime(remaining)}</span>
               </span>
             </div>
 
             <!-- Title -->
-            <h4 class="font-black text-base sm:text-lg text-white tracking-tight leading-tight line-clamp-2">${translateRaffleTitle(raffle)}</h4>
+            <h4 class="font-black text-base sm:text-lg text-slate-900 tracking-tight leading-tight line-clamp-2">${translateRaffleTitle(raffle)}</h4>
 
             <!-- Retail Value -->
             <div class="flex items-baseline gap-1.5 flex-wrap">
-              <span class="text-sm sm:text-base font-black text-amber-300 font-mono leading-none">${t('retailValueApprox', { price: Number(raffle.retailPrice || 0).toLocaleString() })}</span>
+              <span class="text-sm sm:text-base font-black text-primary font-mono leading-none">${t('retailValueApprox', { price: Number(raffle.retailPrice || 0).toLocaleString() })}</span>
             </div>
 
             <!-- Tax Notice (22% only for prizes strictly over ₩50,000; ₩50,000 & below are tax-free) -->
             ${Number(raffle.retailPrice || 0) > 50000
-              ? `<p class="text-[10px] text-slate-400 leading-tight">${t('taxNoticeShort')}</p>`
-              : `<p class="text-[10px] text-emerald-300 font-bold leading-tight">${t('taxFreeShort')}</p>`}
+              ? `<p class="text-[10px] text-slate-500 leading-tight">${t('taxNoticeShort')}</p>`
+              : `<p class="text-[10px] text-emerald-700 font-bold leading-tight">${t('taxFreeShort')}</p>`}
           </div>
         </div>
 
-        <!-- Slim Queue Section (Flat Divider, No Triple Nested Boxes) -->
-        <div class="pt-2.5 mb-2.5 border-t border-white/10 space-y-2">
+        <!-- Slim Queue Section -->
+        <div class="pt-2.5 mb-2.5 border-t border-slate-100 space-y-2">
           <div class="flex justify-between items-center gap-2 text-[11px]">
-            <span class="text-slate-300 font-mono">
-              ${t('totalEntriesLabel')}: <strong class="text-amber-300">${totalEntriesCount}${t('ticketUnit')}</strong>
+            <span class="text-slate-600 font-mono">
+              ${t('totalEntriesLabel')}: <strong class="text-slate-900">${totalEntriesCount}${t('ticketUnit')}</strong>
             </span>
-            <button onclick="window.__openTransparencyModal('${raffle.id}')" class="inline-flex items-center gap-1 text-slate-300 hover:text-amber-300 font-bold text-[11px] transition-colors cursor-pointer">
-              <span class="material-symbols-outlined text-[13px] text-amber-300">visibility</span>
+            <button onclick="window.__openTransparencyModal('${raffle.id}')" class="inline-flex items-center gap-1 text-slate-600 hover:text-primary font-bold text-[11px] transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[13px] text-primary">visibility</span>
               <span class="underline underline-offset-2">${t('viewTransparencyBtnShort')}</span>
             </button>
           </div>
@@ -386,20 +397,20 @@ function renderSuperRaffleCard(raffle, index) {
           <!-- Compact Group Bars -->
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs">
             ${groupData.groups.slice(0, 3).map(g => `
-              <div class="px-2.5 py-1.5 rounded-lg border ${g.isComplete ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300' : 'bg-white/5 border-white/10 text-slate-300'}">
+              <div class="px-2.5 py-1.5 rounded-xl border ${g.isComplete ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-700'}">
                 <div class="flex justify-between text-[10px] mb-1">
                   <span class="font-bold">${t('groupLabel')} ${g.groupNumber}</span>
-                  <span class="font-mono">${g.count}/${g.unitSize}</span>
+                  <span class="font-mono font-bold">${g.count}/${g.unitSize}</span>
                 </div>
-                <div class="w-full bg-black/40 h-1 rounded-full overflow-hidden">
-                  <div class="h-full ${g.isComplete ? 'bg-emerald-400' : 'bg-amber-400'}" style="width: ${Math.min(100, (g.count / g.unitSize) * 100)}%"></div>
+                <div class="w-full bg-slate-200/80 h-1.5 rounded-full overflow-hidden">
+                  <div class="h-full ${g.isComplete ? 'bg-emerald-500' : 'bg-primary'}" style="width: ${Math.min(100, (g.count / g.unitSize) * 100)}%"></div>
                 </div>
               </div>
             `).join('')}
           </div>
 
           <!-- 1-Line Auto Refund Guarantee -->
-          <div class="flex items-center gap-1 text-[10px] text-emerald-300/90 font-medium">
+          <div class="flex items-center gap-1 text-[10px] text-emerald-700 font-semibold">
             <span class="material-symbols-outlined text-[13px] shrink-0">verified_user</span>
             <span class="truncate">${t('raffleRefundGuarantee')}</span>
           </div>
@@ -409,20 +420,20 @@ function renderSuperRaffleCard(raffle, index) {
       <!-- Single Primary Action Button -->
       <div>
         ${isClosed ? `
-          <button disabled class="w-full py-2.5 bg-slate-800 text-slate-400 font-black rounded-xl cursor-not-allowed text-xs">
+          <button disabled class="w-full py-2.5 bg-slate-100 text-slate-400 font-black rounded-xl cursor-not-allowed text-xs">
             ${t('raffleClosedBtn')}
           </button>
         ` : groupData.isFull ? `
-          <button disabled class="w-full py-2.5 bg-slate-800 text-amber-300 border border-amber-400/40 font-black rounded-xl cursor-not-allowed text-xs">
+          <button disabled class="w-full py-2.5 bg-slate-100 text-slate-600 border border-slate-200 font-black rounded-xl cursor-not-allowed text-xs">
             ✓ 모집 정원 마감 (${groupData.maxGroups}그룹 완료 · 추첨 대기)
           </button>
         ` : loggedIn ? `
-          <button onclick="window.__openApplyTicketModal('${raffle.id}', '${translateRaffleTitle(raffle).replace(/'/g, "\\'")}', ${getAvailableGoldenTicketsCount()})" class="w-full py-2.5 sm:py-3 bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black rounded-xl shadow-lg transition-all active:scale-95 flex items-center justify-center gap-1.5 text-sm cursor-pointer">
+          <button onclick="${getAvailableGoldenTicketsCount() > 0 ? `window.__openApplyTicketModal('${raffle.id}', '${translateRaffleTitle(raffle).replace(/'/g, "\\'")}', ${getAvailableGoldenTicketsCount()})` : `window.__quickBuyStarterTier && window.__quickBuyStarterTier()`}" class="w-full py-2.5 sm:py-3 bg-primary hover:bg-blue-700 text-white font-black rounded-xl shadow-sm transition-all active:scale-95 flex items-center justify-center gap-1.5 text-sm cursor-pointer">
             <span class="material-symbols-outlined text-lg">confirmation_number</span>
-            <span>${t('enterWithGoldenTicketBtn')}</span>
+            <span>${getAvailableGoldenTicketsCount() > 0 ? t('enterWithGoldenTicketBtn') : (getCurrentLanguage() === 'ko' ? '상품 구매하고 응모권 2장 받기' : getCurrentLanguage() === 'th' ? 'ช้อปสินค้าเพื่อรับตั๋ว 2 ใบ' : 'Buy Item & Get 2 Tickets')}</span>
           </button>
         ` : `
-          <button onclick="window.__requireLoginForRaffle()" class="w-full py-2.5 sm:py-3 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black rounded-xl shadow-lg transition-all active:scale-95 flex items-center justify-center gap-1.5 text-sm cursor-pointer">
+          <button onclick="window.__requireLoginForRaffle()" class="w-full py-2.5 sm:py-3 bg-slate-900 hover:bg-slate-800 text-white font-black rounded-xl shadow-sm transition-all active:scale-95 flex items-center justify-center gap-1.5 text-sm cursor-pointer">
             <span class="material-symbols-outlined text-lg">confirmation_number</span>
             <span>${t('loginToEnterRaffleBtn')}</span>
           </button>
@@ -713,96 +724,145 @@ export function render() {
   const allRaffles = getSuperRaffles();
   const raffles = allRaffles.filter(r => r.status === 'active');
 
+  const starterItem = boxes?.[0]?.items?.[0] || {
+    id: 'prod_powerbank_mini',
+    name: getCurrentLanguage() === 'ko' ? '미니 보조배터리 5000mAh' : getCurrentLanguage() === 'th' ? 'พาวเวอร์แบงก์มินิ 5000mAh' : 'Mini Power Bank 5000mAh',
+    image: 'assets/products/powerbank_mini_usbc.jpg',
+    retailPrice: 5000,
+  };
+  const topRaffle = raffles?.[0] || null;
+  const lang = getCurrentLanguage();
+  const escrowShort = lang === 'ko'
+    ? '네이버파이낸셜 에스크로 가입 정식 쇼핑몰'
+    : lang === 'th'
+      ? 'ร้านค้าของแท้ 100% ระบบคุ้มครองผู้ซื้อ Escrow'
+      : lang === 'vi'
+        ? 'Cửa hàng chính hãng · Bảo vệ người mua Escrow'
+        : 'Official Escrow-Protected Authentic Store';
+
   const html = `
-    <!-- Top Live Marquee -->
-    ${renderLiveTicker()}
-
-    <main class="pt-3 sm:pt-6 pb-28 px-3 sm:px-5 max-w-[1280px] mx-auto page-enter">
+    <main class="pt-3 sm:pt-5 pb-24 px-3 sm:px-5 max-w-[1280px] mx-auto page-enter">
       
-      <!-- Hero Banner -->
+      <!-- Clean White Korean Commerce Hero (Toss / KREAM / Coupang Trust Style) -->
       <section class="mb-6 sm:mb-8">
-        <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-3.5 sm:p-6 md:p-8 text-white shadow-xl border border-slate-800">
-          <div class="absolute -right-16 -bottom-16 w-64 h-64 bg-primary/30 rounded-full blur-3xl pointer-events-none"></div>
-          <div class="absolute -left-16 -top-16 w-64 h-64 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
-
-          <div class="relative z-10 max-w-3xl">
-            ${loggedIn ? `
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-500/20 border border-amber-400/40 rounded-full text-amber-300 font-extrabold text-[11px] mb-2.5 shadow-sm">
-              <span class="material-symbols-outlined text-xs">verified_user</span>
-              ${t('heroBadge')}
+        <div class="relative rounded-2xl sm:rounded-3xl bg-white p-4 sm:p-6 md:p-7 text-slate-900 shadow-sm border border-slate-200/90">
+          <div class="max-w-3xl">
+            <!-- Subtle Trust Eyebrow -->
+            <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-blue-50 border border-blue-100 rounded-full text-blue-700 font-bold text-[11px]">
+                <span class="material-symbols-outlined text-[13px]">verified_user</span>
+                <span>${escrowShort}</span>
+              </span>
+              ${!loggedIn ? `
+              <button type="button" onclick="window.__focusHeroLogin && window.__focusHeroLogin()" class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-full text-amber-800 font-extrabold text-[11px] cursor-pointer transition-colors">
+                <span>🎁 ${getPromoCopy().badge}</span>
+              </button>
+              ` : ''}
             </div>
 
-            <h1 class="font-black text-xl sm:text-3xl md:text-4xl leading-snug mb-2 tracking-tight">
-              ${t('heroHeading1')}<br>
-              <span class="gold-gradient-text">${t('heroHeading2')}</span> + <span class="text-amber-300">${t('heroHeading3')}</span>
+            ${loggedIn ? `
+            <h1 class="font-black text-xl sm:text-3xl leading-snug mb-1.5 tracking-tight text-slate-900">
+              ${t('heroHeading1')} <span class="text-primary">${t('heroHeading2')}</span>
             </h1>
-            <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
+            <p class="text-xs sm:text-sm text-slate-500 mb-4 leading-relaxed">
               ${t('heroDesc')}
             </p>
             ` : `
-            <div class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-amber-500/20 border border-amber-400/50 rounded-full text-amber-300 font-black text-[11px] mb-2 shadow-sm">
-              <span>🎁</span>
-              <span>${getPromoCopy().badge}</span>
-            </div>
-
-            <h1 class="font-black text-[19px] sm:text-3xl md:text-4xl leading-snug mb-2.5 tracking-tight">
-              ${getPromoCopy().h1Line1}<br>
-              <span class="gold-gradient-text">${getPromoCopy().h1Line2}</span>
+            <h1 onclick="window.__focusHeroLogin && window.__focusHeroLogin()" class="font-black text-[20px] sm:text-3xl leading-tight mb-3 tracking-tight text-slate-900 cursor-pointer">
+              ${lang === 'ko'
+                ? '가입 즉시 <span class="text-primary">4,000원 지원금</span><br><span class="text-slate-700 text-base sm:text-2xl">보조배터리 1,000원 + 골드바 응모권 2장</span>'
+                : `${getPromoCopy().h1Line1.replace('text-white', 'text-primary')}<br><span class="text-slate-700 text-base sm:text-2xl">${getPromoCopy().h1Line2}</span>`}
             </h1>
 
-            <div class="bg-white/5 border border-white/15 rounded-xl px-3 py-2 mb-3 space-y-1 text-[11px] sm:text-xs text-slate-200">
-              <p class="flex items-start gap-1.5"><span class="text-amber-300 font-black">✓</span><span>${getPromoCopy().b1}</span></p>
-              <p class="flex items-start gap-1.5"><span class="text-amber-300 font-black">✓</span><span>${getPromoCopy().b2}</span></p>
+            <!-- Real Product Visuals Above the Fold (No Black Gambling Banner!) -->
+            <div class="grid grid-cols-2 gap-2.5 mb-3.5">
+              <button type="button" onclick="window.__focusHeroLogin && window.__focusHeroLogin()" class="flex items-center gap-2.5 p-2.5 bg-slate-50 hover:bg-blue-50/60 border border-slate-200/90 hover:border-blue-200 rounded-2xl text-left transition-all cursor-pointer active:scale-98">
+                <img src="${starterItem.image || 'assets/products/powerbank_mini_usbc.jpg'}" alt="${locItemName(starterItem)}" onerror="this.onerror=null; this.src='assets/products/powerbank_mini_usbc.jpg';" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-contain bg-white border border-slate-200 p-1 shrink-0">
+                <div class="min-w-0">
+                  <span class="text-[10px] font-bold text-blue-600 block">${lang === 'ko' ? '신규회원 첫 구매' : lang === 'th' ? 'สินค้าราคาพิเศษ' : 'Welcome Deal'}</span>
+                  <p class="text-xs font-extrabold text-slate-900 truncate">${locItemName(starterItem)}</p>
+                  <div class="flex items-baseline gap-1 mt-0.5">
+                    <span class="text-[10px] text-slate-400 line-through font-mono">₩5,000</span>
+                    <span class="text-sm font-black text-primary font-mono">₩1,000</span>
+                  </div>
+                </div>
+              </button>
+              <button type="button" onclick="const sec=document.getElementById('super-raffle-section'); if(sec) sec.scrollIntoView({behavior:'smooth'});" class="flex items-center gap-2.5 p-2.5 bg-amber-50/50 hover:bg-amber-50 border border-amber-200/80 rounded-2xl text-left transition-all cursor-pointer active:scale-98">
+                <img src="${topRaffle?.imageUrl || 'assets/products/samsung_goldbar_1g.jpg'}" alt="${topRaffle ? translateRaffleTitle(topRaffle) : 'Gold Bar 1g'}" onerror="this.onerror=null; this.src='assets/products/samsung_goldbar_1g.jpg';" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-contain bg-white border border-amber-200 p-1 shrink-0">
+                <div class="min-w-0">
+                  <span class="text-[10px] font-bold text-amber-700 block">${lang === 'ko' ? '구매 사은 래플' : lang === 'th' ? 'ลุ้นรางวัลฟรี' : 'Bonus Raffle'}</span>
+                  <p class="text-xs font-extrabold text-slate-900 truncate">${topRaffle ? translateRaffleTitle(topRaffle) : (lang === 'ko' ? '순금 골드바 1g' : 'Pure Gold Bar 1g')}</p>
+                  <span class="inline-block text-[10px] font-black text-amber-700 mt-0.5">${lang === 'ko' ? '응모권 2장 무료' : lang === 'th' ? 'รับตั๋วฟรี 2 ใบ' : '2 Free Tickets'}</span>
+                </div>
+              </button>
             </div>
             `}
 
             <div class="flex flex-wrap items-center gap-2 sm:gap-3">
               ${loggedIn ? (() => {
                 const buyCopy = getLoggedInBuyCopy(userPts);
+                const usePtsLabel = lang === 'ko' ? '사용하기 →' : lang === 'th' ? 'ใช้เลย →' : lang === 'vi' ? 'Dùng ngay →' : 'Use →';
+                const enterTktLabel = lang === 'ko' ? '응모하기 →' : lang === 'th' ? 'ลุ้นรางวัล →' : lang === 'vi' ? 'Tham gia →' : 'Enter →';
+                window.__scrollToSuperRaffles = () => {
+                  const sec = document.getElementById('super-raffle-section');
+                  if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                };
                 return `
-              <button type="button" onclick="window.__quickBuyStarterTier && window.__quickBuyStarterTier()" class="w-full sm:w-auto px-5 py-3 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black rounded-xl shadow-lg shadow-amber-500/25 transition-all active:scale-95 flex items-center justify-center gap-1.5 text-xs sm:text-sm cursor-pointer">
+              <div class="w-full sm:w-auto grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="window.__quickBuyStarterTier && window.__quickBuyStarterTier()" class="flex flex-col justify-between px-3.5 py-2.5 bg-blue-50/80 hover:bg-blue-50 rounded-2xl border-2 border-primary/40 hover:border-primary shadow-2xs transition-all active:scale-95 cursor-pointer text-left">
+                  <div class="flex items-center justify-between gap-1.5 w-full">
+                    <span class="text-slate-600 text-[10px] sm:text-[11px] font-bold">${t('myPointsLabel')}</span>
+                    <span class="text-[10px] font-black text-white bg-primary px-1.5 py-0.5 rounded-md whitespace-nowrap">${usePtsLabel}</span>
+                  </div>
+                  <span class="font-black text-primary text-base sm:text-lg font-mono tracking-tight mt-0.5">₩${userPts.toLocaleString()} P</span>
+                </button>
+                <button type="button" onclick="window.__scrollToSuperRaffles && window.__scrollToSuperRaffles()" class="flex flex-col justify-between px-3.5 py-2.5 bg-amber-50/80 hover:bg-amber-50 rounded-2xl border-2 border-amber-300/80 hover:border-amber-400 shadow-2xs transition-all active:scale-95 cursor-pointer text-left">
+                  <div class="flex items-center justify-between gap-1.5 w-full">
+                    <span class="text-slate-600 text-[10px] sm:text-[11px] font-bold">${t('myGoldenTicketsLabel')}</span>
+                    <span class="text-[10px] font-black text-amber-950 bg-amber-300 px-1.5 py-0.5 rounded-md whitespace-nowrap">${enterTktLabel}</span>
+                  </div>
+                  <span class="font-black text-amber-700 text-base sm:text-lg font-mono tracking-tight mt-0.5">${userTickets}${t('ticketUnit')}</span>
+                </button>
+              </div>
+              <button type="button" onclick="window.__quickBuyStarterTier && window.__quickBuyStarterTier()" class="w-full sm:w-auto px-5 py-3 bg-primary hover:bg-blue-700 text-white font-black rounded-xl shadow-md shadow-primary/20 transition-all active:scale-95 flex items-center justify-center gap-1.5 text-xs sm:text-sm cursor-pointer">
                 <span>${buyCopy.heroBtn}</span>
-              </button>
-              <button type="button" onclick="window.__quickBuyStarterTier && window.__quickBuyStarterTier()" class="flex items-center gap-3 px-3.5 py-2 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-xl border border-white/20 text-xs transition-all active:scale-95 cursor-pointer text-left">
-                <div>
-                  <span class="text-gray-300 text-[10px] block">${t('myPointsLabel')}</span>
-                  <span class="font-black text-amber-300 text-xs sm:text-sm font-mono">₩${userPts.toLocaleString()} P</span>
-                </div>
-                <div class="h-5 w-px bg-white/20"></div>
-                <div>
-                  <span class="text-gray-300 text-[10px] block">${t('myGoldenTicketsLabel')}</span>
-                  <span class="font-black text-amber-300 text-xs sm:text-sm font-mono">${userTickets}${t('ticketUnit')}</span>
-                </div>
               </button>
                 `;
               })() : (() => {
                 const inApp = isInAppBrowser();
                 window.__openExternalFromHero = () => openInExternalBrowser();
+                window.__focusHeroLogin = () => {
+                  const box = document.getElementById('hero-login-actions');
+                  if (box) {
+                    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    box.classList.add('ring-2', 'ring-primary', 'ring-offset-2', 'rounded-xl');
+                    setTimeout(() => box.classList.remove('ring-2', 'ring-primary', 'ring-offset-2', 'rounded-xl'), 1200);
+                  }
+                };
                 return `
-              <div class="w-full space-y-2">
-                <p class="text-[11px] sm:text-xs font-black text-amber-300 tracking-tight">${getPromoCopy().ctaHeader}</p>
+              <div id="hero-login-actions" class="w-full space-y-2 transition-all">
                 <div class="grid ${inApp ? 'grid-cols-2' : 'grid-cols-3'} gap-2">
                   ${getCurrentLanguage() !== 'ko' ? `
-                  <button type="button" onclick="window.__quickLineLogin && window.__quickLineLogin('home')" id="hero-line-cta" class="w-full px-2 py-2.5 bg-[#06C755] hover:bg-[#05B34C] text-white font-black rounded-xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-1.5 text-xs cursor-pointer">
+                  <button type="button" onclick="window.__quickLineLogin && window.__quickLineLogin('home')" id="hero-line-cta" class="w-full px-2 py-2.5 bg-[#06C755] hover:bg-[#05B34C] text-white font-black rounded-xl shadow-xs transition-all active:scale-95 flex items-center justify-center gap-1.5 text-xs cursor-pointer">
                     <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
                     <span>LINE</span>
                   </button>
-                  <button type="button" onclick="window.__quickKakaoLogin && window.__quickKakaoLogin('home')" id="hero-kakao-cta" class="w-full px-2 py-2.5 bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-black rounded-xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-1.5 text-xs cursor-pointer">
+                  <button type="button" onclick="window.__quickKakaoLogin && window.__quickKakaoLogin('home')" id="hero-kakao-cta" class="w-full px-2 py-2.5 bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-black rounded-xl shadow-xs transition-all active:scale-95 flex items-center justify-center gap-1.5 text-xs cursor-pointer">
                     <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-1.19 4.38c-.1.36.31.65.62.44l5.19-3.46c.23.02.46.04.7.04 5.52 0 10-3.58 10-8.15C22 6.58 17.52 3 12 3z"/></svg>
                     <span>Kakao</span>
                   </button>
                   ` : `
-                  <button type="button" onclick="window.__quickKakaoLogin && window.__quickKakaoLogin('home')" id="hero-kakao-cta" class="w-full px-2 py-2.5 bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-black rounded-xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-1.5 text-xs cursor-pointer">
+                  <button type="button" onclick="window.__quickKakaoLogin && window.__quickKakaoLogin('home')" id="hero-kakao-cta" class="w-full px-2 py-2.5 bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-black rounded-xl shadow-xs transition-all active:scale-95 flex items-center justify-center gap-1.5 text-xs cursor-pointer">
                     <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-1.19 4.38c-.1.36.31.65.62.44l5.19-3.46c.23.02.46.04.7.04 5.52 0 10-3.58 10-8.15C22 6.58 17.52 3 12 3z"/></svg>
-                    <span>카카오</span>
+                    <span>카카오로 시작</span>
                   </button>
-                  <button type="button" onclick="window.__quickLineLogin && window.__quickLineLogin('home')" id="hero-line-cta" class="w-full px-2 py-2.5 bg-[#06C755] hover:bg-[#05B34C] text-white font-black rounded-xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-1.5 text-xs cursor-pointer">
+                  <button type="button" onclick="window.__quickLineLogin && window.__quickLineLogin('home')" id="hero-line-cta" class="w-full px-2 py-2.5 bg-[#06C755] hover:bg-[#05B34C] text-white font-black rounded-xl shadow-xs transition-all active:scale-95 flex items-center justify-center gap-1.5 text-xs cursor-pointer">
                     <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
                     <span>LINE</span>
                   </button>
                   `}
                   ${!inApp ? `
-                  <button type="button" onclick="window.__quickGoogleLogin && window.__quickGoogleLogin('home')" id="hero-google-cta" class="w-full px-2 py-2.5 bg-white hover:bg-slate-100 text-slate-900 font-black rounded-xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-1.5 text-xs cursor-pointer">
+                  <button type="button" onclick="window.__quickGoogleLogin && window.__quickGoogleLogin('home')" id="hero-google-cta" class="w-full px-2 py-2.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-800 font-black rounded-xl shadow-2xs transition-all active:scale-95 flex items-center justify-center gap-1.5 text-xs cursor-pointer">
                     <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
                     <span>Google</span>
                   </button>
@@ -810,12 +870,12 @@ export function render() {
                 </div>
                 <div class="flex items-center ${inApp ? 'justify-between' : 'justify-end'} gap-2">
                   ${inApp ? `
-                  <button type="button" onclick="window.__openExternalFromHero && window.__openExternalFromHero()" class="inline-flex items-center gap-1 text-[11px] text-slate-300 hover:text-white underline underline-offset-2 cursor-pointer">
+                  <button type="button" onclick="window.__openExternalFromHero && window.__openExternalFromHero()" class="inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-slate-800 underline underline-offset-2 cursor-pointer">
                     <span class="material-symbols-outlined text-[13px]">open_in_new</span>
                     <span>Google (Chrome/Safari)</span>
                   </button>
                   ` : ''}
-                  <a href="#profile?redirect=home&mode=signup" id="hero-free-ticket-cta" class="inline-flex items-center gap-1 text-[11px] text-slate-300 hover:text-white underline underline-offset-2">
+                  <a href="#profile?redirect=home&mode=signup" id="hero-free-ticket-cta" class="inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-slate-800 underline underline-offset-2">
                     <span>${t('emailSignup')}</span>
                   </a>
                 </div>
@@ -827,185 +887,97 @@ export function render() {
         </div>
       </section>
 
-      <!-- Super Golden Raffle Showcase (Multi-Group Queue) -->
-      <section class="mb-8">
+      <!-- Super Simple 2-Step Guide (No Information Overload) -->
+      <section class="mb-6">
+        <div class="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-2xs">
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="window.__scrollToBoxLineup && window.__scrollToBoxLineup()" class="flex items-center gap-2.5 p-2.5 bg-blue-50/70 hover:bg-blue-50 border border-blue-100 rounded-xl text-left cursor-pointer transition-colors">
+              <span class="w-6 h-6 rounded-full bg-primary text-white font-black text-xs flex items-center justify-center shrink-0">1</span>
+              <div class="min-w-0">
+                <p class="text-xs font-black text-slate-900 truncate">${lang === 'ko' ? '정품 상품 구매' : lang === 'th' ? 'ช้อปสินค้าแท้' : lang === 'vi' ? 'Mua hàng chính hãng' : 'Buy Authentic Item'}</p>
+                <p class="text-[10px] font-bold text-primary truncate">${lang === 'ko' ? '4,000P 적용 단 1,000원' : lang === 'th' ? 'ใช้ส่วนลดเหลือ ₩1,000' : '₩1,000 w/ 4,000P'}</p>
+              </div>
+            </button>
+            <button type="button" onclick="const sec=document.getElementById('super-raffle-section'); if(sec) sec.scrollIntoView({behavior:'smooth'});" class="flex items-center gap-2.5 p-2.5 bg-amber-50/70 hover:bg-amber-50 border border-amber-200/70 rounded-xl text-left cursor-pointer transition-colors">
+              <span class="w-6 h-6 rounded-full bg-amber-500 text-white font-black text-xs flex items-center justify-center shrink-0">2</span>
+              <div class="min-w-0">
+                <p class="text-xs font-black text-slate-900 truncate">${lang === 'ko' ? '무료 골드바 응모' : lang === 'th' ? 'ลุ้นทองคำแท่งฟรี' : lang === 'vi' ? 'Bốc thăm Vàng 24K' : 'Enter Free Raffle'}</p>
+                <p class="text-[10px] font-bold text-amber-700 truncate">${lang === 'ko' ? '응모권 2장 즉시 지급' : lang === 'th' ? 'รับตั๋วฟรีทันที 2 ใบ' : '2 Free Tickets'}</p>
+              </div>
+            </button>
+          </div>
+          <details class="mt-2.5 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
+            <summary class="cursor-pointer font-bold text-slate-600 hover:text-primary select-none">
+              ${lang === 'ko' ? '배송 전 단순변심 60% 적립금 전환 안내 보기' : t('howCreditExampleTitle')}
+            </summary>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 mt-2">
+              <div class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2">
+                <span class="font-mono font-bold text-slate-700">${t('howCreditEx1')}</span>
+                <span class="font-black text-primary text-[10px]">${t('howCreditEx1Sub')}</span>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2">
+                <span class="font-mono font-bold text-slate-700">${t('howCreditEx2')}</span>
+                <span class="font-black text-primary text-[10px]">${t('howCreditEx2Sub')}</span>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2">
+                <span class="font-mono font-bold text-slate-700">${t('howCreditEx3')}</span>
+                <span class="font-black text-primary text-[10px]">${t('howCreditEx3Sub')}</span>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- STEP 1: Authentic Fixed-Price Products (Large E-Commerce Photo Cards First!) -->
+      <section id="box_lineup" class="mb-8">
+        <div class="flex flex-wrap justify-between items-end gap-2 mb-3">
+          <div>
+            <span class="text-[10px] font-black text-primary uppercase tracking-widest">STEP 1 · 100% AUTHENTIC STORE</span>
+            <h2 class="text-lg sm:text-2xl font-black text-slate-900 mt-0.5">${t('lineupSectionTitle')}</h2>
+          </div>
+          <div class="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50 border border-emerald-200 rounded-full text-[10px] font-bold text-emerald-800">
+            <span class="material-symbols-outlined text-emerald-600 text-xs">verified</span>
+            <span>${t('guaranteeTitle')}</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          ${boxes.map(box => renderProductTierCard(box)).join('')}
+        </div>
+      </section>
+
+      <!-- STEP 2: Super Golden Raffle Showcase (Multi-Group Queue) -->
+      <section id="super-raffle-section" class="mb-10">
         <div class="flex justify-between items-end mb-3">
           <div>
-            <span class="text-[10px] font-black text-amber-600 uppercase tracking-widest">CUSTOMER APPRECIATION PROMOTION</span>
-            <h2 class="text-lg sm:text-2xl font-black text-gray-900 mt-0.5">${t('raffleSectionTitle')}</h2>
+            <span class="text-[10px] font-black text-amber-600 uppercase tracking-widest">STEP 2 · CUSTOMER APPRECIATION PROMOTION</span>
+            <h2 class="text-lg sm:text-2xl font-black text-slate-900 mt-0.5">${t('raffleSectionTitle')}</h2>
           </div>
-          <span class="text-xs text-gray-500 hidden sm:block">${t('raffleSectionSub')}</span>
+          <span class="text-xs text-slate-500 hidden sm:block">${t('raffleSectionSub')}</span>
         </div>
 
         ${raffles.length === 0 ? (!isSuperRafflesLoaded() ? `
-          <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-slate-800 rounded-3xl p-8 text-center text-white shadow-xl">
-            <div class="w-10 h-10 border-4 border-amber-400 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
-            <h4 class="font-bold text-base text-slate-200">${getCurrentLanguage() === 'th' ? 'กำลังโหลดรายการของรางวัลพิเศษ...' : getCurrentLanguage() !== 'ko' ? 'Loading Special Raffles...' : '스페셜 래플 정보를 불러오는 중...'}</h4>
+          <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center text-slate-700 shadow-xs">
+            <div class="w-9 h-9 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+            <h4 class="font-bold text-sm text-slate-600">${getCurrentLanguage() === 'th' ? 'กำลังโหลดรายการของรางวัลพิเศษ...' : getCurrentLanguage() !== 'ko' ? 'Loading Special Raffles...' : '스페셜 래플 정보를 불러오는 중...'}</h4>
           </div>
         ` : `
-          <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-slate-800 rounded-3xl p-8 text-center text-white shadow-xl">
-            <span class="material-symbols-outlined text-4xl text-amber-400 mb-2">military_tech</span>
-            <h4 class="font-bold text-lg">${t('raffleAllClosedTitle')}</h4>
-            <p class="text-xs text-slate-400 mt-1 mb-4">${t('raffleAllClosedDesc')}</p>
-            <a href="#history" class="inline-flex items-center gap-1.5 px-5 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 text-slate-950 font-black rounded-xl text-xs transition-all shadow-md">
+          <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center text-slate-800 shadow-xs">
+            <span class="material-symbols-outlined text-4xl text-primary mb-2">military_tech</span>
+            <h4 class="font-bold text-base">${t('raffleAllClosedTitle')}</h4>
+            <p class="text-xs text-slate-500 mt-1 mb-4">${t('raffleAllClosedDesc')}</p>
+            <a href="#history" class="inline-flex items-center gap-1.5 px-5 py-2.5 bg-primary hover:bg-blue-700 text-white font-black rounded-xl text-xs transition-all shadow-xs">
               ${t('viewWinnersHistoryBtn')}
             </a>
           </div>
         `) : `
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             ${raffles.map((raffle, idx) => renderSuperRaffleCard(raffle, idx)).join('')}
           </div>
         `}
       </section>
 
-      <!-- How It Works: Compact High-Impact 4-Step Strip (Matches Raffle Card Dark Aesthetic) -->
-      <section class="mb-12">
-        <div class="bg-[#0B1120] border border-slate-800 rounded-3xl p-5 md:p-6 shadow-xl text-white">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <div class="flex items-center gap-2">
-              <span class="text-[10px] font-black tracking-widest uppercase bg-amber-400/15 text-amber-300 border border-amber-400/30 px-2.5 py-0.5 rounded-full">${t('howToUseEyebrow')}</span>
-              <h2 class="text-base md:text-lg font-black text-white">${t('howToUseTitle')}</h2>
-            </div>
-            <span class="text-[11px] text-slate-400">${t('howToUseSub')}</span>
-          </div>
-
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 md:gap-3">
-            <div onclick="window.__scrollToBoxLineup && window.__scrollToBoxLineup()" class="bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 hover:border-amber-400/60 rounded-2xl p-3.5 flex flex-col justify-between gap-2 cursor-pointer transition-all active:scale-95">
-              <div class="flex items-center justify-between">
-                <span class="text-[10px] font-mono font-black text-slate-400">STEP 01</span>
-                <span class="material-symbols-outlined text-blue-400 text-[18px]">shopping_bag</span>
-              </div>
-              <h3 class="font-extrabold text-xs sm:text-sm text-white leading-tight">${t('howStep1Title')}</h3>
-              <div class="text-[11px] font-extrabold text-amber-300 bg-amber-400/10 border border-amber-400/20 rounded-xl px-2.5 py-1.5 leading-snug">
-                ${t('howStep1Desc')}
-              </div>
-            </div>
-
-            <div onclick="window.__scrollToBoxLineup && window.__scrollToBoxLineup()" class="bg-slate-900/90 hover:bg-slate-800/90 border border-emerald-500/30 hover:border-emerald-400 rounded-2xl p-3.5 flex flex-col justify-between gap-2 cursor-pointer transition-all active:scale-95">
-              <div class="flex items-center justify-between">
-                <span class="text-[10px] font-mono font-black text-emerald-400">STEP 02</span>
-                <span class="material-symbols-outlined text-emerald-400 text-[18px]">inventory_2</span>
-              </div>
-              <h3 class="font-extrabold text-xs sm:text-sm text-white leading-tight">${t('howStep2Title')}</h3>
-              <div class="text-[11px] font-extrabold text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 rounded-xl px-2.5 py-1.5 leading-snug">
-                ${t('howStep2Desc')}
-              </div>
-            </div>
-
-            <div onclick="window.__scrollToBoxLineup && window.__scrollToBoxLineup()" class="bg-slate-900/90 hover:bg-slate-800/90 border border-emerald-500/30 hover:border-amber-400 rounded-2xl p-3.5 flex flex-col justify-between gap-2 cursor-pointer transition-all active:scale-95">
-              <div class="flex items-center justify-between">
-                <span class="text-[10px] font-mono font-black text-emerald-400">STEP 03</span>
-                <span class="material-symbols-outlined text-amber-400 text-[18px]">confirmation_number</span>
-              </div>
-              <h3 class="font-extrabold text-xs sm:text-sm text-white leading-tight">${t('howStep3Title')}</h3>
-              <div class="text-[11px] font-extrabold text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 rounded-xl px-2.5 py-1.5 leading-snug">
-                ${t('howStep3Desc')}
-              </div>
-            </div>
-
-            <div onclick="window.__scrollToBoxLineup && window.__scrollToBoxLineup()" class="bg-slate-900/90 hover:bg-slate-800/90 border border-amber-400/30 hover:border-amber-300 rounded-2xl p-3.5 flex flex-col justify-between gap-2 cursor-pointer transition-all active:scale-95">
-              <div class="flex items-center justify-between">
-                <span class="text-[10px] font-mono font-black text-amber-300">STEP 04</span>
-                <span class="material-symbols-outlined text-amber-300 text-[18px]">emoji_events</span>
-              </div>
-              <h3 class="font-extrabold text-xs sm:text-sm text-white leading-tight">${t('howStep4Title')}</h3>
-              <div class="text-[11px] font-extrabold text-amber-300 bg-amber-400/10 border border-amber-400/25 rounded-xl px-2.5 py-1.5 leading-snug">
-                ${t('howStep4Desc')}
-              </div>
-            </div>
-          </div>
-
-          <!-- Instant Visual Breakdown: 60% Store Credit Conversion & Bonus Tickets per Tier (Clickable!) -->
-          <div class="mt-3.5 pt-3.5 border-t border-slate-800/90">
-            <div class="flex items-center gap-1.5 text-[11px] font-bold text-emerald-300 mb-2.5">
-              <span class="material-symbols-outlined text-[15px]">verified_user</span>
-              <span>${t('howCreditExampleTitle')}</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <button type="button" onclick="window.__quickBuyTierByIndex && window.__quickBuyTierByIndex(0)" class="bg-slate-900/70 hover:bg-slate-800 border border-slate-800 hover:border-amber-400/60 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs cursor-pointer transition-all active:scale-95 text-left">
-                <span class="font-mono font-bold text-slate-200">${t('howCreditEx1')}</span>
-                <span class="font-black text-amber-300 bg-amber-400/15 px-2 py-0.5 rounded-full text-[11px] whitespace-nowrap">${t('howCreditEx1Sub')}</span>
-              </button>
-              <button type="button" onclick="window.__quickBuyTierByIndex && window.__quickBuyTierByIndex(1)" class="bg-slate-900/70 hover:bg-slate-800 border border-slate-800 hover:border-amber-400/60 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs cursor-pointer transition-all active:scale-95 text-left">
-                <span class="font-mono font-bold text-slate-200">${t('howCreditEx2')}</span>
-                <span class="font-black text-amber-300 bg-amber-400/15 px-2 py-0.5 rounded-full text-[11px] whitespace-nowrap">${t('howCreditEx2Sub')}</span>
-              </button>
-              <button type="button" onclick="window.__quickBuyTierByIndex && window.__quickBuyTierByIndex(2)" class="bg-slate-900/70 hover:bg-slate-800 border border-slate-800 hover:border-amber-400/60 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs cursor-pointer transition-all active:scale-95 text-left">
-                <span class="font-mono font-bold text-slate-200">${t('howCreditEx3')}</span>
-                <span class="font-black text-amber-300 bg-amber-400/15 px-2 py-0.5 rounded-full text-[11px] whitespace-nowrap">${t('howCreditEx3Sub')}</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Main Showcase: 3 Fixed-Price Tiers (Selectable 3 Items each) -->
-      <section id="box_lineup" class="mb-12">
-        <div class="flex flex-wrap justify-between items-end gap-2 mb-3">
-          <div>
-            <span class="text-[11px] font-black text-primary uppercase tracking-widest">100% AUTHENTIC FIXED-PRICE COMMERCE</span>
-            <h2 class="text-xl md:text-2xl font-black text-gray-900 mt-0.5">${t('lineupSectionTitle')}</h2>
-          </div>
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 border border-emerald-200 rounded-full text-[11px] font-bold text-emerald-800">
-            <span class="material-symbols-outlined text-emerald-600 text-sm">verified</span>
-            <span>${t('guaranteeTitle')} · ${t('guaranteeBadge')}</span>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          ${boxes.map(box => renderProductTierCard(box)).join('')}
-        </div>
-      </section>
-
     </main>
-    ${!loggedIn ? `
-    <!-- Sticky Floating 4,000W 3-Second Signup Bar (Kakao + LINE for all languages) -->
-    <div id="sticky-welcome-cta" class="fixed left-3 right-3 sm:left-1/2 sm:-translate-x-1/2 sm:max-w-lg z-40 bottom-[calc(70px+var(--safe-bottom,env(safe-area-inset-bottom,0px)))] pointer-events-auto">
-      <div class="bg-slate-950/95 backdrop-blur-md border border-amber-400/50 rounded-2xl px-3 py-2.5 shadow-2xl shadow-black/40 flex items-center justify-between gap-2">
-        <div class="min-w-0 flex-1">
-          <p class="text-[10px] font-extrabold text-amber-300 leading-none mb-0.5 truncate">${getPromoCopy().stickyBadge}</p>
-          <p class="text-[11px] sm:text-xs font-black text-white truncate">${getPromoCopy().stickyText}</p>
-        </div>
-        <div class="shrink-0 flex items-center gap-1.5">
-          ${getCurrentLanguage() !== 'ko' ? `
-          <button type="button" onclick="window.__quickLineLogin && window.__quickLineLogin('home')" class="px-2.5 py-2 bg-[#06C755] hover:bg-[#05B34C] text-white font-black text-[11px] rounded-xl shadow-md active:scale-95 transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
-            <span>LINE</span>
-          </button>
-          <button type="button" onclick="window.__quickKakaoLogin && window.__quickKakaoLogin('home')" class="px-2.5 py-2 bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-black text-[11px] rounded-xl shadow-md active:scale-95 transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-1.19 4.38c-.1.36.31.65.62.44l5.19-3.46c.23.02.46.04.7.04 5.52 0 10-3.58 10-8.15C22 6.58 17.52 3 12 3z"/></svg>
-            <span>Kakao</span>
-          </button>
-          ` : `
-          <button type="button" onclick="window.__quickKakaoLogin && window.__quickKakaoLogin('home')" class="px-2.5 py-2 bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-black text-[11px] rounded-xl shadow-md active:scale-95 transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-1.19 4.38c-.1.36.31.65.62.44l5.19-3.46c.23.02.46.04.7.04 5.52 0 10-3.58 10-8.15C22 6.58 17.52 3 12 3z"/></svg>
-            <span>카카오</span>
-          </button>
-          <button type="button" onclick="window.__quickLineLogin && window.__quickLineLogin('home')" class="px-2.5 py-2 bg-[#06C755] hover:bg-[#05B34C] text-white font-black text-[11px] rounded-xl shadow-md active:scale-95 transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
-            <span>LINE</span>
-          </button>
-          `}
-        </div>
-      </div>
-    </div>
-    ` : (() => {
-      const buyCopy = getLoggedInBuyCopy(userPts);
-      return `
-    <!-- Unified Sticky Floating Quick-Buy Bar for All Logged-In Users -->
-    <div id="sticky-first-buy-cta" class="fixed left-3 right-3 sm:left-1/2 sm:-translate-x-1/2 sm:max-w-lg z-40 bottom-[calc(70px+var(--safe-bottom,env(safe-area-inset-bottom,0px)))] pointer-events-auto">
-      <div class="bg-slate-950/95 backdrop-blur-md border border-amber-400/60 rounded-2xl px-3.5 py-2.5 shadow-2xl shadow-black/40 flex items-center justify-between gap-2.5">
-        <div class="min-w-0 flex-1">
-          <p class="text-[10px] font-extrabold text-amber-300 leading-none mb-0.5 truncate">${buyCopy.stickyBadge}</p>
-          <p class="text-[11px] sm:text-xs font-black text-white truncate">${buyCopy.stickyText}</p>
-        </div>
-        <button type="button" onclick="window.__quickBuyStarterTier && window.__quickBuyStarterTier()" class="shrink-0 px-3.5 py-2 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs rounded-xl shadow-md active:scale-95 transition-all cursor-pointer whitespace-nowrap">
-          ${buyCopy.stickyBtn}
-        </button>
-      </div>
-    </div>
-      `;
-    })()}
     <div id="home-modal-container"></div>`;
 
   // Setup Timers
