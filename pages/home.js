@@ -779,12 +779,12 @@ export function render() {
                 : `${getPromoCopy().h1Line1.replace('text-white', 'text-primary')}<br><span class="text-slate-700 text-base sm:text-2xl">${getPromoCopy().h1Line2}</span>`}
             </h1>
 
-            <!-- Real Product Visuals Above the Fold (No Black Gambling Banner!) -->
-            <div class="grid grid-cols-2 gap-2.5 mb-3.5">
-              <button type="button" onclick="window.__focusHeroLogin && window.__focusHeroLogin()" class="flex items-center gap-2.5 p-2.5 bg-slate-50 hover:bg-blue-50/60 border border-slate-200/90 hover:border-blue-200 rounded-2xl text-left transition-all cursor-pointer active:scale-98">
-                <img src="${starterItem.image || 'assets/products/powerbank_mini_usbc.jpg'}" alt="${locItemName(starterItem)}" onerror="this.onerror=null; this.src='assets/products/powerbank_mini_usbc.jpg';" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-contain bg-white border border-slate-200 p-1 shrink-0">
+            <!-- Real Product Visuals Above the Fold with Clear Cause -> Effect Arrow -->
+            <div class="relative grid grid-cols-2 gap-2.5 mb-3.5">
+              <button type="button" onclick="window.__focusHeroLogin && window.__focusHeroLogin()" class="flex items-center gap-2 p-2.5 bg-slate-50 hover:bg-blue-50/60 border border-slate-200/90 hover:border-blue-200 rounded-2xl text-left transition-all cursor-pointer active:scale-98">
+                <img src="${starterItem.image || 'assets/products/powerbank_mini_usbc.jpg'}" alt="${locItemName(starterItem)}" onerror="this.onerror=null; this.src='assets/products/powerbank_mini_usbc.jpg';" class="w-11 h-11 sm:w-14 sm:h-14 rounded-xl object-contain bg-white border border-slate-200 p-1 shrink-0">
                 <div class="min-w-0">
-                  <span class="text-[10px] font-bold text-blue-600 block">${lang === 'ko' ? '신규회원 첫 구매' : lang === 'th' ? 'สินค้าราคาพิเศษ' : 'Welcome Deal'}</span>
+                  <span class="text-[10px] font-extrabold text-blue-600 block">${lang === 'ko' ? '① 이거 사면' : lang === 'th' ? '① ช้อปชิ้นนี้' : '① Buy This'}</span>
                   <p class="text-xs font-extrabold text-slate-900 truncate">${locItemName(starterItem)}</p>
                   <div class="flex items-baseline gap-1 mt-0.5">
                     <span class="text-[10px] text-slate-400 line-through font-mono">₩5,000</span>
@@ -792,12 +792,13 @@ export function render() {
                   </div>
                 </div>
               </button>
-              <button type="button" onclick="const sec=document.getElementById('super-raffle-section'); if(sec) sec.scrollIntoView({behavior:'smooth'});" class="flex items-center gap-2.5 p-2.5 bg-amber-50/50 hover:bg-amber-50 border border-amber-200/80 rounded-2xl text-left transition-all cursor-pointer active:scale-98">
-                <img src="${topRaffle?.imageUrl || 'assets/products/samsung_goldbar_1g.jpg'}" alt="${topRaffle ? translateRaffleTitle(topRaffle) : 'Gold Bar 1g'}" onerror="this.onerror=null; this.src='assets/products/samsung_goldbar_1g.jpg';" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-contain bg-white border border-amber-200 p-1 shrink-0">
+              <div class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-primary text-white shadow-sm flex items-center justify-center text-xs font-black border-2 border-white">➔</div>
+              <button type="button" onclick="const sec=document.getElementById('super-raffle-section'); if(sec) sec.scrollIntoView({behavior:'smooth'});" class="flex items-center gap-2 p-2.5 bg-amber-50/50 hover:bg-amber-50 border border-amber-200/80 rounded-2xl text-left transition-all cursor-pointer active:scale-98 pl-3.5">
+                <img src="${topRaffle?.imageUrl || 'assets/products/samsung_goldbar_1g.jpg'}" alt="${topRaffle ? translateRaffleTitle(topRaffle) : 'Gold Bar 1g'}" onerror="this.onerror=null; this.src='assets/products/samsung_goldbar_1g.jpg';" class="w-11 h-11 sm:w-14 sm:h-14 rounded-xl object-contain bg-white border border-amber-200 p-1 shrink-0">
                 <div class="min-w-0">
-                  <span class="text-[10px] font-bold text-amber-700 block">${lang === 'ko' ? '구매 사은 래플' : lang === 'th' ? 'ลุ้นรางวัลฟรี' : 'Bonus Raffle'}</span>
+                  <span class="text-[10px] font-extrabold text-amber-700 block">${lang === 'ko' ? '② 추첨권 공짜!' : lang === 'th' ? '② รับตั๋วฟรี!' : '② Free Tickets!'}</span>
                   <p class="text-xs font-extrabold text-slate-900 truncate">${topRaffle ? translateRaffleTitle(topRaffle) : (lang === 'ko' ? '순금 골드바 1g' : 'Pure Gold Bar 1g')}</p>
-                  <span class="inline-block text-[10px] font-black text-amber-700 mt-0.5">${lang === 'ko' ? '응모권 2장 무료' : lang === 'th' ? 'รับตั๋วฟรี 2 ใบ' : '2 Free Tickets'}</span>
+                  <span class="inline-block text-[10px] font-black text-amber-700 mt-0.5">${lang === 'ko' ? '추첨권 2장 무료' : lang === 'th' ? 'รับตั๋วฟรี 2 ใบ' : '2 Free Tickets'}</span>
                 </div>
               </button>
             </div>
@@ -937,7 +938,7 @@ export function render() {
       <section id="box_lineup" class="mb-8">
         <div class="flex flex-wrap justify-between items-end gap-2 mb-3">
           <div>
-            <span class="text-[10px] font-black text-primary uppercase tracking-widest">STEP 1 · 100% AUTHENTIC STORE</span>
+            <span class="text-[10px] font-black text-primary uppercase tracking-widest">${lang === 'ko' ? 'STEP 1 · 상품 구매' : 'STEP 1 · 100% AUTHENTIC STORE'}</span>
             <h2 class="text-lg sm:text-2xl font-black text-slate-900 mt-0.5">${t('lineupSectionTitle')}</h2>
           </div>
           <div class="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50 border border-emerald-200 rounded-full text-[10px] font-bold text-emerald-800">
@@ -955,7 +956,7 @@ export function render() {
       <section id="super-raffle-section" class="mb-10">
         <div class="flex justify-between items-end mb-3">
           <div>
-            <span class="text-[10px] font-black text-amber-600 uppercase tracking-widest">STEP 2 · CUSTOMER APPRECIATION PROMOTION</span>
+            <span class="text-[10px] font-black text-amber-600 uppercase tracking-widest">${lang === 'ko' ? 'STEP 2 · 무료 경품 추첨' : 'STEP 2 · FREE PRIZE DRAW'}</span>
             <h2 class="text-lg sm:text-2xl font-black text-slate-900 mt-0.5">${t('raffleSectionTitle')}</h2>
           </div>
           <span class="text-xs text-slate-500 hidden sm:block">${t('raffleSectionSub')}</span>

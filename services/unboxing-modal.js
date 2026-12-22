@@ -14,13 +14,15 @@ import {
   getUserVault,
   openLuckyBoxServer,
   purchaseProductServer,
-  convertVaultItemToPointsServer
+  convertVaultItemToPointsServer,
+  getSuperRaffles,
+  applyGoldenTicketsToRaffle
 } from './randombox.js';
 import { saveUserDocData, createBankTransferOrderServer, verifyBankTransferOrderServer } from './firestore.js';
 import { requestDanalCardPayment, requestDanalPhonePayment } from './payment.js';
 import { getCurrentAuthUser, requireLogin } from './auth.js';
 import { isLocalDev } from '../firebase-config.js';
-import { t, getCurrentLanguage, translateProductName } from '../i18n.js';
+import { t, getCurrentLanguage, translateProductName, translateRaffleTitle } from '../i18n.js';
 
 // Popbill production EasyFinBank approved & live across all payment flows
 const ENABLE_BANK_TRANSFER = true;
@@ -687,12 +689,42 @@ export function openDirectPaymentModal(tierId, amount, itemId = null) {
   document.body.insertAdjacentHTML('beforeend', modalHtml);
 }
 
-// Show Purchase Success Modal
+// Open the ticket quantity modal for the chosen raffle directly from Purchase Success Modal
+window.__quickEnterFromSuccess = (raffleId, totalTickets) => {
+  const targetRaffle = getSuperRaffles().find(r => r.id === raffleId && r.status === 'active');
+  if (!targetRaffle) return;
+  const title = translateRaffleTitle(targetRaffle);
+  const owned = Math.max(Number(totalTickets) || 0, getAvailableGoldenTicketsCount());
+  window.__closeSuccessModal();
+
+  const onHome = !window.location.hash || window.location.hash === '#' || window.location.hash.startsWith('#home');
+  if (!onHome) {
+    window.location.hash = '#home';
+  }
+  // Wait for home re-render triggered by __closeSuccessModal() events before opening apply modal
+  setTimeout(() => {
+    if (typeof window.__openApplyTicketModal === 'function') {
+      window.__openApplyTicketModal(raffleId, title, owned);
+    }
+  }, onHome ? 150 : 320);
+};
+
+// Show Purchase Success Modal (with instant 1-click raffle selection)
 export function showPurchaseSuccessModal(purchasedItem, earnedTickets, totalTickets, newPoints) {
+  const lang = getCurrentLanguage();
+  const activeRaffles = getSuperRaffles().filter(r => r.status === 'active');
+  const promptTitle = lang === 'ko'
+    ? `추첨권 ${earnedTickets}장을 받았습니다! 지금 바로 응모하시겠습니까?`
+    : lang === 'th'
+      ? `คุณได้รับตั๋วฟรี ${earnedTickets} ใบ! ต้องการลุ้นรางวัลเลยไหม?`
+      : lang === 'vi'
+        ? `Bạn nhận được ${earnedTickets} vé! Tham gia bốc thăm ngay nhé?`
+        : `You received ${earnedTickets} free tickets! Enter a prize draw now?`;
+  const enterNowLabel = lang === 'ko' ? '응모하기' : lang === 'th' ? 'ลุ้นเลย' : lang === 'vi' ? 'Tham gia' : 'Enter';
   const modalHtml = `
     <div class="fixed inset-0 z-[100] flex items-center justify-center p-2.5 sm:p-4 bg-black/80 backdrop-blur-md animate-in fade-in" id="purchase-success-modal">
       <div class="relative z-10 text-center text-white max-w-md w-full animate-in zoom-in-95">
-        <div class="bg-white text-gray-900 rounded-2xl p-4 sm:p-5 shadow-2xl border-2 border-amber-400 max-h-[88dvh] overflow-y-auto custom-scrollbar">
+        <div class="bg-white text-gray-900 rounded-2xl p-4 sm:p-5 shadow-2xl border border-slate-200 max-h-[88dvh] overflow-y-auto custom-scrollbar">
           <!-- Header -->
           <div class="text-center mb-3">
             <span class="text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-500 text-white shadow-sm">
@@ -715,35 +747,46 @@ export function showPurchaseSuccessModal(purchasedItem, earnedTickets, totalTick
             </div>
           </div>
 
-          <!-- Bonus Golden Raffle Tickets Earned -->
-          <div class="bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 text-amber-950 rounded-xl p-3 mb-3.5 shadow-md border border-amber-300 text-left">
-            <div class="flex items-center justify-between mb-1">
-              <div class="flex items-center gap-1.5 font-black text-xs sm:text-sm">
-                <span class="material-symbols-outlined text-base">confirmation_number</span>
-                <span>${t('bonusTicketsGranted', { n: earnedTickets })}</span>
-              </div>
-              <span class="text-[11px] font-black bg-amber-950 text-amber-300 px-2 py-0.5 rounded-full">
-                ${t('totalOwnedTickets', { n: totalTickets })}
+          <!-- Bonus Raffle Tickets + Instant 1-Click Prize Selection -->
+          <div id="success-quick-raffle-list" class="bg-blue-50/70 border border-blue-200 rounded-xl p-3 mb-3.5 text-left space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-black text-xs text-slate-900 leading-snug">🎫 ${promptTitle}</span>
+              <span class="text-[10px] font-black bg-primary text-white px-2 py-0.5 rounded-full shrink-0">
+                +${earnedTickets}${t('ticketUnit')}
               </span>
             </div>
-            <p class="text-[11px] text-amber-950/80 leading-snug">
-              ${t('bonusTicketsUseDesc')}
-            </p>
+            ${activeRaffles.length > 0 ? `
+              <div class="space-y-1.5">
+                ${activeRaffles.map(r => {
+                  const rTitle = translateRaffleTitle(r);
+                  return `
+                  <div class="flex items-center justify-between gap-2 p-2 bg-white border border-slate-200 rounded-xl">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <img src="${r.imageUrl || 'assets/products/samsung_goldbar_1g.jpg'}" alt="${rTitle}" class="w-9 h-9 rounded-lg object-contain bg-slate-50 border border-slate-100 p-0.5 shrink-0">
+                      <div class="min-w-0">
+                        <p class="text-xs font-extrabold text-slate-900 truncate">${rTitle}</p>
+                        <p class="text-[10px] text-slate-500 font-mono">₩${Number(r.retailPrice || 0).toLocaleString()}${t('wonUnit')}</p>
+                      </div>
+                    </div>
+                    <button type="button" onclick="window.__quickEnterFromSuccess('${r.id}', ${totalTickets})" class="px-3 py-1.5 bg-primary hover:bg-blue-700 text-white font-black text-[11px] rounded-lg shrink-0 active:scale-95 transition-all cursor-pointer">
+                      ${enterNowLabel}
+                    </button>
+                  </div>`;
+                }).join('')}
+              </div>
+            ` : `
+              <p class="text-[11px] text-slate-600 leading-snug">${t('bonusTicketsUseDesc')}</p>
+            `}
           </div>
 
           <!-- Action Buttons -->
           <div class="space-y-1.5">
-            <button onclick="window.__closeSuccessModal(); window.location.hash='#'; window.scrollTo({top: 400, behavior: 'smooth'});" class="w-full py-2.5 sm:py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 text-slate-950 font-black rounded-xl shadow-md transition-all flex items-center justify-center gap-1.5 text-sm">
-              <span class="material-symbols-outlined text-lg">military_tech</span>
-              <span>${t('goToRaffleBtn')}</span>
-            </button>
-            
-            <button onclick="window.__closeSuccessModal(); window.location.hash='#profile';" class="w-full py-2.5 bg-slate-900 text-white font-extrabold rounded-xl hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5 text-xs">
+            <button onclick="window.__closeSuccessModal(); window.location.hash='#profile';" class="w-full py-2.5 bg-slate-900 text-white font-extrabold rounded-xl hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5 text-xs cursor-pointer">
               <span class="material-symbols-outlined text-base">local_shipping</span>
               <span>${t('goToVaultBtn')}</span>
             </button>
 
-            <button onclick="window.__closeSuccessModal()" class="w-full py-2 bg-gray-100 text-gray-600 font-semibold rounded-xl text-xs hover:bg-gray-200 transition-colors">
+            <button onclick="window.__closeSuccessModal()" class="w-full py-2 bg-gray-100 text-gray-600 font-semibold rounded-xl text-xs hover:bg-gray-200 transition-colors cursor-pointer">
               ${t('continueShoppingBtn')}
             </button>
           </div>
