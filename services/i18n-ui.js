@@ -167,8 +167,8 @@ export const UI_TRANSLATIONS = {
     viewTransparencyBtn: '전체 참여자 명부 및 공정 추첨 큐 확인 ↗',
     viewTransparencyBtnShort: '참여 명부 보기 ↗',
     raffleClosedBtn: '추첨이 공식 마감되었습니다',
-    enterWithGoldenTicketBtn: '골든티켓 응모하기',
-    loginToEnterRaffleBtn: '골든티켓 응모하기',
+    enterWithGoldenTicketBtn: '골든티켓으로 응모하기',
+    loginToEnterRaffleBtn: '골든티켓으로 응모하기',
     // Transparency & Apply Ticket Modals
     fairDrawBadge: '공정 추첨 시스템',
     unitPerWinner: '단위: {n}명당 1등 1명',
