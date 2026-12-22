@@ -735,7 +735,7 @@ export function render() {
     image: 'assets/products/powerbank_mini_usbc.jpg',
     retailPrice: 5000,
   };
-  const topRaffle = raffles?.[0] || null;
+  const topRaffle = raffles.find(r => r.featuredOnLanding) || raffles?.[0] || null;
   const lang = getCurrentLanguage();
   const escrowShort = lang === 'ko'
     ? '네이버파이낸셜 에스크로 가입 정식 쇼핑몰'

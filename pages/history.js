@@ -289,24 +289,24 @@ export function render() {
         <p class="text-xs sm:text-sm text-on-surface-variant">${t('historySubtitle')}</p>
       </div>
       ${products.length === 0 ? `
-        <div class="rounded-2xl p-5 sm:p-6 text-center bg-gradient-to-b from-slate-900 to-indigo-950 text-white border border-amber-400/40 shadow-lg space-y-3.5 max-w-xl mx-auto">
-          <div class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center mx-auto">
+        <div class="rounded-2xl p-5 sm:p-6 text-center bg-white text-slate-900 border border-slate-200/90 shadow-sm space-y-3.5 max-w-xl mx-auto">
+          <div class="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 text-primary flex items-center justify-center mx-auto">
             <span class="material-symbols-outlined text-2xl">emoji_events</span>
           </div>
           <div class="space-y-1">
-            <span class="inline-block text-[10px] font-black bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full uppercase tracking-wider">OPENING FIRST DRAW</span>
-            <h3 class="text-base sm:text-lg font-black text-white">첫 번째 공식 당첨자 발표 예정!</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <span class="inline-block text-[10px] font-black bg-blue-50 text-primary border border-blue-100 px-2.5 py-0.5 rounded-full uppercase tracking-wider">OPENING FIRST DRAW</span>
+            <h3 class="text-base sm:text-lg font-black text-slate-900">첫 번째 공식 당첨자 발표 예정!</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">
               현재 진행 중인 오픈 첫 회차 스페셜 경품 추첨이 마감되면,<br class="hidden sm:inline">
               모든 1등 당첨자와 공정 추첨 순번이 이곳에 100% 투명하게 공개됩니다.
             </p>
           </div>
-          <div class="grid grid-cols-3 gap-1.5 text-[10px] font-bold text-slate-200 pt-1">
-            <div class="bg-white/10 border border-white/10 rounded-xl p-2">① 선착순 순번 공개</div>
-            <div class="bg-white/10 border border-white/10 rounded-xl p-2">② 미달 시 100% 반환</div>
-            <div class="bg-white/10 border border-white/10 rounded-xl p-2">③ 에스크로 정식 가입</div>
+          <div class="grid grid-cols-3 gap-1.5 text-[10px] font-bold text-slate-700 pt-1">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2">① 선착순 순번 공개</div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2">② 미달 시 100% 반환</div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2">③ 에스크로 정식 가입</div>
           </div>
-          <button onclick="window.location.hash='#home'" class="w-full py-3 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black rounded-xl text-xs sm:text-sm shadow-md active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+          <button onclick="window.location.hash='#home'" class="w-full py-3 bg-primary hover:bg-blue-700 text-white font-black rounded-xl text-xs sm:text-sm shadow-xs active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
             <span class="material-symbols-outlined text-base">confirmation_number</span>
             <span>지금 진행 중인 경품 응모하러 가기</span>
           </button>

@@ -33,12 +33,12 @@ function renderLoginSection() {
   return `
     <main class="pt-5 px-container-margin max-w-[460px] mx-auto pb-24 page-enter">
       <div class="glass-card rounded-2xl p-5 shadow-lg text-center space-y-4 bg-white border border-slate-200">
-        <!-- First-300 Instant Free Ticket Banner -->
-        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-amber-400/40 rounded-xl p-3 text-left text-white shadow-sm">
-          <div class="inline-flex items-center gap-1 text-[10px] font-black text-amber-300 bg-amber-400/15 border border-amber-400/30 px-2 py-0.5 rounded-full mb-1">
+        <!-- First-300 Instant Free Credit Banner (Clean White/Blue Style) -->
+        <div class="bg-blue-50/80 border border-blue-200/80 rounded-xl p-3 text-left">
+          <div class="inline-flex items-center gap-1 text-[10px] font-extrabold text-primary bg-white border border-blue-200 px-2 py-0.5 rounded-full mb-1">
             <span>🎁</span><span>${t('signupFreeTicketBadge')}</span>
           </div>
-          <p class="font-black text-xs text-amber-300 leading-snug">${t('signupFreeTicketTitle')}</p>
+          <p class="font-bold text-xs text-slate-800 leading-snug">${t('signupFreeTicketTitle')}</p>
         </div>
 
         <div>
@@ -960,46 +960,46 @@ export function render() {
 
   const html = `
     <main class="pt-4 sm:pt-6 pb-24 px-container-margin max-w-[1100px] mx-auto page-enter">
-      <!-- Compact Profile Header Summary Card -->
-      <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-2xl p-4 sm:p-5 shadow-lg mb-4 space-y-3 border border-slate-800">
+      <!-- Compact Profile Header Summary Card (Clean White Commerce Style) -->
+      <div class="bg-white text-slate-900 rounded-2xl p-4 sm:p-5 shadow-sm mb-4 space-y-3 border border-slate-200/90">
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-tr from-amber-400 to-yellow-500 text-slate-950 flex items-center justify-center font-black text-lg shadow-sm shrink-0">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-blue-50 border border-blue-100 text-primary flex items-center justify-center font-black text-lg shrink-0">
               ${user.name ? user.name[0].toUpperCase() : 'U'}
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
-                <h2 class="font-black text-base sm:text-lg text-white truncate">${user.name}</h2>
-                <span class="text-[9px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40 px-1.5 py-0.5 rounded-full shrink-0">VIP</span>
+                <h2 class="font-black text-base sm:text-lg text-slate-900 truncate">${user.name}</h2>
+                <span class="text-[9px] font-bold bg-blue-50 text-primary border border-blue-100 px-1.5 py-0.5 rounded-full shrink-0">MEMBER</span>
               </div>
-              <p class="text-[11px] text-slate-400 font-mono truncate">${user.email}</p>
+              <p class="text-[11px] text-slate-500 font-mono truncate">${user.email}</p>
             </div>
           </div>
-          <button onclick="window.__doLogout()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer shrink-0" title="${t('secureLogout')}">
+          <button onclick="window.__doLogout()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors cursor-pointer shrink-0" title="${t('secureLogout')}">
             <span class="material-symbols-outlined text-base">logout</span>
           </button>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
           <!-- Golden Tickets Summary Card -->
-          <div class="bg-gradient-to-r from-amber-500/20 to-yellow-500/10 px-3 py-2 rounded-xl border border-amber-400/30 cursor-pointer hover:border-amber-400 transition-all" onclick="window.location.hash='#home'">
+          <div class="bg-amber-50/80 px-3 py-2 rounded-xl border border-amber-200 cursor-pointer hover:border-amber-400 transition-all" onclick="window.location.hash='#home'">
             <div class="flex items-center justify-between gap-1">
-              <span class="text-[10px] text-amber-300 font-extrabold flex items-center gap-0.5 truncate">
+              <span class="text-[10px] text-amber-800 font-extrabold flex items-center gap-0.5 truncate">
                 <span class="material-symbols-outlined text-xs">confirmation_number</span>
                 ${t('tabTickets')}
               </span>
-              <span class="text-[9px] text-amber-200 font-bold shrink-0">&gt;</span>
+              <span class="text-[9px] text-amber-700 font-bold shrink-0">&gt;</span>
             </div>
-            <span class="font-black text-lg text-amber-400 font-mono block leading-tight mt-0.5">${unassignedTickets.toLocaleString()}${t('ticketUnit')}</span>
+            <span class="font-black text-lg text-amber-700 font-mono block leading-tight mt-0.5">${unassignedTickets.toLocaleString()}${t('ticketUnit')}</span>
           </div>
 
           <!-- Points Display Card -->
-          <div class="bg-white/10 px-3 py-2 rounded-xl border border-white/15">
-            <span class="text-[10px] text-gray-300 font-bold block truncate">${t('myPointsLabel')}</span>
-            <span id="profile-points-display" class="font-black text-lg text-amber-300 font-mono block leading-tight mt-0.5">₩${userPts.toLocaleString()} P</span>
+          <div class="bg-blue-50/80 px-3 py-2 rounded-xl border border-blue-200/80">
+            <span class="text-[10px] text-slate-600 font-bold block truncate">${t('myPointsLabel')}</span>
+            <span id="profile-points-display" class="font-black text-lg text-primary font-mono block leading-tight mt-0.5">₩${userPts.toLocaleString()} P</span>
           </div>
 
-          <button onclick="window.__switchProfileTab('charge')" class="col-span-2 sm:col-span-1 py-2.5 px-3 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-black rounded-xl text-xs shadow-sm hover:from-amber-400 transition-all active:scale-95 flex items-center justify-center gap-1 cursor-pointer">
+          <button onclick="window.__switchProfileTab('charge')" class="col-span-2 sm:col-span-1 py-2.5 px-3 bg-primary hover:bg-blue-700 text-white font-black rounded-xl text-xs shadow-xs transition-all active:scale-95 flex items-center justify-center gap-1 cursor-pointer">
             <span class="material-symbols-outlined text-base">add_circle</span>
             + ${t('tabCharge')}
           </button>

@@ -237,11 +237,17 @@ function renderRafflesTab() {
                   </span>
                 </div>
 
-                <div class="flex gap-4 items-center mb-4">
+                <div class="flex gap-4 items-center mb-3">
                   <img src="${r.imageUrl}" class="w-20 h-20 rounded-2xl object-cover border border-amber-200 shadow-xs flex-shrink-0" alt="">
-                  <div class="min-w-0">
+                  <div class="min-w-0 flex-1">
                     <h4 class="font-extrabold text-base text-gray-900 truncate">${r.title}</h4>
                     <p class="text-xs text-gray-500 mt-0.5 font-mono">소비자 정가: <strong>₩${r.retailPrice.toLocaleString()}원</strong></p>
+                    ${!isClosed ? `
+                      <label class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border text-[11px] font-extrabold cursor-pointer transition-colors ${r.featuredOnLanding ? 'bg-blue-50 border-primary text-primary' : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300'}">
+                        <input type="checkbox" ${r.featuredOnLanding ? 'checked' : ''} onchange="window.__toggleFeaturedRaffle('${r.id}', this.checked)" class="w-3.5 h-3.5 rounded text-primary focus:ring-primary cursor-pointer">
+                        <span>⭐ 랜딩 대표 상품으로 노출</span>
+                      </label>
+                    ` : ''}
                   </div>
                 </div>
 
@@ -1433,6 +1439,20 @@ export function render() {
         </div>
       </div>`;
     document.getElementById('admin-modal-container').innerHTML = modalHtml;
+  };
+
+  window.__toggleFeaturedRaffle = async (raffleId, isChecked) => {
+    const raffles = getSuperRaffles();
+    raffles.forEach(r => {
+      r.featuredOnLanding = (r.id === raffleId) ? Boolean(isChecked) : false;
+    });
+    try {
+      await saveSuperRaffles(raffles);
+      const tabContent = document.getElementById('admin-tab-content');
+      if (tabContent) tabContent.innerHTML = renderRafflesTab();
+    } catch (err) {
+      alert('대표 상품 설정 저장 중 오류: ' + (err.message || err));
+    }
   };
 
   window.__openEditRaffleModal = (raffleId) => {
