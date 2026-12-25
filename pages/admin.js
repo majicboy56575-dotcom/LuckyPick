@@ -763,26 +763,54 @@ function renderAnalyticsTab() {
     </div>`;
 }
 
+function renderMobileAdminNav() {
+  const menuItems = [
+    { id: 'boxes', icon: 'storefront', label: '정가 상품' },
+    { id: 'raffles', icon: 'military_tech', label: '스페셜 래플' },
+    { id: 'shipping', icon: 'local_shipping', label: '배송 관리' },
+    { id: 'users', icon: 'group', label: '회원·포인트' },
+    { id: 'analytics', icon: 'monitoring', label: '매출 분석' },
+  ];
+
+  return `
+    <nav class="md:hidden sticky top-14 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-2.5 py-2 overflow-x-auto no-scrollbar" id="admin-mobile-nav-container">
+      <div class="flex items-center gap-1.5 min-w-max">
+        ${menuItems.map(item => {
+          const isActive = activeAdminTab === item.id;
+          return `
+            <button type="button" onclick="window.__switchAdminTab('${item.id}')" data-tab-id="${item.id}" class="flex items-center gap-1 px-3 py-2 rounded-xl font-bold text-xs whitespace-nowrap transition-all active:scale-95 cursor-pointer ${isActive ? 'bg-primary text-white shadow-sm font-extrabold' : 'bg-slate-800 text-slate-300 hover:text-white'}">
+              <span class="material-symbols-outlined text-[16px]">${item.icon}</span>
+              <span>${item.label}</span>
+            </button>`;
+        }).join('')}
+      </div>
+    </nav>`;
+}
+
 function renderAdminContent() {
   return `
     <!-- Top Bar -->
-    <header class="h-16 bg-slate-900 text-white flex justify-between items-center px-6 fixed top-0 w-full z-50 border-b border-slate-800">
-      <div class="flex items-center gap-3">
-        <span class="font-black text-lg text-primary">LuckyPick</span>
-        <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded-full border border-slate-700 font-mono">ADMIN v2.0</span>
+    <header class="h-14 sm:h-16 bg-slate-900 text-white flex justify-between items-center px-3.5 sm:px-6 fixed top-0 left-0 right-0 w-full z-50 border-b border-slate-800">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <span class="font-black text-base sm:text-lg text-primary truncate">LuckyPick</span>
+        <span class="text-[10px] sm:text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full border border-slate-700 font-mono shrink-0">ADMIN</span>
       </div>
-      <button onclick="window.location.hash='#home'" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl text-xs transition-colors flex items-center gap-1.5 shadow-sm">
+      <button onclick="window.location.hash='#home'" class="px-3 sm:px-4 py-1.5 sm:py-2 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl text-xs transition-colors flex items-center gap-1.5 shadow-sm shrink-0 cursor-pointer">
         <span class="material-symbols-outlined text-sm">home</span>
-        쇼핑몰 홈으로 이동
+        <span class="sm:hidden">홈</span>
+        <span class="hidden sm:inline">쇼핑몰 홈으로 이동</span>
       </button>
     </header>
 
-    <div class="flex flex-grow w-full">
-      <!-- Sidebar with Active State -->
+    <!-- Mobile Sticky Tab Navigation -->
+    ${renderMobileAdminNav()}
+
+    <div class="flex flex-grow w-full min-w-0">
+      <!-- Desktop Sidebar with Active State -->
       ${renderSidebar()}
 
       <!-- Main Content Area -->
-      <main class="flex-grow p-6 md:p-8 max-w-7xl mx-auto w-full page-enter">
+      <main class="flex-grow min-w-0 p-3 sm:p-6 md:p-8 max-w-7xl mx-auto w-full page-enter">
         <div id="admin-tab-content">
           ${activeAdminTab === 'boxes' ? renderBoxesTab() : activeAdminTab === 'raffles' ? renderRafflesTab() : activeAdminTab === 'shipping' ? renderShippingTab() : activeAdminTab === 'users' ? renderUsersTab() : renderAnalyticsTab()}
         </div>
@@ -794,7 +822,7 @@ function renderAdminContent() {
 
 export function render() {
   const html = `
-    <div class="min-h-screen bg-slate-100 flex flex-col pt-16" id="admin-root-container">
+    <div class="min-h-screen bg-slate-100 flex flex-col pt-14 sm:pt-16" id="admin-root-container">
       ${renderAdminContent()}
     </div>`;
 
@@ -810,7 +838,7 @@ export function render() {
       else if (tab === 'analytics') tabContent.innerHTML = renderAnalyticsTab();
     }
 
-    // Update Sidebar Active Styles
+    // Update Desktop Sidebar Active Styles
     const navButtons = document.querySelectorAll('#admin-nav-container button');
     navButtons.forEach(btn => {
       const btnTab = btn.getAttribute('data-tab-id');
@@ -820,6 +848,19 @@ export function render() {
         btn.className = 'w-full flex items-center gap-3 px-3.5 py-3 rounded-xl font-bold transition-all text-left text-slate-400 hover:text-white hover:bg-slate-800';
       }
     });
+
+    // Update Mobile Tab Bar Active Styles
+    const mobileButtons = document.querySelectorAll('#admin-mobile-nav-container button');
+    mobileButtons.forEach(btn => {
+      const btnTab = btn.getAttribute('data-tab-id');
+      if (btnTab === tab) {
+        btn.className = 'flex items-center gap-1 px-3 py-2 rounded-xl font-bold text-xs whitespace-nowrap transition-all active:scale-95 cursor-pointer bg-primary text-white shadow-sm font-extrabold';
+      } else {
+        btn.className = 'flex items-center gap-1 px-3 py-2 rounded-xl font-bold text-xs whitespace-nowrap transition-all active:scale-95 cursor-pointer bg-slate-800 text-slate-300 hover:text-white';
+      }
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   window.__selectAdminBox = (boxId) => {
