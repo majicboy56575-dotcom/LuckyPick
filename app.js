@@ -97,6 +97,7 @@ function renderHeader(pageName) {
           <span class="font-display-lg text-primary font-black text-[20px] sm:text-[22px] whitespace-nowrap">LuckyPick</span>
         </div>
         <div class="flex items-center gap-1.5 sm:gap-2">
+          ${renderLanguageDropdown('header-lang-dropdown')}
           ${showInstallBtn ? `
             <button onclick="window.__lpOpenInstallPrompt && window.__lpOpenInstallPrompt()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-primary/10 hover:bg-primary/20 text-primary font-bold text-xs transition-all active:scale-95 cursor-pointer" title="${t('installAppBtn')}">
               <span class="material-symbols-outlined text-[16px]">install_mobile</span>
@@ -142,10 +143,9 @@ function renderFooter(pageName) {
     <footer class="bg-surface-variant/20 border-t border-outline-variant/30 text-on-surface-variant text-xs pt-8 pb-28 px-container-margin max-w-full mt-12">
       <div class="max-w-4xl mx-auto space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant/20 pb-3">
-          <div class="flex items-center gap-2 font-bold text-on-surface text-sm">
+          <div class="flex items-center gap-1.5 font-bold text-on-surface text-sm">
             <span class="material-symbols-outlined text-primary text-base">verified</span>
             <span>럭키픽 (LuckyPick)</span>
-            ${renderLanguageDropdown('footer-lang-dropdown', 'up')}
           </div>
           <div class="flex items-center gap-3 text-xs">
             <button onclick="window.__openPolicyModal('terms')" class="hover:text-primary hover:underline transition-colors">${t('termsOfService')}</button>
